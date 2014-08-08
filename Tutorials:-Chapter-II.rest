@@ -22,8 +22,8 @@ int main() {
     const int WINDOW_W = can.getWindowWidth(),
               WINDOW_H = can.getWindowHeight();
 
-    can.drawRectangle(WINDOW_W / 3, WINDOW_H / 3, WINDOW_W / 3,
-                      WINDOW_H / 3);
+    can.drawRectangle(WINDOW_W / 3, WINDOW_H / 3,
+                      WINDOW_W / 3, WINDOW_H / 3);
 
     can.close();
     glfwTerminate();
