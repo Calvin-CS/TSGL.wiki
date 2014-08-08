@@ -14,13 +14,15 @@ int main() {
 
 This creates a `Canvas` with a buffer size of `10`. The buffer size limits how many objects you can draw to the screen in one frame. As we are only trying to draw one text object, it is more than we need right now.  
 
-Now lets add the code to open the window.
+Now lets add the code to open the window. Don't forget to always add `glfwInit()` and `glfwTerminate()` in the main thread of every program before you call `start()`!
 
 ```c++
 int main() {
+    glfwInit();
     Canvas can(10);
     can.start();
     can.close();
+    glfwTerminate();
 }
 ```
 
@@ -34,6 +36,7 @@ Now that we have a `Canvas`, it is time to put something on it. We want to print
 
 ```c++
 int main() {
+    glfwInit();
     Canvas can(10);
     can.start();
 
@@ -41,7 +44,16 @@ int main() {
     can.drawText(L"Hello World!", 50, 50, 32);
 
     can.close();
+    glfwTerminate();
 }
 ```
 
-`drawText()` takes a string to print, the X and Y coordinates on the screen, a font size in pixels, and an optional color. 
+`drawText()` takes a string to print, the X and Y coordinates on the screen, a font size in pixels, and an optional color. Note the capital `L` in front of the string. This specifies that the string can store Unicode characters, and is required for `drawText()`
+
+You can experiment with some built in colors like this:  
+
+```c++
+    can.drawText(L"Hello World!", 50, 50, 32, BLACK);
+    can.drawText(L"Foo", 50, 100, 32, GREY);
+    can.drawText(L"Bar", 50, 150, 32, WHITE);
+```
