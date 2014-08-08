@@ -1,4 +1,4 @@
-### Tutorial I: Creating A Canvas
+### Chapter I: Creating A Canvas
 
 Let's start of with a simple Hello World program; but instead of printing to the console, we are going to print to the screen.  
 
@@ -57,3 +57,7 @@ You can experiment with some built in colors like this:
     can.drawText(L"Foo", 50, 100, 32, GREY);
     can.drawText(L"Bar", 50, 150, 32, WHITE);
 ```
+
+We will get into creating custom colors in Chapter 3.
+
+Next - Chapter 2: Shapes and Timers
