@@ -1,0 +1,1 @@
+GCC version 4.9 supports version 4.0 of OpenMP [\[1\]](https://software.intel.com/en-us/articles/gcc-49-openmp-code-cannot-be-linked-with-intel-openmp-runtime). 
