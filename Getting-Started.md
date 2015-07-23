@@ -33,7 +33,7 @@ c.wait();
 ```
 c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then being drawn 20 pixels long with in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. Please consult the documentation for TSGL to learn more about these constants.).
 
-Our code is now complete! To see the results, open up a command-line terminal and cd into the folder where hello.cpp is located. Then, execute hello.cpp (./hello.cpp). A window should pop up with "Hello World!" located in the center. 
+Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center. 
 
 You've just made your first TSGL project, congratulations! 
 
