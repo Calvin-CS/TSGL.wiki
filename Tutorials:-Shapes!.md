@@ -13,9 +13,8 @@ using namespace tsgl;
 int main() {
 Canvas c(0, 0, 500, 600, "Shapes!", FRAME);
 c.start();
-c.drawCircle(250, 300, 20, 32, BLACK, false);
+c.drawCircle(250, 300, 50, 32, BLACK, false);
 c.wait();
 }
 ```
-
-Compile and run it. A window should appear with a circle drawn in the center.
+Compile and run it. A window should appear with a circle drawn in the center. The c.drawCircle() method takes as parameters the x and y-coordinates for the center of the circle, the radius, the resolution of the circle (32 or 64. 64 makes it look nicer and smoother), the color, and a boolean which determines if the circle should be filled or not.  
