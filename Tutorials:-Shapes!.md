@@ -17,4 +17,12 @@ c.drawCircle(250, 300, 50, 32, BLACK, false);
 c.wait();
 }
 ```
-Compile and run it. A window should appear with a circle drawn in the center. The c.drawCircle() method takes as parameters the x and y-coordinates for the center of the circle, the radius, the resolution of the circle (32 or 64. 64 makes it look nicer and smoother), the color, and a boolean which determines if the circle should be filled or not.  
+Compile and run it. A window should appear with a circle drawn in the center. The c.drawCircle() method takes as parameters the x and y-coordinates for the center of the circle, the radius, the resolution of the circle (32 or 64. 64 makes it look nicer and smoother), the color, and a boolean which determines if the circle should be filled or not.
+
+Rectangles are drawn in a similar fashion:
+
+```C++
+c.drawRectangle(100, 200, 300, 400, BLACK, true);
+```
+
+The method takes in the coordinates for the top left corner of the rectangle and the bottom right corner of the rectangle and draws it onto the Canvas in black. Since the boolean value for filling the shape is set to ```C++ true ```, the rectangle drawn on the Canvas will be filled black.
