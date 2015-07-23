@@ -7,4 +7,6 @@ We'll be writing in C++, so let's place our #include directives:
 ```C++
 #include <tsgl.h>
 using namespace tsgl;
-```C++
+```
+
+tsgl.h contains all of the necessary files needed in order to use the TSGL library. 
