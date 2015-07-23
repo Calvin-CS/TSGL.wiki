@@ -8,5 +8,26 @@ We'll be writing in C++, so let's place our #include directives:
 #include <tsgl.h>
 using namespace tsgl;
 ```
+tsgl.h contains all of the necessary files needed in order to use the TSGL library. This includes vital class header files such as those for the Canvas class and the Timer class. TSGL also has its own namespace which must be used when using the TSGL library. 
 
-tsgl.h contains all of the necessary files needed in order to use the TSGL library. 
+Moving forward, let's add some code that will create and initialize a Canvas:
+
+```C++
+int main() {
+Canvas c(0, 0, 200, 300, "Hello World!", FRAME);
+c.start();
+c.wait();
+}
+```
+Let's break this code down. In the main method, a Canvas object is created centered at (0, 0) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every frame the Canvas will update itself. A frame is consider 1/60th of a second. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
+
+In between the c.start() and c.wait() statements is where the magic happens. We will place a new statement which will draw text to the Canvas:
+
+```C++
+int main() {
+Canvas c(0, 0, 200, 300, "Hello World!", FRAME);
+c.start();
+c.drawText("Hello World!", 100, 150, 20, BLACK);
+c.wait();
+}
+```
