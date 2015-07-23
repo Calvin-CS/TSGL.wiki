@@ -1,2 +1,21 @@
 So, now that you know how to create a Canvas and draw text, let's get to the real fun stuff.
 
+TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex polygons are just some of the shapes that you can draw. Each shape has its own class that inherits from a generalized Shape class. To add, the Canvas class has draw methods that will create and draw a corresponding shape on a Canvas object as well as shapes that do not have classes of their own (circles, for example).
+
+This means that you do not have to create a shape object and then draw it on the Canvas; the draw methods built into the Canvas class take care of that for you and draw the shape accordingly.
+
+Let's look at some examples. Create a file named shapes.cpp, and place this code inside of it:
+
+```C++
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+Canvas c(0, 0, 500, 600, "Shapes!", FRAME);
+c.start();
+c.drawCircle(250, 300, 20, 32, BLACK, false);
+c.wait();
+}
+```
+
+Compile and run it. A window should appear with a circle drawn in the center.
