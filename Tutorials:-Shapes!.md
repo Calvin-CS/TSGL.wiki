@@ -22,7 +22,7 @@ Compile and run it. A window should appear with a circle drawn in the center. Th
 Rectangles are drawn in a similar fashion:
 
 ```C++
-c.drawRectangle(100, 200, 300, 400, BLACK, true);
+c.drawRectangle(50, 100, 100, 200, BLACK, true);
 ```
 
 The method takes in the coordinates for the top left corner of the rectangle and the bottom right corner of the rectangle and draws it onto the Canvas in black. Since the boolean value for filling the shape is set to ```true``` the rectangle drawn on the Canvas will be filled black.
@@ -30,5 +30,5 @@ The method takes in the coordinates for the top left corner of the rectangle and
 How about a triangle? Well:
 
 ```C++
-c.drawTriangle(50, 100, 200, 200, 40, 300, RED, false);
+c.drawTriangle(150, 100, 250, 200, 150, 300, RED, false);
 ```
