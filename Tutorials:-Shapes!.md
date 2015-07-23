@@ -26,3 +26,9 @@ c.drawRectangle(100, 200, 300, 400, BLACK, true);
 ```
 
 The method takes in the coordinates for the top left corner of the rectangle and the bottom right corner of the rectangle and draws it onto the Canvas in black. Since the boolean value for filling the shape is set to ```true``` the rectangle drawn on the Canvas will be filled black.
+
+How about a triangle? Well:
+
+```C++
+c.drawTriangle(50, 100, 200, 200, 40, 300, RED, false);
+```
