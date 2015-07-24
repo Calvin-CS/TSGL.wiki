@@ -59,5 +59,4 @@ c.wait();
 }
 ```
 The code will create a ColorInt struct and then create and initialize a Canvas object. Then, it will draw a line on the Canvas passing as the color parameter the constructed ColorInt struct. 
-
 Right out of the box, TSGL comes with a predefined set of color constants.
