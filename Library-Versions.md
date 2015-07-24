@@ -21,7 +21,7 @@ We tested against version 2.3.5.
 
 [GLEW]
 
-[
+[stb]
 
 
 
