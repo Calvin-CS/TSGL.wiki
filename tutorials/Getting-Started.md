@@ -46,6 +46,6 @@ Please note that the c.start() and c.wait() methods *MUST* be used at least once
 
 You've just made your first TSGL project, congratulations!
 
-To see something a bit more interesting, check out the "Tutorials- Shapes!" page.
+To see something a bit more interesting, check out the "Using Shapes!" page.
 
-To learn more about the CartesianCanvas, check out the "Tutorials- Functions" page.
+To learn more about the CartesianCanvas, check out the "Using Functions" page.
