@@ -8,7 +8,7 @@ We tested against version 2.3.5.
 
 [FreeGLUT](http://downloads.sourceforge.net/project/freeglut/freeglut/3.0.0/freeglut-3.0.0.tar.gz) - We tested against 3.0.0.
 
-[stb] - Downloads it manually from github, most recent version.
+[stb](https://github.com/nothings/stb/archive/master.zip) - Downloads it manually from github, most recent version.
 
 ## Mac OS X:
 
