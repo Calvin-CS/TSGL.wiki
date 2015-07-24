@@ -1,1 +1,1 @@
-
+Right out of the box, TSGL comes with a predefined set of color constants. 
