@@ -21,6 +21,10 @@ Let's start with a simple example:
 using namespace tsgl;
 
 int main() {
+  CartesianCanvas c(0, 0, 500, 1000, 0, 0, 6, 3, "Cartesian Example", FRAME);
+  c.start();
+  c.wait();
 }
 ~~~
- 
+
+It looks eerily similar to how a Canvas is constructed, only with a few added parameters. 
