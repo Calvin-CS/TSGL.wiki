@@ -58,11 +58,6 @@ c.drawLine(30, 50, 100, 200, color);
 c.wait();
 }
 ```
-The code will create a ColorInt struct and then create and initialize a Canvas object. Then, it will draw a line on the Canvas passing as the color parameter the constructed ColorInt struct. 
-
-
-
-
 Wait a minute...in the previous tutorial, a constant was used instead of a constructed ColorFloat/ColorInt/ColorHSV struct. You're probably thinking, "what's the big idea here? Which one should I use?"
 
-Right out of the box, TSGL comes with a predefined set of color constants.
+Well, right out of the box, TSGL comes with a predefined set of color constants.
