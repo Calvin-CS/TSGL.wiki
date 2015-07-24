@@ -40,6 +40,14 @@ ColorHSV minColor(0.0, 0.0, 0.0);
 ColorHSV maxColor(6.0, 1.0, 1.0);
 ```
 
+The ColorHSV struct takes in the Hue, Saturation, Value, and Alpha components. It takes in floating-point values for the parameters. 
+
+The range of values for the Hue parameter is: 0.0 to 6.0. For the Saturation, Value, and Alpha components: 0.0 to 1.0. 
+
+Now, given these three structs, the question remains: "How can I use these in drawing?"
+
+Well, as seen in the previous tutorial with shapes, you can pass a color parameter that will draw the shape a different color. You can also draw lines different colors too.   
+
 Right out of the box, TSGL comes with a predefined set of color constants.
 
  
