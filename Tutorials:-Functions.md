@@ -1,1 +1,1 @@
-You can also graph mathematical functions with TSGL.
+../docs-src/tutorials/functions.md
