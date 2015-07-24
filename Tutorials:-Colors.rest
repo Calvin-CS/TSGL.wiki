@@ -40,13 +40,28 @@ ColorHSV minColor(0.0, 0.0, 0.0);
 ColorHSV maxColor(6.0, 1.0, 1.0);
 ```
 
-The ColorHSV struct takes in the Hue, Saturation, Value, and Alpha components. It takes in floating-point values for the parameters. 
-
-The range of values for the Hue parameter is: 0.0 to 6.0. For the Saturation, Value, and Alpha components: 0.0 to 1.0. 
+The ColorHSV struct takes in the Hue, Saturation, Value, and Alpha components. It takes in floating-point values for the parameters. The range of values for the Hue parameter is: 0.0 to 6.0. For the Saturation, Value, and Alpha components: 0.0 to 1.0. 
 
 Now, given these three structs, the question remains: "How can I use these in drawing?"
 
-Well, as seen in the previous tutorial with shapes, you can pass a color parameter that will draw the shape a different color. You can also draw lines different colors too.   
+Well, as seen in the previous tutorial with shapes, you can pass a color parameter that will draw a shape or line a different color. You can create a ColorInt/ColorFloat/ColorHSV struct that creates the color that you want and then pass that as the color parameter in the draw method. Example:
+
+```C++
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+ColorInt color(30, 50, 200);
+Canvas c(0, 0, 300, 300, "Color example", FRAME);
+c.start();
+c.drawLine(30, 50, 100, 200, color);
+c.wait();
+}
+```
+
+The code will create a ColorInt struct and then create and initialize a Canvas object. Then, it will draw a line on the Canvas passing as the color parameter the constructed ColorInt struct. 
+
+Wait a minute...in the previous tutorial, a constant was used instead of a constructed ColorFloat/ColorInt/ColorHSV struct. You're probably thinking, "what's the big idea here? Which one should I use?"
 
 Right out of the box, TSGL comes with a predefined set of color constants.
 
