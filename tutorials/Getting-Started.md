@@ -25,7 +25,11 @@ int main() {
 }
 ~~~
 
-This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every FRAME of a second the Canvas will update itself. FRAME is a constant for 1/60. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
+This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every FRAME of a second the Canvas will update itself. FRAME is a constant for 1/60. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. 
+
+If you omit the timer parameter then it will not be set (the default time will be 0.0 seconds). 
+
+The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
 
 In between the c.start() and c.wait() statements is where the magic happens. We will place a new statement which will draw text to the Canvas:
 
@@ -38,7 +42,7 @@ int main() {
 }
 ~~~
 
-c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then being drawn 20 pixels long with in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. Please consult the documentation for TSGL to learn more about these constants.).
+c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then it is drawn 20 pixels wide in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. See the "Using Colors" page for more information about these predefined color constants.).
 
 Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center.
 
