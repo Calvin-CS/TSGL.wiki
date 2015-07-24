@@ -1,12 +1,12 @@
 /*!\mainpage TSGL Index Page
- * - [FAQ](docs-src/faq.md)
- * - [GCC and OMP](docs-src/gcc-omp.md)
- * - [Library Version Info](docs-src/library-versions.md)
- * - [Tutorials](docs-src/tutorials/started.md)
- *   - [Getting Started](docs-src/tutorials/started.md)
- *   - [Colors](docs-src/tutorials/colors.md)
- *   - [Shapes](docs-src/tutorials/shapes.md)
- *   - [Functions](docs-src/tutorials/functions.md)
+ * - [FAQ](docs-wiki/FAQ.md)
+ * - [GCC and OMP](docs-wiki/GCC-and-OMP.md)
+ * - [Library Version Info](docs-wiki/Library-Versions.md)
+ * - [Tutorials](docs-wiki/tutorials/Tutorial---Getting-Started.md)
+ *   - [Getting Started](docs-wiki/tutorials/Tutorial---Getting-Started.md)
+ *   - [Colors](docs-wiki/tutorials/Tutorial---Colors.md)
+ *   - [Shapes](docs-wiki/tutorials/Tutorial---Shapes.md)
+ *   - [Functions](docs-wiki/tutorials/Tutorial---Functions.md)
  *   .
  * .
  */
