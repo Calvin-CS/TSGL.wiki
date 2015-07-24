@@ -32,3 +32,25 @@ How about a triangle? Well:
 ```C++
 c.drawTriangle(150, 100, 250, 200, 150, 300, RED, false);
 ```
+
+The method takes in the coordinates for the three points of the triangle: (150, 100), (250, 200), and (150, 300). It then draws the triangle in red without filling it.
+
+In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last two are for the color and whether or not it should be filled. 
+
+Putting all of this code together:
+```C++
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+Canvas c(0, 0, 500, 600, "Shapes!", FRAME);
+c.start();
+c.drawCircle(250, 300, 50, 32, BLACK, false);
+c.drawRectangle(50, 100, 100, 200, BLACK, true);
+c.drawTriangle(150, 100, 250, 200, 150, 300, RED, false);
+c.wait();
+}
+```
+Compile and run it. A circle, red triangle, and black rectangle should appear on a gray screen. 
+
+That concludes shapes! To learn more about colors, check out "Tutorials: Colors". If you want to see mathematical functions being graphed on a Cartesian coordinate system, check out "Tutorials: Functions".
