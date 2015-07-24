@@ -10,7 +10,7 @@ It's affectionately called the CartesianCanvas.
 
 Its a subclass of the Canvas class and so inherits and overrides many of the Canvas' methods as well as adds some of its own. 
 
-This type of Canvas has a Cartesian coordinate system. What that means is that instead of the point (0, 0) being in the top-left corner of the screen like in the standard Canvas, it is now in the center. 
+This type of Canvas has a Cartesian coordinate system. What that means is that instead of the point (0, 0) being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
 
 You can also draw axes on this type of Canvas which makes it a *LOT* easier to draw mathematical functions.
 
