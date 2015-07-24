@@ -80,6 +80,6 @@ There are also methods in a class, Colors, that can blend the colors of two Colo
 
 See the documentation for the Colors class in the "Doxygen" page.
 
-If you have already seen the "Tutorials- Functions" page then you should already be familiar with the CartesianCanvas (if not, we highly recommend that you do so after this tutorial). How does that handle colors? In the exact same way as the normal Canvas does. 
+If you have already seen the "Using Functions" page then you should already be familiar with the CartesianCanvas (if not, we highly recommend that you do so after this tutorial). How does that handle colors? In the exact same way as the normal Canvas does. 
 
 That concludes this tutorial!
