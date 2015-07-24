@@ -10,13 +10,18 @@ We tested against version 2.3.5.
 
 [stb](https://github.com/nothings/stb/archive/master.zip) - Downloads it manually from github, most recent version.
 
+[GL](https://www.opengl.org/) We tested against 3.2 & 3.3.
 ## Mac OS X:
 
 
 ## Linux:
-[GLFW](http://www.glfw.org/download.html) - We tested against version 3.0.4
+[GLFW](http://www.glfw.org/download.html) - We tested against version 3.1.1
+
 [FreeType](http://www.freetype.org/download.html) - We tested against 2.5.3
 
+[GLEW]
+
+[
 
 
 
