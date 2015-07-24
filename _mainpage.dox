@@ -2,11 +2,11 @@
  * - [FAQ](docs-wiki/FAQ.md)
  * - [GCC and OMP](docs-wiki/GCC-and-OMP.md)
  * - [Library Version Info](docs-wiki/Library-Versions.md)
- * - [Tutorials](docs-wiki/tutorials/Tutorial---Getting-Started.md)
- *   - [Getting Started](docs-wiki/tutorials/Tutorial---Getting-Started.md)
- *   - [Colors](docs-wiki/tutorials/Tutorial---Colors.md)
- *   - [Shapes](docs-wiki/tutorials/Tutorial---Shapes.md)
- *   - [Functions](docs-wiki/tutorials/Tutorial---Functions.md)
+ * - [Tutorials](docs-wiki/tutorials/Getting-Started.md)
+ *   - [Getting Started](docs-wiki/tutorials/Getting-Started.md)
+ *   - [Colors](docs-wiki/tutorials/Using-Colors.md)
+ *   - [Shapes](docs-wiki/tutorials/Using-Shapes.md)
+ *   - [Functions](docs-wiki/tutorials/Using-Functions.md)
  *   .
  * .
  */
