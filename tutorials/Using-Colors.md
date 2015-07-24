@@ -78,7 +78,7 @@ Now, there are also methods and operators that manipulate and convert between th
 
 There are also methods in a class, Colors, that can blend the colors of two ColorInt/ColorFloat/ColorHSV structs as well as other useful utility methods. 
 
-See the documentation for the Colors class in the "Doxygen" page.
+See the documentation for the Colors class in the Doxygen page for the TSGL library.
 
 If you have already seen the "Using Functions" page then you should already be familiar with the CartesianCanvas (if not, we highly recommend that you do so after this tutorial). How does that handle colors? In the exact same way as the normal Canvas does. 
 
