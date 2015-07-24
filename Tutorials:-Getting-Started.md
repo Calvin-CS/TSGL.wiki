@@ -35,6 +35,8 @@ c.drawText() draws text to the Canvas with the top left part of the text startin
 
 Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center. 
 
+Please note that the c.start() and c.wait() methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
+
 You've just made your first TSGL project, congratulations! 
 
 To see something a bit more interesting, check out the "Tutorials I: Shapes!" page.
