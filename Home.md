@@ -2,7 +2,7 @@ Welcome to the TSGL wiki!
 
 In here, you'll find a plethora of information about TSGL. 
 
-Need help on how to get started? Check out the "Tutorials: Getting Started" page!
+Need help on how to get started? Check out the "Getting Started" page!
 
 Have a burning question that needs to be answered? Perhaps its in the "FAQ" page!
 
