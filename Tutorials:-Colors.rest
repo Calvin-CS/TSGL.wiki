@@ -17,10 +17,17 @@ In the TSGL library, there are two structs used to represent a color on the RGBA
 using namespace tsgl;
 
 int main() {
+//ColorInts
 ColorInt black(0, 0, 0, 0);
 ColorInt white(255, 255, 255, 0);
+
+//ColorFloats
+ColorFloat black2(0.0, 0.0, 0.0, 0.0);
+ColorFloat white2(1.0, 1.0, 1.0, 0.0);
 }
 ```
+
+
 
 
 
