@@ -3,6 +3,7 @@
 ## Intro ##
 * [[FAQ]]
 * [[Getting Started]]
+* [[Doxygen]]
 
 ## Notes ##
 * [[Library Versions]]
