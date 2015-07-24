@@ -1,5 +1,7 @@
 ##Colors
 
+Give life to your drawings by coloring them in!
+
 To begin, there are different scales that contain different representations of a color. In the TSGL library these scales are used: RGBA and HSVA.
 
 On both scales, a color has four components. However, the components represent entirely different things on the two scales.
@@ -60,8 +62,24 @@ int main() {
   c.wait();
 }
 ~~~
-The code will create a ColorInt struct and then create and initialize a Canvas object. Then, it will draw a line on the Canvas passing as the color parameter the constructed ColorInt struct.
+The code will create a ColorInt struct and then create and initialize a Canvas object. Then, it will draw a line on the Canvas passing the constructed ColorInt struct as the color parameter.
 
-Wait a minute...in the previous tutorial, a constant was used instead of a constructed ColorFloat/ColorInt/ColorHSV struct. You're probably thinking, "what's the big idea here? Which one should I use?"
+You can construct and pass ColorFloat and ColorHSV structs in the same manner.
 
-Well, right out of the box, TSGL comes with a predefined set of color constants.
+But wait...in the previous tutorial, a constant was used instead of a constructed ColorFloat/ColorInt/ColorHSV struct. You're probably thinking, "what's the big idea here? Which one should I use?"
+
+Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ColorFloat structs that already have values that are defined for certain colors. Examples include: RED, BLACK, YELLOW, PURPLE. 
+
+You can pass either a constructed ColorInt/ColorFloat/ColorHSV struct, or a predefined color constant for the color parameter. Whichever is easier for you. 
+
+See the documentation for Colors.h for more information on the predefined color constants.
+
+Now, there are also methods and operators that manipulate and convert between the three structs. 
+
+There are also methods in a class, Colors, that can blend the colors of two ColorInt/ColorFloat/ColorHSV structs as well as other useful utility methods. 
+
+See the documentation for the Colors class in the "Doxygen" page.
+
+If you have already seen the "Tutorials- Functions" page then you should already be familiar with the CartesianCanvas (if not, we highly recommend that you do so after this tutorial). How does that handle colors? In the exact same way as the normal Canvas does. 
+
+That concludes this tutorial!
