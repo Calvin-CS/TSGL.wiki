@@ -1,1 +1,11 @@
-Right out of the box, TSGL comes with a predefined set of color constants. 
+To begin, there are different scales that contain different representations of a color. In the TSGL library these scales are used: RGBA and HSVA. 
+
+On both scales, a color has four components. However, the components represent entirely different things on the two scales.
+
+On the RGBA scale, the four components represent a color's Red, Green, Blue, and Alpha values. The Red, Green, and Blue values combine to form the color that you want. The Alpha value determines whether or not a color should be transparent and is completely optional. 
+
+On the HSVA scale, the four components represent a color's Hue, Saturation, Value, and Alpha values.
+
+Right out of the box, TSGL comes with a predefined set of color constants.
+
+ 
