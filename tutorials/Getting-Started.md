@@ -13,7 +13,9 @@ using namespace tsgl;
 
 tsgl.h contains all of the necessary files needed in order to use the TSGL library. This includes vital class header files such as those for the Canvas class and the Timer class. TSGL also has its own namespace which must be used when using the TSGL library.
 
-Moving forward, let's add some code that will create and initialize a Canvas:
+Moving forward, let's add some code that will create and initialize a Canvas. A Canvas is essentially a screen that draws and displays whatever it is that you want to draw and display. There's a special kind of Canvas, the CartesianCanvas, that we will look at later on. 
+
+For now, let's focus on the normal Canvas:
 
 ~~~{.cpp}
 int main() {
@@ -44,4 +46,6 @@ Please note that the c.start() and c.wait() methods *MUST* be used at least once
 
 You've just made your first TSGL project, congratulations!
 
-To see something a bit more interesting, check out the "Tutorials I: Shapes!" page.
+To see something a bit more interesting, check out the "Tutorials- Shapes!" page.
+
+To learn more about the CartesianCanvas, check out the "Tutorials- Functions" page.
