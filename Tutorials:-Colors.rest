@@ -33,7 +33,12 @@ White has 255 as its Red, Green, and Blue values, black has 0. In between those 
 
 Similarly for a ColorFloat, it also takes in the Red, Green, Blue, and Alpha components as parameters. It represents a color on the RGBA scale in the same way as a ColorInt struct does, except it takes in floating-point numbers as parameters. Also, White has 1.0 as its Red, Green, and Blue values and black has 0.0. The Alpha component can also be omitted when creating a ColorFloat struct and it will be set to 1.0f as default (the color will not be transparent at that point. An Alpha value of 0.0 will cause the color to be completely transparent and the color will fade if its Alpha value is in between those two extremes.).
 
+For the HSVA color scale, we have the ColorHSV struct:
 
+```C++
+ColorHSV minColor(0.0, 0.0, 0.0);
+ColorHSV maxColor(6.0, 1.0, 1.0);
+```
 
 Right out of the box, TSGL comes with a predefined set of color constants.
 
