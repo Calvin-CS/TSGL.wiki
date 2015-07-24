@@ -19,7 +19,7 @@ c.start();
 c.wait();
 }
 ```
-Let's break this code down. In the main method, a Canvas object is created centered at (0, 0) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every FRAME of a second the Canvas will update itself. FRAME is a constant for 1/60. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
+This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every FRAME of a second the Canvas will update itself. FRAME is a constant for 1/60. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
 
 In between the c.start() and c.wait() statements is where the magic happens. We will place a new statement which will draw text to the Canvas:
 
