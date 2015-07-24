@@ -61,6 +61,6 @@ c.drawLine(10, 20, 30, 40, BLACK);
 
 The method takes in the first x and y-coordinate for a points and the x and y-coordinate for a second point and draws a black line from the first to the second point. 
 
-Check out the documentation for the Canvas class in the Doxygen page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
+Check out the documentation for the Canvas class in the "Doxygen" page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
 
 That concludes shapes! To learn more about colors, check out "Tutorials: Colors". If you want to see mathematical functions being graphed on a Cartesian coordinate system, check out "Tutorials: Functions".
