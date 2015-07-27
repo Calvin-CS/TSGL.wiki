@@ -69,3 +69,34 @@ As you can see, whenever the left mouse button is clicked, the boolean variable 
 The mouse click and release event are associated with the Lambda functions that set a boolean variable to true and false (respectively). 
 
 Now, how do we get the Canvas to draw stuff once the mouse button is clicked? 
+
+Let's make a drawing loop:
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  c.start();
+  //This variable is in the scope of the Lambda function; they can be passed in.
+  bool switch1 = false;
+
+  //Bind the left mouse button so that when it's pressed, the boolean switch is set to true.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
+     switch1 = true;
+  });
+
+  //Bind the left mouse button again so that when it's released, the boolean switch is set to false.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
+    switch1 = false;
+  });
+  
+  while(c.getIsOpen()) {
+  int x = c.getMouseX(), y = c.getMouseY();
+  if(switch1) {
+    c.drawCircle(x, y, 20, 32, BLACK, true); 
+  }
+  }
+  c.wait();
+}
+~~~
