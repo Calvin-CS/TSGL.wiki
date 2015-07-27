@@ -52,4 +52,4 @@ Also, the special Canvas, CartesianCanvas, handles text in much the same way as 
 
 You've just made your first TSGL project, congratulations!
 
-Next up, in "Using Shapes!", we take a look at how to draw shapes onto a Canvas.
+Next up, in "Using Shapes", we take a look at how to draw shapes onto a Canvas.
