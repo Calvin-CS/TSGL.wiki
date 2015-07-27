@@ -208,6 +208,8 @@ In sum, in order to do animations with I/O capabilities, you need to use bindToB
 
 See Keynums.h for constants that are mapped to specific keys on the keyboard as well as are mapped to the mouse buttons and scroll wheel. 
 
+The CartesianCanvas handles I/O in exactly the same way as the standard Canvas does (since it is a subclass of the Canvas class). 
+
 That completes this tutorial!
 
 Next up, we take a look at using command-line arguments in our animations.
