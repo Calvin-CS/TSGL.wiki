@@ -159,11 +159,33 @@ int main() {
 }
 ~~~
 
-The graph of the Cotangent function should be drawn!
+Recompile and run. The graph of the Cotangent function should be drawn!
+
+It's a little slow though....how can we speed up the drawing?
+
+Well, take a look at the drawFunction() method:
+
+~~~{.cpp}
+c.drawFunction(cot, FRAME);
+~~~
+
+It takes two parameters: An instance of the class of the function to draw (in this case, the Cotangent function), and the time to sleep in between plotting points of the function. What the second parameter entails is the time it takes to draw a point of the function. 
+
+In this case, it takes a FRAME of a second in order to draw a point of the Cotangent function. (1/60th of a second).
+
+To make it go faster, simply change the second parameter:
+
+~~~{.cpp}
+c.drawFunction(cot, FRAME/2);
+~~~
+
+This makes it so that a point is drawn every FRAME/2 of a second (or 1/30th of a second).
 
 See Function.h for more information on the predefined functions in TSGL.
 
 If you ever want to graph a mathematical function that is not predefined, you will have to define it yourself in the same way as we did for the Cotangent function. 
+
+You can also add your predefined function to the Function.h file so that way others can utilize it too!
 
 Please note: The CartesianCanvas is perfect for drawing mathematical functions, the standard Canvas is not. Consider the standard Canvas as perfect for drawing animation loops and other things and the CartesianCanvas as perfect for drawing mathematical functions.
 
