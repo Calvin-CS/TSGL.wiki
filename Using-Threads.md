@@ -1,3 +1,5 @@
+***STILL A WORK IN PROGRESS***
+
 -Insert pun about threads here-
 
 Now that we have most of the basics covered for drawing onto a Canvas, its time to learn how exactly threads come into play.
