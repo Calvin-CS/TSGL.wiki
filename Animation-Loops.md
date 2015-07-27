@@ -70,8 +70,7 @@ int main() {
   c.wait();
 }
 ~~~
-
-A black circle should appear in the center. 
+Compile and run the code. A black circle should appear in the center. 
 
 But wait...it's not doing anything. It's just drawing the same thing over and over again!
 
