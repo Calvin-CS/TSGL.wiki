@@ -124,3 +124,18 @@ int main() {
 The clear() method tells the Canvas to clear the screen so that its blank again.
 
 By placing that method call at the end of the draw loop, the Canvas will draw a circle, change the x-coordinate, clear itself, and then redraw the circle with the new x-coordinate in the next frame.
+
+In sum, in order to have an animation, follow these steps:
+1). Create and initialize a Canvas object.
+2). Call the start() and wait() methods.
+3). In between the calls to the start() and wait methods, place the drawing loop: 
+~~~{.cpp}
+while(canvasName.getIsOpen()) {
+canvasName.sleep();
+//Code to draw something....
+canvasName.clear(); //At the very end of the loop
+}
+~~~
+4). Done!
+
+That completes this tutorial!
