@@ -6,6 +6,60 @@ You can add I/O interaction to any animation that you draw on a Canvas/Cartesian
 
 Actually, it's done in a rather simple method using code. 
 
-Let's look at an example:
+Let's begin by creating and initializing a Canvas object:
 
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
 
+int main() {
+  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  c.start();
+  c.wait();
+}
+~~~
+
+Now, if you've taken a look at the Doxygen documentation for Canvas, you may have seen that it has two methods: "bindToButton()" and "bindToScroll()".
+
+These two methods are where the magic happens.
+
+They allow us to bind keys, mouse buttons, and the mouse scroll wheel to a Canvas which will allow us to have I/O capabilities in our animations. 
+
+But how do these methods work? 
+
+Well, before I answer that, allow me to explain a crucial aspect of these methods: Lambda functions.
+
+Taken from http://en.cppreference.com/w/cpp/language/lambda, a Lambda function:
+"Constructs a closure: an unnamed function object capable of capturing variables in scope."
+
+What does that mean? It is essentially a function within a function; it takes in variables that are in scope. 
+
+"Okay, great" you may be thinking "but how does this relate to the methods?"
+
+In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function. 
+
+Let's look at an example to make it clear:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  c.start();
+  //This variable is in the scope of the Lambda function; they can be passed in.
+  bool switch = false;
+
+  //Bind the left mouse button so that when it's pressed, the boolean switch is set to true.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch]() {
+     switch = true;
+  });
+
+  //Bind the left mouse button again so that when it's released, the boolean switch is set to false.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch]() {
+    switch = false;
+  });
+
+  c.wait();
+}
+~~~
