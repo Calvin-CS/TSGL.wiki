@@ -22,6 +22,8 @@ The sleep() method tells the Canvas to wait until something is ready to be drawn
 
 Drawing loops are key to making a Canvas continually draw something until its closed. Let's make one!
 
+Begin by creating a file and name it loop.cpp. 
+
 First, let's start by making and initializing a Canvas:
 
 ~~~{.cpp}
