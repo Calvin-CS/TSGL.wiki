@@ -11,7 +11,7 @@ We'll be writing in C++, so let's place our #include and using directives:
 using namespace tsgl;
 ~~~
 
-tsgl.h contains all of the necessary files needed in order to use the TSGL library. This includes vital class header files such as those for the Canvas class and the Timer class. TSGL also has its own namespace which must also be used when using the TSGL library.
+tsgl.h contains all of the necessary files needed in order to use the TSGL library. This includes vital class header files such as those for the Canvas class and the Timer class. TSGL also has its own namespace which must be used when using the TSGL library.
 
 Moving forward, let's add some code that will create and initialize a Canvas. A Canvas is essentially a screen that draws and displays whatever it is that you want to draw and display. There's a special kind of Canvas, the CartesianCanvas, that we will look at later on. 
 
