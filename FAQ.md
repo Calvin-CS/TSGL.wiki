@@ -23,6 +23,6 @@ A: Are you in the bin folder of the tsgl folder? Some tests won't work unless yo
 
 If the test that keeps crashing is in the list above, go into the bin folder and execute it from there.
 
-Q: Windows Threads?
+Q: What's wrong with threading in Windows?
 
 A: You can only have up to 64 threads at a time in Windows.
