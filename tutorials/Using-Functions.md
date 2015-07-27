@@ -21,7 +21,7 @@ Let's start with a simple example:
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(0, 0, 500, 1000, 0, 0, 6, 3, "Cartesian Example", FRAME);
+  CartesianCanvas c(0, 0, 1000, 600, 0, 0, 6, 3, "Cartesian Example", FRAME);
   c.start();
   c.wait();
 }
