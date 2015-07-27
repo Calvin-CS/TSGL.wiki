@@ -44,7 +44,7 @@ int main() {
 
 c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then it is drawn 20 pixels wide in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. We will take a look at these later.).
 
-Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center.
+Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center. To close the window, press the ESC key or click the 'x' in one of the corners.
 
 Please note that the c.start() and c.wait() methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
