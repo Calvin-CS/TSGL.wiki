@@ -69,3 +69,11 @@ To run a program with command-line arguments depends on your system's OS.
 If you are a Linux/Mac user, this is how you would pass them:
 
 ./nameOfCodeFile argument1 argument2 argument3 ...
+
+This code is being run on a Linux machine, so the tutorial will continue using this format.
+
+For Windows users, run the code through the command prompt and pass the arguments.
+
+Whatever the case, run the code and pass two arguments: 500 500.
+
+The screen should appear but in a different size.
