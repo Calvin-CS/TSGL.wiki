@@ -89,7 +89,7 @@ As a final note, you can also change the background color of the Canvas using th
 c.setBackgroundColor(RED);
 
 //Construct a ColorInt and pass it as an argument to the method.
-ColorInt color(20, 50, 200);
+ColorFloat color(0.5, 1.0, 0.4);
 c.setBackgroundColor(color);
 
 //etc...
