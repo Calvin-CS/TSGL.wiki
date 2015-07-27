@@ -163,4 +163,4 @@ Please note: The CartesianCanvas is perfect for drawing mathematical functions, 
 
 That completes this tutorial!
 
-In the next tutorial, we take a look at how to handle keyboard and mouse events!
+In the next tutorial,"Using Keyboard & Mouse", we take a look at how to handle keyboard and mouse events!
