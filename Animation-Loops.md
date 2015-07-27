@@ -38,6 +38,7 @@ int main() {
 ~~~
 
 Now, let's introduce our drawing loop:
+
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
@@ -54,6 +55,7 @@ int main() {
 ~~~
 
 Now, let's have the Canvas draw something:
+
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
@@ -70,6 +72,7 @@ int main() {
   c.wait();
 }
 ~~~
+
 Compile and run the code. A black circle should appear in the center. 
 
 But wait...it's not doing anything. It's just drawing the same thing over and over again!
@@ -99,8 +102,7 @@ int main() {
   c.wait();
 }
 ~~~
-
-The circle should move from left to right. 
+Recompile and run the code. The circle should move from left to right. 
 
 We animated something! But...the Canvas keeps drawing a new circle with the new x-coordinate over the old  circle with the old x-coordinate so now it looks like a tube. Is there anyway we can make it so that the Canvas just redraws the same circle with a new x-coordinate every frame?
 
@@ -128,6 +130,8 @@ int main() {
   c.wait();
 }
 ~~~
+
+Recompile and run the code. Now the circle appears to be moving on its own!
 
 The clear() method tells the Canvas to clear the screen so that its blank again.
 
