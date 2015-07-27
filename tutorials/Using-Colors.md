@@ -56,7 +56,7 @@ using namespace tsgl;
 
 int main() {
   ColorInt color(30, 50, 200);
-  Canvas c(0, 0, 300, 300, "Color example", FRAME);
+  Canvas c(0, 0, 300, 300, "Color Example", FRAME);
   c.start();
   c.drawLine(30, 50, 100, 200, color);
   c.wait();
