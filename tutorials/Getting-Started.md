@@ -25,7 +25,7 @@ int main() {
 }
 ~~~
 
-This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every FRAME of a second the Canvas will update itself. FRAME is a constant for 1/60. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. 
+This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every FRAME of a second the Canvas will update itself. FRAME is a constant for 1/60. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. 
 
 If you omit the timer parameter then it will not be set (the default time will be 0.0 seconds). 
 
@@ -42,14 +42,14 @@ int main() {
 }
 ~~~
 
-c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then it is drawn 20 pixels wide in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. See the "Using Colors" page for more information about these predefined color constants.).
+c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then it is drawn 20 pixels wide in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. We will take a look at these later.).
 
 Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center.
 
 Please note that the c.start() and c.wait() methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
+Also, the special Canvas, CartesianCanvas, handles text in much the same way as the standard Canvas does (but on a Cartesian coordinate system instead). 
+
 You've just made your first TSGL project, congratulations!
 
-To see something a bit more interesting, check out the "Using Shapes!" page.
-
-To learn more about the CartesianCanvas, check out the "Using Functions" page.
+Next up, in "Using Shapes!", we take a look at how to draw shapes onto a Canvas.
