@@ -15,4 +15,4 @@
 * [[Animation Loops]]
 * [[Using Functions]]
 * [[Using Keyboard & Mouse]]
-* [[Command-line Arguments]]
+* [[Command-line arguments]]
