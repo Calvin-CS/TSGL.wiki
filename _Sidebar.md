@@ -16,4 +16,5 @@
 * [[Animation Loops]]
 * [[Using Functions]]
 * [[Using Keyboard && Mouse]]
+* [[Using Threads]]
 * [[Command-line arguments]]
