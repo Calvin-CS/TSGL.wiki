@@ -12,6 +12,6 @@
 ## Tutorials ##
 * [[Using Shapes]]
 * [[Using Colors]]
-* [[Drawing loops]]
+* [[Animation Loops]]
 * [[Using Functions]]
 * [[Using Keyboard & Mouse]]
