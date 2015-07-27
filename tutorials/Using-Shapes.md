@@ -1,6 +1,6 @@
 ##Shapes
 
-This is where the magic happens.
+Comes in all shapes and sizes!
 
 TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex polygons are just some of the shapes that you can draw. Each shape has its own class that inherits from a generalized Shape class. To add, the Canvas class has draw methods that will create and draw a corresponding shape on a Canvas object as well as shapes that do not have classes of their own (circles, for example).
 
