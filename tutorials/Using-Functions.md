@@ -41,7 +41,7 @@ As mentioned before, the CartesianCanvas handles colors, shapes, and drawing loo
 
 Now, how can we graph mathematical functions?
 
-Well, let's first create a drawing loop and tell the CartesianCanvas to set draw axes:
+Well, let's first create a drawing loop and tell the CartesianCanvas to draw axes:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -57,6 +57,8 @@ int main() {
   c.wait();
 }
 ~~~
+
+Recompile and run. The screen should pop up with a white background and axes drawn.
 
 The drawAxes() method takes in the center of the CartesianCanvas (in this case, (0, 0)) and the spacing in between the tick marks along the x-axis and the spacing in between the tick marks along the y-axis.
 
