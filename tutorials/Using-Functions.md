@@ -154,3 +154,13 @@ int main() {
 ~~~
 
 The graph of the Cotangent function should be drawn!
+
+See Function.h for more information on the predefined functions in TSGL.
+
+If you ever want to graph a mathematical function that is not predefined, you will have to define it yourself in the same way as we did for the Cotangent function. 
+
+Please note: The CartesianCanvas is perfect for drawing mathematical functions, the standard Canvas is not. Consider the standard Canvas as perfect for drawing animation loops and other things and the CartesianCanvas as perfect for drawing mathematical functions.
+
+That completes this tutorial!
+
+In the next tutorial, we take a look at how to handle keyboard and mouse events!
