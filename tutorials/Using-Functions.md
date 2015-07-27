@@ -46,7 +46,7 @@ using namespace tsgl;
 int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
   c.start();
-  c.setBackgroundColor(WHITE);
+  c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
   while(c.getIsOpen()) {
     c.drawAxes(0, 0, 1, 5);
   }
@@ -88,10 +88,18 @@ That's exactly what we're going to do in the CotangentFunction class:
 class CotangentFunction : public Function {
  public:
     virtual Decimal valueAt(Decimal x) const {
-      return cos(x) / sin(x);
+      return cos(x) / sin(x);  //This is how the Cotangent function defined
     }
 };
 ~~~
+
+As you can see, we define the valueAt() function and then return the cotangent function in the definition. 
+
+TSGL predefines the Power, Square Root, Sine, Cosine, Tangent, Absolute Value, Exponential, Natural Log, Common Log, Ceiling, Floor, and Round functions in a similar fashion. 
+
+It does not predefine the Cotangent function, which is why we had to define it ourselves.
+
+Continuing forward, we can place the class declaration above our main method like so:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -110,9 +118,39 @@ int main() {
   c.setBackgroundColor(WHITE);
   while(c.getIsOpen()) {
     c.drawAxes(0, 0, 1, 5);
-    CotangentFunction cot;
-    c.drawFunction(cot, FRAME/5);
   }
   c.wait();
 }
 ~~~
+
+Now we are ready to graph the Cotangent function!
+
+To do so, simply create an instance of the CotangentFunction class and then pass it to the drawFunction() method from the CartesianCanvas object:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+//Class definition of the Cotangent function
+class CotangentFunction : public Function {
+ public:
+    virtual Decimal valueAt(Decimal x) const {
+      return cos(x) / sin(x);
+    }
+};
+
+//Main program
+int main() {
+  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
+  c.start();
+  c.setBackgroundColor(WHITE);
+  CotangentFunction cot;  //Create an instance of the CotangentFunction class
+  while(c.getIsOpen()) {
+    c.drawAxes(0, 0, 1, 5);
+    c.drawFunction(cot, FRAME); //Draw it onto the CartesianCanvas
+  }
+  c.wait();
+}
+~~~
+
+The graph of the Cotangent function should be drawn!
