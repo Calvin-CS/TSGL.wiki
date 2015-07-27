@@ -14,5 +14,5 @@
 * [[Using Colors]]
 * [[Animation Loops]]
 * [[Using Functions]]
-* [[Using Keyboard & Mouse]]
+* [[Using Keyboard && Mouse]]
 * [[Command-line arguments]]
