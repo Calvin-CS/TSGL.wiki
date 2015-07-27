@@ -14,6 +14,8 @@ This type of Canvas has a Cartesian coordinate system. What that means is that i
 
 You can also draw axes on this type of Canvas which makes it a *LOT* easier to draw mathematical functions.
 
+Create a file a name it math.cpp. 
+
 Let's start with a simple example:
 
 ~~~{.cpp}
@@ -21,7 +23,7 @@ Let's start with a simple example:
 using namespace tsgl;
 
 int main() {
-   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
+  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
   c.start();
   c.wait();
 }
