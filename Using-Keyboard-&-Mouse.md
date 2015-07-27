@@ -107,3 +107,97 @@ Compile and run the code. Now, click on the left mouse button while the mouse is
 
 You can even hold down the left mouse button and drag the mouse over the screen and multiple black circles will be drawn!
 
+Now, how can we clear the Canvas? There are a lot of black circles lying around. We can't have a cluttered Canvas, now can we?
+
+We can use the spacebar to clear the Canvas. 
+
+To do so, we can bind the spacebar on-press event to the can.clear() call in a Lambda function:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  c.start();
+  //This variable is in the scope of the Lambda function; it can be passed in.
+  bool switch1 = false;
+
+  //Bind the left mouse button so that when it's pressed, the boolean switch is set to true.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
+     switch1 = true;
+  });
+
+  //Bind the left mouse button again so that when it's released, the boolean switch is set to false.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
+    switch1 = false;
+  });
+
+  //Bind the spacebar so that when it's pressed, the Canvas is cleared.
+  //(Yes, you can also pass in the Canvas as a parameter to the Lambda function).
+  //ANY variable that is in the scope of the Lambda function can be passed as a parameter.
+  c.bindToButton(TSGL_SPACE, TSGL_PRESS, [&c]() {
+    c.clear();
+  });
+    
+  //Drawing loop
+  while(c.getIsOpen()) {
+  c.sleep();  
+  int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
+  if(switch1) {
+    c.drawCircle(x, y, 20, 32, BLACK, true); 
+  }
+  }
+  c.wait();
+}
+~~~
+
+Draw a bunch of circles on the screen, press the spacebar, and draw another circle. The circles that you drew on the screen will be cleared and the new one will be drawn.
+
+This is because after each successive frame, the Canvas draws something onto the Canvas. When you clear the screen without drawing anything after clearing, it won't clear the screen immediately until something else is drawn afterwards. 
+
+To make the clearing more automatic, draw something after the conditional statement in the drawing loop:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  c.start();
+  //This variable is in the scope of the Lambda function; it can be passed in.
+  bool switch1 = false;
+
+  //Bind the left mouse button so that when it's pressed, the boolean switch is set to true.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
+     switch1 = true;
+  });
+
+  //Bind the left mouse button again so that when it's released, the boolean switch is set to false.
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
+    switch1 = false;
+  });
+
+  //Bind the spacebar so that when it's pressed, the Canvas is cleared.
+  //(Yes, you can also pass in the Canvas as a parameter to the Lambda function).
+  //ANY variable that is in the scope of the Lambda function can be passed as a parameter.
+  c.bindToButton(TSGL_SPACE, TSGL_PRESS, [&c]() {
+    c.clear();
+  });
+    
+  //Drawing loop
+  while(c.getIsOpen()) {
+  c.sleep();  
+  int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
+  if(switch1) {
+    c.drawCircle(x, y, 20, 32, BLACK, true); 
+  }
+  c.drawLine(10, 20, 30, 40, RED);
+  }
+  c.wait();
+}
+~~~
+
+Now redraw a bunch of circles and hit the spacebar. The circles are cleared automatically!
+
+This is because of the drawLine() statement under the conditional. After the circles are all drawn, the Canvas draws a red line. If you press the spacebar after drawing the circles, the Canvas will clear the screen and then redraw the red line. 
