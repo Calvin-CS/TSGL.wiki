@@ -29,7 +29,9 @@ int main() {
 }
 ~~~
 
-It looks eerily similar to how a Canvas is constructed, only with a few added parameters. The constructor creates a CartesianCanvas with specified origin (0, 0) and a width of 500 and a height of 500. It then sets the left bound of the CartesianCanvas to -5, the bottom bound to -5, the right bound to 5, and the top bound to 50. It then gives the window a title, "Cartesian Example", and sets the timer length to FRAME.
+Compile the code and run it. A blank gray screen should pop up.
+
+Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters. The constructor creates a CartesianCanvas with specified origin (0, 0) and a width of 500 and a height of 500. It then sets the left bound of the CartesianCanvas to -5, the bottom bound to -5, the right bound to 5, and the top bound to 50. It then gives the window a title, "Cartesian Example", and sets the timer length to FRAME.
 
 Notice how you can set the center of the CartesianCanvas with the first two parameters. You can set it pretty much anywhere you want (within reason of course. It has to be within the range of the size of the screen.). 
 
