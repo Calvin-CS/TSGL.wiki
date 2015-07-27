@@ -21,15 +21,17 @@ Let's start with a simple example:
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(0, 0, 1000, 600, -1000, -600, 1000, 600, "Cartesian Example", FRAME);
+   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
   c.start();
   c.wait();
 }
 ~~~
 
-It looks eerily similar to how a Canvas is constructed, only with a few added parameters. The constructor creates a CartesianCanvas with specified origin (0, 0) and a width of 1000 and a height of 600. It then sets the left bound of the CartesianCanvas to -1000, the bottom bound to -600, the right bound to 1000, and the top bound to 600. It then gives the window a title, "Cartesian Example", and sets the timer length to FRAME.
+It looks eerily similar to how a Canvas is constructed, only with a few added parameters. The constructor creates a CartesianCanvas with specified origin (0, 0) and a width of 500 and a height of 500. It then sets the left bound of the CartesianCanvas to -5, the bottom bound to -5, the right bound to 5, and the top bound to 50. It then gives the window a title, "Cartesian Example", and sets the timer length to FRAME.
 
 Notice how you can set the center of the CartesianCanvas with the first two parameters. You can set it pretty much anywhere you want (within reason of course. It has to be within the range of the size of the screen.). 
+
+You can also set the bounds of the graph in order to fit it to the screen. 
 
 As mentioned before, the CartesianCanvas handles colors, shapes, and drawing loops in much the same way as a standard Canvas does. 
 
@@ -42,14 +44,75 @@ Well, let's first create a drawing loop and tell the CartesianCanvas to set draw
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(0, 0, 1000, 600, -1000, -600, 1000, 600, "Cartesian Example", FRAME);
+  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
   c.start();
-  c.setBackgroundColor(WHITE);  //Set the background color to white
+  c.setBackgroundColor(WHITE);
   while(c.getIsOpen()) {
-    c.drawAxes(0, 0, 100, 100);  //Draw the axes
+    c.drawAxes(0, 0, 1, 5);
   }
   c.wait();
 }
 ~~~
 
 The drawAxes() method takes in the center of the CartesianCanvas (in this case, (0, 0)) and the spacing in between the tick marks along the x-axis and the spacing in between the tick marks along the y-axis.
+
+Now, let's graph a function!
+
+Wait...how do we do that?
+
+It's rather simple really. TSGL comes with a predefined Function class that draws the graph of a generic function.
+
+To draw a specific mathematical function, we must inherit from this class:
+
+~~~{.cpp}
+class CotangentFunction : public Function {
+
+};
+~~~  
+
+The subclass, CotangentFunction, inherits the necessary methods from Function in order to draw the Cotangent function. 
+
+In particular, we need this method from the Function class:
+
+~~~{.cpp}
+virtual Decimal valueAt(Decimal x) const = 0;
+~~~
+
+This method is called an "abstract method." It can't be used on its own because there is no definition provided to it in the Function class. 
+
+However, any subclass that inherits from the Function class can (and *MUST*) provide a definition to this method.
+
+That's exactly what we're going to do in the CotangentFunction class:
+
+~~~{.cpp}
+class CotangentFunction : public Function {
+ public:
+    virtual Decimal valueAt(Decimal x) const {
+      return cos(x) / sin(x);
+    }
+};
+~~~
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+class CotangentFunction : public Function {
+ public:
+    virtual Decimal valueAt(Decimal x) const {
+      return cos(x) / sin(x);
+    }
+};
+
+int main() {
+  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
+  c.start();
+  c.setBackgroundColor(WHITE);
+  while(c.getIsOpen()) {
+    c.drawAxes(0, 0, 1, 5);
+    CotangentFunction cot;
+    c.drawFunction(cot, FRAME/5);
+  }
+  c.wait();
+}
+~~~
