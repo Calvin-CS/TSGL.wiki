@@ -69,7 +69,7 @@ Check out the documentation for the Canvas class in the "Doxygen" page to learn 
 
 As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system).
 
-See "Using Functions" to learn more about the CartesianCanvas.
+We will take a closer look at the CartesianCanvas in the "Using Functions" tutorial.
 
 That concludes this tutorial! 
 
