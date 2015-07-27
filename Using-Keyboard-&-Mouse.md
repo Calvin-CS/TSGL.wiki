@@ -13,7 +13,7 @@ Let's begin by creating and initializing a Canvas object:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
   c.wait();
 }
@@ -45,7 +45,7 @@ Let's look at an example to make it clear:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
   //This variable is in the scope of the Lambda function; they can be passed in.
   bool switch1 = false;
@@ -76,7 +76,7 @@ Let's make a drawing loop:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
   //This variable is in the scope of the Lambda function; they can be passed in.
   bool switch1 = false;
@@ -118,7 +118,7 @@ To do so, we can bind the spacebar on-press event to the can.clear() call in a L
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
   //This variable is in the scope of the Lambda function; it can be passed in.
   bool switch1 = false;
@@ -163,7 +163,7 @@ To make the clearing more automatic, draw something after the conditional statem
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
   //This variable is in the scope of the Lambda function; it can be passed in.
   bool switch1 = false;
