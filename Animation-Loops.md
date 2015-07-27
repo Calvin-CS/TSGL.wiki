@@ -16,7 +16,7 @@ while(canvasName.getIsOpen()) {
   //Code to execute as long as the Canvas is open...
 }
 ~~~
-This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, getIsOpen(), returns true. This method essentially checks if the Canvas window is still open and returns true if it is. 
+This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, getIsOpen(), returns ~~~{.cpp}true~~~. This method essentially checks if the Canvas window is still open and returns ~~~{.cpp}true~~~ if it is. 
 
 The sleep() method tells the Canvas to wait until something is ready to be drawn and then draw it once its ready. 
 
