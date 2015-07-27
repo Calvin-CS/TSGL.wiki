@@ -84,4 +84,4 @@ As we've mentioned before, there is a special kind of Canvas: The CartesianCanva
 
 That concludes this tutorial!
 
-In the next tutorial, "Drawing loops", you get to learn about drawing loops and animations!
+In the next tutorial, "Animation Loops", you get to learn about drawing loops and animations!
