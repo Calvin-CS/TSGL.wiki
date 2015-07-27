@@ -67,12 +67,10 @@ The method takes in the first x and y-coordinate for a points and the x and y-co
 
 Check out the documentation for the Canvas class in the "Doxygen" page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
 
-As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but with a Cartesian coordinate system).
+As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system).
 
 See "Using Functions" to learn more about the CartesianCanvas.
 
 That concludes this tutorial! 
 
-To learn more about colors, check out "Using Colors". 
-
-If you want to see mathematical functions being graphed on a Cartesian coordinate system, check out "Using Functions".
+In the next tutorial, you get to learn about colors! 
