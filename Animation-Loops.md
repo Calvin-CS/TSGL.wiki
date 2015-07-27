@@ -13,7 +13,7 @@ Let's look at an example:
 ~~~{.cpp}
 while(canvasName.getIsOpen()) {
    canvasName.sleep();
-  //Execute code as long as the Canvas is open...
+  //Code to execute as long as the Canvas is open...
 }
 ~~~
 This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, getIsOpen(), returns true. This method essentially checks if the Canvas window is still open and returns true if it is. 
