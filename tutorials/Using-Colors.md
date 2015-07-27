@@ -82,6 +82,19 @@ See the documentation for the Colors class in the Doxygen page for the TSGL libr
 
 As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does. 
 
+As a final note, you can also change the background color of the Canvas using the setBackgroundColor() method:
+
+~~~{.cpp}
+//Set the background to red
+c.setBackgroundColor(RED);
+
+//Construct a ColorInt and pass it as an argument to the method.
+ColorInt color(20, 50, 200);
+c.setBackgroundColor(color);
+
+//etc...
+~~~
+
 That concludes this tutorial!
 
 In the next tutorial, "Animation Loops", you get to learn about drawing loops and animations!
