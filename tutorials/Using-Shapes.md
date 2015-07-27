@@ -73,4 +73,4 @@ See "Using Functions" to learn more about the CartesianCanvas.
 
 That concludes this tutorial! 
 
-In the next tutorial, you get to learn about colors! 
+In the next tutorial, "Using Colors", you get to learn about colors! 
