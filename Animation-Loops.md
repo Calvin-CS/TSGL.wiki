@@ -12,6 +12,115 @@ Let's look at an example:
 
 ~~~{.cpp}
 while(canvasName.getIsOpen()) {
+   canvasName.sleep();
   //Execute code as long as the Canvas is open...
 }
 ~~~
+This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, getIsOpen(), returns true. This method essentially checks if the Canvas window is still open and returns true if it is. 
+
+The sleep() method tells the Canvas to wait until something is ready to be drawn and then draw it once its ready. 
+
+Drawing loops are key to making a Canvas continually draw something until its closed. Let's make one!
+
+First, let's start by making and initializing a Canvas:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  c.start();
+  c.wait();
+}
+~~~
+
+Now, let's introduce our drawing loop:
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  c.start();
+  while(c.getIsOpen()) {
+    c.sleep();
+  }
+  c.wait();
+}
+~~~
+
+Now, let's have the Canvas draw something:
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  c.start();
+  while(c.getIsOpen()) {
+    c.sleep();
+    c.drawCircle(250, 300, 50, 32, BLACK, false);
+  }
+  c.wait();
+}
+~~~
+
+A black circle should appear in the center. 
+
+But wait...it's not doing anything. It's just drawing the same thing over and over again!
+
+That's because we haven't told the Canvas to move something in our drawing loop.
+
+In order to make something move, we can change the x and y-coordinates so that the Canvas redraws it every frame, like so:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  c.start();
+  //Store the x and y-coordinate values in variables outside of the loop
+  int x = 250, y = 300;
+  while(c.getIsOpen()) {
+    c.sleep();
+    //Pass them in
+    c.drawCircle(x, y, 50, 32, BLACK, false);
+    //And change the x-coordinate once the circle has been drawn
+    x += 5;
+  }
+  c.wait();
+}
+~~~
+
+The circle should move from left to right. 
+
+We animated something! But...the Canvas keeps drawing a new circle with the new x-coordinate over the old  circle with the old x-coordinate so now it looks like a tube. Is there anyway we can make it so that the Canvas just redraws the same circle with a new x-coordinate every frame?
+
+Of course there is:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  c.start();
+  //Store the x and y-coordinate values in variables outside of the loop
+  int x = 250, y = 300;
+  while(c.getIsOpen()) {
+    c.sleep();
+    //Pass them in
+    c.drawCircle(x, y, 50, 32, BLACK, false);
+    //And change the x-coordinate once the circle has been drawn
+    x += 5;
+    c.clear(); //New statement
+  }
+  c.wait();
+}
+~~~
+
+The clear() method tells the Canvas to clear the screen so that its blank again.
+
+By placing that method call at the end of the draw loop, the Canvas will draw a circle, change the x-coordinate, clear itself, and then redraw the circle with the new x-coordinate in the next frame.
