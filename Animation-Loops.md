@@ -142,4 +142,9 @@ canvasName.clear(); //At the very end of the loop
 
 4). Done!
 
+As mentioned, there is a special kind of Canvas: The CartesianCanvas. Drawing loops and animations are handled in the same way (only with a Cartesian coordinate system).
+
 That completes this tutorial!
+
+
+Next up, in "Using Functions", we explain the special Canvas: The CartesianCanvas!
