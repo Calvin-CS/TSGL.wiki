@@ -29,7 +29,7 @@ First, let's start by making and initializing a Canvas:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
   c.start();
   c.wait();
 }
@@ -41,7 +41,7 @@ Now, let's introduce our drawing loop:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
   c.start();
   //Drawing loop
   while(c.getIsOpen()) {
@@ -57,7 +57,7 @@ Now, let's have the Canvas draw something:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
   c.start();
   //Drawing loop
   while(c.getIsOpen()) {
@@ -82,7 +82,7 @@ In order to make something move, we can change the x and y-coordinates so that t
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
   c.start();
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
@@ -110,7 +110,7 @@ Of course there is:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
   c.start();
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
