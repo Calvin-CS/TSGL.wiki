@@ -80,6 +80,8 @@ There are also methods in a class, Colors, that can blend the colors of two Colo
 
 See the documentation for the Colors class in the Doxygen page for the TSGL library.
 
-If you have already seen the "Using Functions" page then you should already be familiar with the CartesianCanvas (if not, we highly recommend that you do so after this tutorial). How does that handle colors? In the exact same way as the normal Canvas does. 
+As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does. 
 
 That concludes this tutorial!
+
+In the next tutorial, "Using Functions", you get to learn about the special Canvas: The CartesianCanvas.
