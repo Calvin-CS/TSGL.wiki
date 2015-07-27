@@ -6,6 +6,8 @@ You can add I/O interaction to any animation that you draw on a Canvas/Cartesian
 
 Actually, it's done in a rather simple method using code. 
 
+Create a file and name it IO.cpp.
+
 Let's begin by creating and initializing a Canvas object:
 
 ~~~{.cpp}
@@ -19,9 +21,11 @@ int main() {
 }
 ~~~
 
+Compile and run. A blank screen should appear.
+
 Now, if you've taken a look at the Doxygen documentation for Canvas, you may have seen that it has two methods: "bindToButton()" and "bindToScroll()".
 
-These two methods are where the magic happens.
+These two methods are where the I/O magic happens.
 
 They allow us to bind keys, mouse buttons, and the mouse scroll wheel to a Canvas which will allow us to have I/O capabilities in our animations. 
 
@@ -32,11 +36,11 @@ Well, before I answer that, allow me to explain a crucial aspect of these method
 Taken from http://en.cppreference.com/w/cpp/language/lambda, a Lambda function:
 "Constructs a closure: an unnamed function object capable of capturing variables in scope."
 
-What does that mean? It is essentially a function within a function; it takes in variables that are in scope. 
+What does that mean? It is essentially a function within a function that takes in variables that are in scope. 
 
 "Okay, great" you may be thinking "but how does this relate to the methods?"
 
-In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function. 
+In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function (*ONLY* for bindToButton(). In the bindToScroll(), the Lambda function is the only parameter.). 
 
 Let's look at an example to make it clear:
 
@@ -60,10 +64,21 @@ int main() {
     switch1 = false;
   });
 
+  //Drawing loop
+  while(c.getIsOpen()) {
+    c.sleep();
+    if(switch1) {
+    c.drawText("YES", 250, 250, 30, GREEN);
+    } else {
+    c.drawText("NO", 250, 250, 30, RED);
+    }
+    c.clear();
+  }
   c.wait();
 }
 ~~~
 
+Compile and run. 
 As you can see, whenever the left mouse button is clicked, the boolean variable "switch" is set to true and when the left mouse button is released it is set to false. 
 
 The mouse click and release event are associated with the Lambda functions that set a boolean variable to true and false (respectively). 
