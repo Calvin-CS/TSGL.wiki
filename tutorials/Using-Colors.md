@@ -72,13 +72,15 @@ Well, right out of the box, TSGL also comes with a predefined set of color const
 
 You can pass either a constructed ColorInt/ColorFloat/ColorHSV struct, or a predefined color constant for the color parameter. Whichever is easier for you. 
 
-See the documentation for Colors.h for more information on the predefined color constants.
+See the Doxygen documentation for Colors.h for more information on the predefined color constants.
 
-Now, there are also methods and operators that manipulate and convert between the three structs. 
+Now, there are also methods and operators defined in the structs that manipulate and convert between the three structs (which in turn convert between the different color scales and types of structs). 
+
+See the Doxygen documentation for Colors.h for more details.
 
 There are also methods in a class, Colors, that can blend the colors of two ColorInt/ColorFloat/ColorHSV structs as well as other useful utility methods. 
 
-See the documentation for the Colors class in the Doxygen page for the TSGL library.
+See the Doxygen documentation for the Colors class in the Colors.h file.
 
 As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does. 
 
