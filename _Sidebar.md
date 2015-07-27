@@ -10,7 +10,8 @@
 * [GCC & OMP](GCC and OMP)
 
 ## Tutorials ##
-* [[Using Colors]]
-* [[Using Functions]]
 * [[Using Shapes]]
+* [[Using Colors]]
+* [[Drawing loops]]
+* [[Using Functions]]
 * [[Using Keyboard & Mouse]]
