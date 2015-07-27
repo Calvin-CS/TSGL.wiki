@@ -201,3 +201,13 @@ int main() {
 Now redraw a bunch of circles and hit the spacebar. The circles are cleared automatically!
 
 This is because of the drawLine() statement under the conditional. After the circles are all drawn, the Canvas draws a red line. If you press the spacebar after drawing the circles, the Canvas will clear the screen and then redraw the red line. 
+
+You can also bind the mouse scroll wheel using the bindToScroll() method. All it takes is a Lambda function. You can check out an excellent example of using bindToScroll() method in testMandelbrot. 
+
+In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events. 
+
+See Keynums.h for constants that are mapped to specific keys on the keyboard as well as are mapped to the mouse buttons and scroll wheel. 
+
+That completes this tutorial!
+
+Next up, we take a look at using command-line arguments in our animations.
