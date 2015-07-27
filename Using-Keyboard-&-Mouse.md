@@ -92,7 +92,8 @@ int main() {
   });
   
   while(c.getIsOpen()) {
-  int x = c.getMouseX(), y = c.getMouseY();
+  c.sleep();  
+  int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
   if(switch1) {
     c.drawCircle(x, y, 20, 32, BLACK, true); 
   }
