@@ -6,4 +6,6 @@ Whatever tickles your fancy, click the "Issues" tab and you'll be taken to the "
 
 We are currently using this as a makeshift review board as well as an issues page.
 
-Leave a note on the page with the corresponding label and we'll be sure to check it out in time!
+Create a "New Issue" on the page and mark it with the corresponding label. 
+
+We will check it out or someone else will for you!
