@@ -91,6 +91,7 @@ int main() {
     switch1 = false;
   });
   
+  //Drawing loop
   while(c.getIsOpen()) {
   c.sleep();  
   int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
@@ -101,3 +102,8 @@ int main() {
   c.wait();
 }
 ~~~
+
+Compile and run the code. Now, click on the left mouse button while the mouse is on the screen. A black, filled-in circle should appear wherever you clicked!
+
+You can even hold down the left mouse button and drag the mouse over the screen and multiple black circles will be drawn!
+
