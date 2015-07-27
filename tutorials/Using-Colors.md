@@ -84,4 +84,4 @@ As we've mentioned before, there is a special kind of Canvas: The CartesianCanva
 
 That concludes this tutorial!
 
-In the next tutorial, "Using Functions", you get to learn about the special Canvas: The CartesianCanvas.
+In the next tutorial, "Drawing loops", you get to learn about drawing loops and animations!
