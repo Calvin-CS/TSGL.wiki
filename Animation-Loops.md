@@ -43,6 +43,7 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
   c.start();
+  //Drawing loop
   while(c.getIsOpen()) {
     c.sleep();
   }
@@ -58,8 +59,10 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Animation loop example", FRAME);
   c.start();
+  //Drawing loop
   while(c.getIsOpen()) {
     c.sleep();
+    //Let's draw a circle!
     c.drawCircle(250, 300, 50, 32, BLACK, false);
   }
   c.wait();
@@ -83,9 +86,11 @@ int main() {
   c.start();
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
+  //Drawing loop
   while(c.getIsOpen()) {
     c.sleep();
-    //Pass them in
+    //Let's draw a circle!
+    //Pass the x and y coordinates
     c.drawCircle(x, y, 50, 32, BLACK, false);
     //And change the x-coordinate once the circle has been drawn
     x += 5;
@@ -109,9 +114,11 @@ int main() {
   c.start();
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
+  //Drawing loop
   while(c.getIsOpen()) {
     c.sleep();
-    //Pass them in
+    //Let's draw a circle!
+    //Pass the x and y coordinates
     c.drawCircle(x, y, 50, 32, BLACK, false);
     //And change the x-coordinate once the circle has been drawn
     x += 5;
