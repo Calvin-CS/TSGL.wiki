@@ -22,12 +22,29 @@ using namespace tsgl;
 
 int main() {
   //ColorInts
-  ColorInt black(0, 0, 0, 0);
-  ColorInt white(255, 255, 255, 0);
-
+  ColorInt red(255, 0, 0); 
+  ColorInt blue(0, 0, 255);
+  ColorInt green(0, 255, 0); 
+  ColorInt yellow(255, 255, 0);
+  ColorInt magenta(255, 0, 255);
+  ColorInt cyan(0, 255, 255);
+  ColorInt black(0, 0, 0);
+  //The above colors will not be transparent
+  ColorInt white(255, 255, 255, 0);  //This color will be transparent
+  ColorInt color(67, 28, 200, 50); //This color will be semi-transparent  
+  
+  
   //ColorFloats
-  ColorFloat black2(0.0, 0.0, 0.0, 0.0);
-  ColorFloat white2(1.0, 1.0, 1.0, 0.0);
+  ColorFloat red2(1.0f, 0.0f, 0.0f); 
+  ColorFloat blue2(0.0f, 0.0f, 1.0f);
+  ColorFloat green2(0.0f, 1.0f, 0.0f); 
+  ColorFloat yellow2(1.0f, 1.0f, 0.0f);
+  ColorFloat magenta2(1.0f, 0.0f, 1.0f);
+  ColorFloat cyan2(0.0f, 1.0f, 1.0f);
+  ColorFloat black2(0.0f, 0.0f, 0.0f);
+  //The above colors will not be transparent
+  ColorFloat white2(1.0f, 1.0f, 1.0f, 0.0f); //This color will be transparent
+  ColorInt color(67.0f, 28.0f, 200.0f, 50.0f); //This color will be semi-transparent 
 }
 ~~~
 
@@ -68,7 +85,7 @@ You can construct and pass ColorFloat and ColorHSV structs in the same manner.
 
 But wait...in the previous tutorial, a constant was used instead of a constructed ColorFloat/ColorInt/ColorHSV struct. You're probably thinking, "what's the big idea here? Which one should I use?"
 
-Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ColorFloat structs that already have values that are defined for certain colors. Examples include: RED, BLACK, YELLOW, PURPLE. 
+Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ColorFloat structs that already have values that are defined for certain colors. They are: BLACK, DARKGRAY, GRAY, WHITE, RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, MAGENTA, LIME, CYAN, and BROWN. 
 
 You can pass either a constructed ColorInt/ColorFloat/ColorHSV struct, or a predefined color constant for the color parameter. Whichever is easier for you. 
 
