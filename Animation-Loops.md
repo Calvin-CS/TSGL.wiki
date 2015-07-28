@@ -11,12 +11,12 @@ They are essentially while loops that execute code as long as the Canvas remains
 Let's look at an example:
 
 ~~~{.cpp}
-while(canvasName.getIsOpen()) {
+while(canvasName.isOpen()) {
    canvasName.sleep();
   //Code to execute as long as the Canvas is open...
 }
 ~~~
-This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, getIsOpen(), returns ```true```. This method essentially checks if the Canvas window is still open and returns ```true``` if it is. 
+This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, isOpen(), returns ```true```. This method essentially checks if the Canvas window is still open and returns ```true``` if it is. 
 
 The sleep() method tells the Canvas to wait until something is ready to be drawn and then draw it once its ready. 
 
@@ -47,7 +47,7 @@ int main() {
   Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
   c.start();
   //Drawing loop
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.sleep();
   }
   c.wait();
@@ -64,7 +64,7 @@ int main() {
   Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
   //Drawing loop
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.sleep();
     //Let's draw a circle!
     c.drawCircle(250, 300, 50, 32);
@@ -91,7 +91,7 @@ int main() {
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
   //Drawing loop
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.sleep();
     //Let's draw a circle!
     //Pass the x and y coordinates
@@ -118,7 +118,7 @@ int main() {
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
   //Drawing loop
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.sleep();
     //Let's draw a circle!
     //Pass the x and y coordinates
@@ -145,7 +145,7 @@ In sum, in order to have an animation, follow these steps:
 
 3). In between the calls to the start() and wait methods, place the drawing loop: 
 ~~~{.cpp}
-while(canvasName.getIsOpen()) {
+while(canvasName.isOpen()) {
 canvasName.sleep();
 //Code to draw something....
 canvasName.clear(); //At the very end of the loop
