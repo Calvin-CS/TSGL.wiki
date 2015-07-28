@@ -61,13 +61,13 @@ Now, let's have the Canvas draw something:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
   //Drawing loop
   while(c.getIsOpen()) {
     c.sleep();
     //Let's draw a circle!
-    c.drawCircle(250, 300, 50, 32, BLACK, false);
+    c.drawCircle(250, 300, 50, 32);
   }
   c.wait();
 }
@@ -159,4 +159,4 @@ As mentioned, there is a special kind of Canvas: The CartesianCanvas. Drawing lo
 That completes this tutorial!
 
 
-Next up, in "Using Functions", we explain the special Canvas: The CartesianCanvas!
+Next up, in [[Using Functions]], we explain the special Canvas: The CartesianCanvas!
