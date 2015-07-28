@@ -1,8 +1,8 @@
 [[Home]]
 
 ## Intro ##
-* [[FAQ]]
 * [[Getting Started]]
+* [[FAQ]]
 * [[Doxygen]]
 
 ## Notes ##
