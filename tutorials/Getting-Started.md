@@ -2,7 +2,7 @@
 
 So, you've downloaded and installed TSGL. Congrats! Now what? Well, there's a *lot* you can do with TSGL. For now, let's start by making a simple Hello World program!
 
-Start off by creating a file in TSGL's 'bin' folder and call it hello.cpp.
+Start off by creating a file name it hello.cpp.
 
 We'll be writing in C++, so let's place our #include and using directives:
 
@@ -11,7 +11,7 @@ We'll be writing in C++, so let's place our #include and using directives:
 using namespace tsgl;
 ~~~
 
-tsgl.h contains all of the necessary files needed in order to use the TSGL library. This includes vital class header files such as those for the Canvas class and the Timer class. TSGL also has its own namespace which must be used when using the TSGL library.
+tsgl.h contains #include directives for all of the necessary header files needed in order to use the TSGL library. This includes vital class header files such as those for the Canvas class and the Timer class. TSGL also has its own namespace which must be used when using the TSGL library.
 
 Moving forward, let's add some code that will create and initialize a Canvas. A Canvas is essentially a screen that draws and displays whatever it is that you want to draw and display. There's a special kind of Canvas, the CartesianCanvas, that we will look at later on. 
 
@@ -19,7 +19,7 @@ For now, let's focus on the normal Canvas:
 
 ~~~{.cpp}
 int main() {
-  Canvas c(0, 0, 200, 300, "Hello World!", FRAME);
+  Canvas c(0, 0, 200, 300, "Hello World!");
   c.start();
   c.wait();
 }
@@ -58,4 +58,4 @@ Also, the special Canvas, CartesianCanvas, handles text in much the same way as 
 
 You've just made your first TSGL project, congratulations!
 
-Next up, in "Using Shapes", we take a look at how to draw shapes onto a Canvas.
+Next up, in [[Using Shapes]], we take a look at how to draw shapes onto a Canvas.
