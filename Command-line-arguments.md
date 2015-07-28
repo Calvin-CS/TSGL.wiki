@@ -140,3 +140,7 @@ int main(int argc, char * argv[]) {
 Then, you can use the second argument, ```argv```, in order to get arguments passed from the command-line.
 
 You must then include any checks to make sure there have been command-line arguments passed and then make sure those arguments are valid for you animation.
+
+That concludes this tutorial!
+
+In the final one, "Bringing It All Together", we recap everything we've seen into an example with threading!
