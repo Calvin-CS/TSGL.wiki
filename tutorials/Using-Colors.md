@@ -116,4 +116,4 @@ c.setBackgroundColor(color);
 
 That concludes this tutorial!
 
-In the next tutorial, "Animation Loops", you get to learn about drawing loops and animations!
+In the next tutorial, [[Animation Loops]], you get to learn about drawing loops and animations!
