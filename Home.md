@@ -6,6 +6,6 @@ Need help on how to get started? Check out the "Getting Started" page!
 
 Have a burning question that needs to be answered? Perhaps its in the "FAQ" page!
 
-Want to check out the Doxygen for each TSGL class? The "Doxygen" page is where its at!
+Want to check out the API for each TSGL class? The “Doxygen” page is where it’s at!
 
 You'll find all of that information and more here!
