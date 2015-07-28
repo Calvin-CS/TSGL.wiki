@@ -76,8 +76,67 @@ If you are a Linux/Mac user, this is how you would pass them:
 
 This code is being run on a Linux machine, so the tutorial will continue using this format.
 
-For Windows users, run the code through the command prompt and pass the arguments.
+See the videos on running individual tests with command-line arguments for more details (links are in the main readme of this repository).
 
-Whatever the case, run the code and pass two arguments: 500 500.
+When you run the code with command-line arguments, the screen should appear but in a different size.
 
-The screen should appear but in a different size.
+But wait...what happens when someone accidentally forgets to put in a command-line argument? The code will seg fault regardless!
+
+To avert this, we need to place a few checks in the code:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main(int argc, char * argv[]) {
+  int width = (argc > 1) ? atoi(argv[1]) : 600; //Checks for command-line arguments
+  int height = (argc > 2) ? atoi(argv[2]) : 800;
+  Canvas c(0, 0, width, height, "Command-line Example", FRAME);  //Pass them as parameters
+  c.start();
+  c.wait();
+}
+~~~
+
+Now compile and run the code without command-line arguments. The window should still appear without causing a seg fault.
+
+The checks are essentially conditional operators that are laid out as follows:
+
+(conditional statment) ? expression_if_true : expression_if_false;
+
+What this means is that it evaluates a conditional statement (usually a boolean expression) and if it evaluates to true then it assigns the first expression and if it evaluates to false then it assigns the second expression to the variable.
+
+In a nutshell, think of it as a one-line if-else statement.
+
+Now, what about invalid widths and heights? We can't have a negative value or 0!
+
+To avert this, we need one more check:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main(int argc, char * argv[]) {
+  int width = (argc > 1) ? atoi(argv[1]) : 600;  //Checks for command-line arguments
+  int height = (argc > 2) ? atoi(argv[2]) : 800;
+  if(width <= 0 || height <= 0) {  //Check for negative or zero values
+    width = height = 800;
+  }
+  Canvas c(0, 0, width, height, "Command-line Example", FRAME);  //Pass them as parameters
+  c.start();
+  c.wait();
+}
+~~~
+
+Compile and run the code with a negative value or 0. The window should still appear without causing any problems.
+
+In sum, to add command-line arguments to your animation, you *MUST* edit the main() method signature so that it looks like this:
+
+~~~{.cpp}
+int main(int argc, char * argv[]) {
+
+}
+~~~
+
+Then, you can use the second argument, ```argv```, in order to get arguments passed from the command-line.
+
+You must then include any checks to make sure there have been command-line arguments passed and then make sure those arguments are valid for you animation.
