@@ -53,12 +53,16 @@ Here's a way to get the arguments passed from the command-line and into the code
 using namespace tsgl;
 
 int main(int argc, char * argv[]) {
-  int width = atoi(argv[1]), height = atoi(argv[2]);
-  Canvas c(0, 0, width, height, "Command-line Example", FRAME);
+  int width = atoi(argv[1]), height = atoi(argv[2]);  //Get the width and height from the command-line
+  Canvas c(0, 0, width, height, "Command-line Example", FRAME);  //Pass them as parameters
   c.start();
   c.wait();
 }
 ~~~
+
+Since the types of elements in argv are char pointers, we need to convert them into integers for this example in order to use them for the width and the height of the Canvas. 
+
+atoi() converts alphabet characters into integers. 
 
 Compile the code. Now that we have added command-line argument capabilities to our code, we *MUST* pass some of them. 
 
