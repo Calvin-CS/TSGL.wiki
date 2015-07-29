@@ -25,9 +25,11 @@ int main() {
 }
 ~~~
 
-This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 200 and a height of 300. It has a title, "Hello World!" and its timer is set to expire once every FRAME seconds. What that means is that every FRAME of a second the Canvas will update itself. FRAME is a constant for 1/60. So, the timer will expire once every 1/60th of a second and the Canvas will update and draw something. 
+This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 200 and a height of 300. It has a title, "Hello World!".
 
-If you omit the timer parameter then it will not be set (the default time will be 0.0 seconds). 
+There is also an optional timer length parameter in the Canvas constructor which will be set to 0.0 seconds if it is not explicitly set. 
+
+The timer keeps the Canavs in sync essentially. It will expire every so often and once it does the Canvas will update itself and draw whatever it needs to on the screen. 
 
 The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
 
