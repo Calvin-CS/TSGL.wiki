@@ -3,7 +3,7 @@
 ## Intro ##
 * [[Getting Started]]
 * [[FAQ]]
-* [[Doxygen]]
+* [[TSGL API]]
 
 ## Notes ##
 * [[Library Versions]]
