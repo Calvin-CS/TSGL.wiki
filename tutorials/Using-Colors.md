@@ -73,7 +73,7 @@ using namespace tsgl;
 
 int main() {
   ColorInt color(30, 50, 200);
-  Canvas c(0, 0, 300, 300, "Color Example", FRAME);
+  Canvas c(0, 0, 300, 300, "Color Example");
   c.start();
   c.drawLine(30, 50, 100, 200, color);
   c.wait();
@@ -85,19 +85,30 @@ You can construct and pass ColorFloat and ColorHSV structs in the same manner.
 
 But wait...in the previous tutorial, a constant was used instead of a constructed ColorFloat/ColorInt/ColorHSV struct. You're probably thinking, "what's the big idea here? Which one should I use?"
 
-Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ColorFloat structs that already have values that are defined for certain colors. They are: BLACK, DARKGRAY, GRAY, WHITE, RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, MAGENTA, LIME, CYAN, and BROWN. 
+Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ColorFloat structs that already have values that are defined for certain colors. They are: 
+
+* BLACK 
+* DARKGRAY 
+* GRAY 
+* WHITE 
+* RED 
+* ORANGE 
+* YELLOW 
+* GREEN 
+* BLUE 
+* PURPLE 
+* MAGENTA 
+* LIME 
+* CYAN 
+* BROWN 
 
 You can pass either a constructed ColorInt/ColorFloat/ColorHSV struct, or a predefined color constant for the color parameter. Whichever is easier for you. 
 
-See the Doxygen documentation for Colors.h for more information on the predefined color constants.
-
 Now, there are also methods and operators defined in the structs that manipulate and convert between the three structs (which in turn convert between the different color scales and types of structs). 
-
-See the Doxygen documentation for Colors.h for more details.
 
 There are also methods in a class, Colors, that can blend the colors of two ColorInt/ColorFloat/ColorHSV structs as well as other useful utility methods. 
 
-See the Doxygen documentation for the Colors class in the Colors.h file.
+See the [[TSGL API]] page on [Colors.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_colors.html) for more information on the predefined color constants as well as for the useful utility methods.
 
 As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does. 
 
