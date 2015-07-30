@@ -49,7 +49,7 @@ Let's look at an example to make it clear:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example");
   c.start();
   //This variable is in the scope of the Lambda function. 
   //It can be passed in.
@@ -101,7 +101,7 @@ Like so:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example");
   c.start();
   //This variable is in the scope of the Lambda function 
   //It can be passed in.
@@ -155,7 +155,7 @@ To do so, we can bind the spacebar on-press event to the can.clear() call in a L
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example");
   c.start();
   //This variable is in the scope of the Lambda function.
   //It can be passed in.
