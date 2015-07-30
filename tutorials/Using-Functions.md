@@ -33,6 +33,19 @@ Compile the code and run it. A blank gray screen should pop up.
 
 Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters. The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate (0,0), with a width of 500 and a height of 500. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is x = -5.0 in the Cartesian coordinate system, the bottom edge is y = -5.0, the right edge is x = +5.0, and the top edge is y = +50.0. It then gives the window a title, "Cartesian Example", and sets the optional timer length to 0.0 (which you can set explicitly if you so desire).
 
+If we wanted to instead center the CartesianCanvas somewhere else, all we would have to do is change the first two parameters:
+
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  CartesianCanvas c(500, 500, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
+  c.start();
+  c.wait();
+}
+
+That should center the CartesianCanvas someplace else on your monitor. 
+
 Notice how the Canvas has integer coordinates whereas the CartesianCanvas has Decimal coordinates. 
 
 Notice also how you can set the upper left corner of the CartesianCanvas with the first two arguments. These arguments can be used to position the canvas arbitrarily. You can set it pretty much anywhere you want (within reason of course. It has to be within the range of the size of the screen.). 
