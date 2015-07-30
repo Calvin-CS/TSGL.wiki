@@ -31,7 +31,7 @@ First, let's start by making and initializing a Canvas:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
   c.wait();
 }
@@ -44,7 +44,7 @@ Now, let's introduce our drawing loop:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
   //Drawing loop
   while(c.isOpen()) {
@@ -86,7 +86,7 @@ In order to make something move, we can change the x and y-coordinates so that t
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
@@ -113,7 +113,7 @@ Of course there is:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
+  Canvas c(0, 0, 500, 600, "Animation Loop Example");
   c.start();
   //Store the x and y-coordinate values in variables outside of the loop
   int x = 250, y = 300;
@@ -157,6 +157,5 @@ canvasName.clear(); //At the very end of the loop
 As mentioned, there is a special kind of Canvas: The CartesianCanvas. Drawing loops and animations are handled in the same way (only with a Cartesian coordinate system).
 
 That completes this tutorial!
-
 
 Next up, in [[Using Functions]], we explain the special Canvas: The CartesianCanvas!
