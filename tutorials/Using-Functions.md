@@ -1,6 +1,6 @@
 ##Functions
 
-Because you can't spell "functions" without "fun"!
+You can't spell "functions" without "fun"!
 
 On a more serious note, TSGL has the capability to graph mathematical functions. 
 
@@ -8,13 +8,13 @@ We've been working with the standard Canvas class, but there's also another type
 
 It's affectionately called the CartesianCanvas.
 
-Its a subclass of the Canvas class and so inherits and overrides many of the Canvas' methods as well as adds some of its own. 
+Its a subclass of the Canvas class and so inherits and overrides many of the Canvas methods as well as adds some of its own. 
 
 This type of Canvas has a Cartesian coordinate system. What that means is that instead of the point (0, 0) being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
 
 You can also draw axes on this type of Canvas which makes it a *LOT* easier to draw mathematical functions.
 
-Create a file a name it math.cpp. 
+Create a file a name it cartesian.cpp. 
 
 Let's start with a simple example:
 
@@ -23,7 +23,7 @@ Let's start with a simple example:
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
+  CartesianCanvas c(0, 0, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
   c.start();
   c.wait();
 }
@@ -31,17 +31,19 @@ int main() {
 
 Compile the code and run it. A blank gray screen should pop up.
 
-Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters. The constructor creates a CartesianCanvas with specified origin (0, 0) and a width of 500 and a height of 500. It then sets the left bound of the CartesianCanvas to -5, the bottom bound to -5, the right bound to 5, and the top bound to 50. It then gives the window a title, "Cartesian Example", and sets the timer length to FRAME.
+Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters. The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate (0,0), with a width of 500 and a height of 500. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is x = -5.0 in the Cartesian coordinate system, the bottom edge is y = -5.0, the right edge is x = +5.0, and the top edge is y = +50.0. It then gives the window a title, "Cartesian Example", and sets the optional timer length to 0.0 (which you can set explicitly if you so desire).
 
-Notice how you can set the center of the CartesianCanvas with the first two parameters. You can set it pretty much anywhere you want (within reason of course. It has to be within the range of the size of the screen.). 
+Notice how the Canvas has integer coordinates whereas the CartesianCanvas has Decimal coordinates. 
 
-You can also set the bounds of the graph in order to fit it to the screen. 
+Notice also how you can set the upper left corner of the CartesianCanvas with the first two arguments. These arguments can be used to position the canvas arbitrarily. You can set it pretty much anywhere you want (within reason of course. It has to be within the range of the size of the screen.). 
+
+You can use the 4th, 5th, 6th, and 7th arguments to set the bounds of the coordinate system with the screen.
 
 As mentioned before, the CartesianCanvas handles colors, shapes, and drawing loops in much the same way as a standard Canvas does. 
 
 Now, how can we graph mathematical functions?
 
-Well, let's first create a drawing loop and tell the CartesianCanvas to draw axes:
+Well, let's first tell the CartesianCanvas to draw axes:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -51,16 +53,14 @@ int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
   c.start();
   c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
-  while(c.getIsOpen()) {
-    c.drawAxes(0, 0, 1, 5);
-  }
+  c.drawAxes(0, 0, 1, 5);
   c.wait();
 }
 ~~~
 
 Recompile and run. The screen should pop up with a white background and axes drawn.
 
-The drawAxes() method takes in the center of the CartesianCanvas (in this case, (0, 0)) and the spacing in between the tick marks along the x-axis and the spacing in between the tick marks along the y-axis.
+The drawAxes() method takes in the CartesianCanvas origin (in this case, (0, 0)), the spacing between the tick marks along the x-axis, and the spacing between the tick marks along the y-axis.
 
 Now, let's graph a function!
 
@@ -68,7 +68,7 @@ Wait...how do we do that?
 
 It's rather simple really. TSGL comes with a predefined Function class that draws the graph of a generic function.
 
-To draw a specific mathematical function, we must inherit from this class:
+To draw a specific mathematical function, we must define it as a subclass of this class:
 
 ~~~{.cpp}
 class CotangentFunction : public Function {
@@ -76,9 +76,9 @@ class CotangentFunction : public Function {
 };
 ~~~  
 
-The subclass, CotangentFunction, inherits the necessary methods from Function in order to draw the Cotangent function. 
+The subclass, CotangentFunction, must define methods that are declared in Function, in order to draw the Cotangent function.
 
-In particular, we need this method from the Function class:
+In particular, we need to define this method that is declared in the Function class:
 
 ~~~{.cpp}
 virtual Decimal valueAt(Decimal x) const = 0;
@@ -94,12 +94,12 @@ That's exactly what we're going to do in the CotangentFunction class:
 class CotangentFunction : public Function {
  public:
     virtual Decimal valueAt(Decimal x) const {
-      return cos(x) / sin(x);  //This is how the Cotangent function defined
+      return cos(x) / sin(x);  //This is how the Cotangent function is defined
     }
 };
 ~~~
 
-As you can see, we define the valueAt() function and then return the cotangent function in the definition. 
+As you can see, we define the valueAt(x) function to return the cotangent of x.
 
 TSGL predefines the Power, Square Root, Sine, Cosine, Tangent, Absolute Value, Exponential, Natural Log, Common Log, Ceiling, Floor, and Round functions in a similar fashion. 
 
@@ -185,10 +185,8 @@ See Function.h for more information on the predefined functions in TSGL.
 
 If you ever want to graph a mathematical function that is not predefined, you will have to define it yourself in the same way as we did for the Cotangent function. 
 
-You can also add your predefined function to the Function.h file so that way others can utilize it too!
-
-Please note: The CartesianCanvas is perfect for drawing mathematical functions, the standard Canvas is not. Consider the standard Canvas as perfect for drawing animation loops and other things and the CartesianCanvas as perfect for drawing mathematical functions.
+Please note: The CartesianCanvas is intended for drawing mathematical functions, the standard Canvas is not. Consider the standard Canvas intended for drawing animation loops and other things and the CartesianCanvas intended for drawing mathematical functions.
 
 That completes this tutorial!
 
-In the next tutorial,"Using Keyboard & Mouse", we take a look at how to handle keyboard and mouse events!
+In the next tutorial, [[Using Keyboard & Mouse]], we take a look at how to handle keyboard and mouse events!
