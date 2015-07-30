@@ -36,11 +36,11 @@ Well, before I answer that, allow me to explain a crucial aspect of these method
 Taken from http://en.cppreference.com/w/cpp/language/lambda, a Lambda function:
 "Constructs a closure: an unnamed function object capable of capturing variables in scope."
 
-What does that mean? It is essentially a function within a function that takes in variables that are in scope. 
+What does that mean? It is essentially an un-named function within a function that takes in variables that are in scope. 
 
 "Okay, great" you may be thinking "but how does this relate to the methods?"
 
-In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function (*ONLY* for bindToButton(). In the bindToScroll(), the Lambda function is the only parameter.). 
+In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function (*ONLY* for bindToButton(). In the [bindToScroll()](, the Lambda function is the only parameter.). 
 
 Let's look at an example to make it clear:
 
