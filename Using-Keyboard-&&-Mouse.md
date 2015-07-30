@@ -166,7 +166,7 @@ Notice how there's a c.clear() statement in the draw loop? There's a way to regi
 
 We can use the spacebar to clear the Canvas. 
 
-To do so, we can bind the spacebar on-press event to the can.clear() call in a Lambda function:
+To do so, we can bind the spacebar on-press event to a Lambda function that will call the Canvas clear() method:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -227,7 +227,7 @@ Recompile and run. Now, draw a bunch of circles on the screen then press the spa
 
 You can also bind the mouse scroll wheel using the bindToScroll() method. All it takes is a Lambda function. You can check out an excellent example of using bindToScroll() method in [testMandelbrot.cpp](https://github.com/Calvin-CS/TSGL/blob/master/src/tests/testMandelbrot.cpp) located in the "tests" folder. 
 
-In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events. 
+In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events.
 
 See [Keynums.h](http://calvin-cs.github.io/TSGL/html/_keynums_8h_source.html) for constants that are mapped to specific keys on the keyboard as well as are mapped to the mouse buttons and scroll wheel. 
 
