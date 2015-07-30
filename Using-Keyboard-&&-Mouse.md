@@ -177,9 +177,12 @@ int main() {
                     }
                 );
 
-  //Bind the spacebar so that when it's pressed, the Canvas is cleared.
-  //(Yes, you can also pass in the Canvas as a parameter to the Lambda function).
-  //ANY variable that is in the scope of the Lambda function can be passed as a parameter.
+  //Bind the spacebar so that when it's pressed 
+  //the Canvas is cleared.
+  //(Yes, you can also pass in the Canvas as 
+  //a parameter to the Lambda function).
+  //ANY variable that is in the scope of the 
+  //Lambda function can be passed as a parameter.
   c.bindToButton(TSGL_SPACE, TSGL_PRESS, 
                     [&c]() {
                       c.clear();
