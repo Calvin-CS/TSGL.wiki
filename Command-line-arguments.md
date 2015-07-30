@@ -1,5 +1,3 @@
-***STILL A WORK IN PROGRESS***
-
 Love giving commands? This is the page for you!
 
 To begin, in the "tests" subfolder of the "src" folder of the TSGL source code there are a plethora of tests that you can launch individually.
@@ -62,21 +60,18 @@ int main(int argc, char * argv[]) {
 
 Since the types of elements in argv are char pointers, we need to convert them into integers for this example in order to use them for the width and the height of the Canvas. 
 
-atoi() converts alphabet characters into integers. 
+```atoi()``` converts alphabet characters into integers. 
 
 Compile the code. Now that we have added command-line argument capabilities to our code, we *MUST* pass some of them. 
 
 Attempting to run the code without command-line arguments now will trigger a segmentation fault (an error). 
 
-To run a program with command-line arguments depends on your system's OS. 
+To run a program with command-line arguments depends on your system's OS. There are videos that can show you how to run an individual test file in the TSGL bin folder from the command-line:
 
-If you are a Linux/Mac user, this is how you would pass them:
-
-./nameOfCodeFile argument1 argument2 argument3 ...
+* Linux/Mac: https://www.youtube.com/watch?v=ASMtIoJFJVI
+* Windows: 
 
 This code is being run on a Linux machine, so the tutorial will continue using this format.
-
-See the videos on running individual tests with command-line arguments for more details (links are in the main readme of this repository).
 
 When you run the code with command-line arguments, the screen should appear but in a different size.
 
@@ -101,7 +96,7 @@ Now compile and run the code without command-line arguments. The window should s
 
 The checks are essentially conditional operators that are laid out as follows:
 
-(conditional statment) ? expression_if_true : expression_if_false;
+(conditional statement) ? expression_if_true : expression_if_false;
 
 What this means is that it evaluates a conditional statement (usually a boolean expression) and if it evaluates to true then it assigns the first expression and if it evaluates to false then it assigns the second expression to the variable.
 
@@ -119,7 +114,7 @@ int main(int argc, char * argv[]) {
   int width = (argc > 1) ? atoi(argv[1]) : 600;  //Checks for command-line arguments
   int height = (argc > 2) ? atoi(argv[2]) : 800;
   if(width <= 0 || height <= 0) {  //Check for negative or zero values
-    width = height = 800;
+    width = height = 800;  //Set defaults if invalid widths or heights
   }
   Canvas c(0, 0, width, height, "Command-line Example", FRAME);  //Pass them as parameters
   c.start();
