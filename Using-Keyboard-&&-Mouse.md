@@ -102,17 +102,17 @@ Now, in the definition of the Lambda function, you can alter the reference param
 
 The mouse click and release event are bound to the Lambda functions that set a boolean variable to true and false (respectively). 
 
+"Bound" means that the corresponding Lambda function will be invoked once the action occurs.
+
 Once the mouse has been clicked, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```switch``` changes to true. 
 
 Once it has been released, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```switch``` changes to false.
-
-"Bound" means that the corresponding Lambda function will be invoked once the action occurs.
 
 As you can see, whenever the left mouse button is clicked, the boolean variable "switch" is set to true and when the left mouse button is released it is set to false. 
 
 Now, how do we get the Canvas to draw stuff once the mouse button is clicked? 
 
-Like so:
+In the conditional for the boolean ```switch1```, if it has been set to ```true``` then we can have the Canvas draw a circle that is centered by the mouse's x and y-coordinates:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -148,7 +148,7 @@ int main() {
     c.setFont("assets/freefont/FreeMono.ttf");
     if(switch1) {
       c.drawText("YES", 250, 250, 30, GREEN);
-      c.drawCircle(x, y, 20, 32, BLACK, true);
+      c.drawCircle(x, y, 20, 32, BLACK, true);  //Draw the circle
     } else {
       c.drawText("NO", 250, 250, 30, RED);
     }
@@ -214,7 +214,7 @@ int main() {
     c.setFont("assets/freefont/FreeMono.ttf");
     if(switch1) {
       c.drawText("YES", 270, 270, 30, GREEN);
-      c.drawCircle(x, y, 20, 32, BLACK, true);
+      c.drawCircle(x, y, 20, 32, BLACK, true);  //Draw the circle
     } else {
       c.drawText("NO", 250, 250, 30, RED);
     }
