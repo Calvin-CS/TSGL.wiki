@@ -88,6 +88,8 @@ int main() {
 
 Recompile and run. The word "NO" should appear in red on the screen. Click the screen with the left mouse button. "NO" should now change to "YES" in green.
 
+In the bindToButton() method, it takes in three parameters: A key or button to bind to (e.g. TSGL_A for the 'A' key), an event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released), and an unnamed function that will be passed to bindToButton() when that method is invoked.  
+
 As you can see, whenever the left mouse button is clicked, the boolean variable "switch" is set to true and when the left mouse button is released it is set to false. 
 
 The mouse click and release event are associated with the Lambda functions that set a boolean variable to true and false (respectively). 
