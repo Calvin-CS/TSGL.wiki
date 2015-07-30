@@ -183,7 +183,7 @@ To make it go faster, simply change the second parameter:
 c.drawFunction(cot, FRAME/2);
 ~~~
 
-This makes it so that a point is drawn every FRAME/2 of a second (or 1/120th of a second).
+This makes it so that the thread sleeps for every FRAME/2 of a second (or 1/120th of a second) and then a point is drawn on the Canvas.
 
 There's also a third optional parameter which is the color of the function (set to BLACK by default).
 
