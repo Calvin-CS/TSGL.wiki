@@ -15,7 +15,7 @@ Let's begin by creating and initializing a Canvas object:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
+  Canvas c(0, 0, 500, 500, "I/O Example");
   c.start();
   c.wait();
 }
@@ -23,7 +23,7 @@ int main() {
 
 Compile and run. A blank screen should appear.
 
-Now, if you've taken a look at the Doxygen documentation for Canvas, you may have seen that it has two methods: "bindToButton()" and "bindToScroll()".
+Now, if you've taken a look at the [TSGL API documentation](http://calvin-cs.github.io/TSGL/html/index.html) for Canvas, you may have seen that it has two methods: [bindToButton()](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_canvas.html#a26f2f1acf2b80eee95e42bc13dbc7600) and [bindToScroll()](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_canvas.html#aecd3d94790d2e660db380a5e951ae394).
 
 These two methods are where the I/O magic happens.
 
