@@ -151,9 +151,9 @@ int main() {
   c.start();
   c.setBackgroundColor(WHITE);
   CotangentFunction cot;  //Create an instance of the CotangentFunction class
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.drawAxes(0, 0, 1, 5);
-    c.drawFunction(cot, FRAME); //Draw it onto the CartesianCanvas
+    c.drawFunction(cot); //Draw it onto the CartesianCanvas
   }
   c.wait();
 }
@@ -161,17 +161,21 @@ int main() {
 
 Recompile and run. The graph of the Cotangent function should be drawn!
 
-It's a little slow though....how can we speed up the drawing?
+We didn't see it being drawn though...
 
-Well, take a look at the drawFunction() method:
+That's because we omitted a second parameter, which is the length of time that we should have the main thread sleep for so that it can be in sync with the Canvas.
+
+Omitting this parameter just draws the entire drawing in one go and so therefore, we can't see it.
+
+We can change this, however, by not omitting the second parameter:
 
 ~~~{.cpp}
 c.drawFunction(cot, FRAME);
 ~~~
 
-It takes two parameters: An instance of the class of the function to draw (in this case, the Cotangent function), and the time to sleep in between plotting points of the function. What the second parameter entails is the time it takes to draw a point of the function. 
+By placing FRAME as the second parameter, we tell the main thread to sleep for FRAME seconds (1/60th of a second) and then that syncs with the Canvas so that we can see the drawing actually occurring.
 
-In this case, it takes a FRAME of a second in order to draw a point of the Cotangent function. (1/60th of a second).
+It's a little slow though, how can we speed it up?
 
 To make it go faster, simply change the second parameter:
 
@@ -179,9 +183,11 @@ To make it go faster, simply change the second parameter:
 c.drawFunction(cot, FRAME/2);
 ~~~
 
-This makes it so that a point is drawn every FRAME/2 of a second (or 1/30th of a second).
+This makes it so that a point is drawn every FRAME/2 of a second (or 1/120th of a second).
 
-See Function.h for more information on the predefined functions in TSGL.
+There's also a third optional parameter which is the color of the function (set to BLACK by default).
+
+See [Function.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_function.html) for more information on the predefined functions in TSGL.
 
 If you ever want to graph a mathematical function that is not predefined, you will have to define it yourself in the same way as we did for the Cotangent function. 
 
