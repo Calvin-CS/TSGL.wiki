@@ -57,24 +57,28 @@ int main() {
 
   //Bind the left mouse button so that when it's pressed 
   //the boolean switch is set to true.
-  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
-     switch1 = true;
-  });
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, 
+                    [&switch1]() {
+                          switch1 = true;
+                    }
+                );
 
   //Bind the left mouse button again so that when it's released 
   //the boolean switch is set to false.
-  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
-    switch1 = false;
-  });
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, 
+                    [&switch1]() {
+                          switch1 = false;
+                    }
+                );
 
   //Drawing loop
   while(c.isOpen()) {
     c.sleep();
     c.setFont("assets/freefont/FreeMono.ttf");
     if(switch1) {
-    c.drawText("YES", 250, 250, 30, GREEN);
+      c.drawText("YES", 250, 250, 30, GREEN);
     } else {
-    c.drawText("NO", 250, 250, 30, RED);
+      c.drawText("NO", 250, 250, 30, RED);
     }
     c.clear();
   }
@@ -105,15 +109,19 @@ int main() {
 
   //Bind the left mouse button so that when it's pressed
   //the boolean switch is set to true.
-  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
-     switch1 = true;
-  });
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, 
+                    [&switch1]() {
+                          switch1 = true;
+                    }
+                );
 
   //Bind the left mouse button again so that when it's released 
   //the boolean switch is set to false.
-  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
-    switch1 = false;
-  });
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, 
+                    [&switch1]() {
+                          switch1 = false;
+                    }
+                );
 
   //Drawing loop
   while(c.isOpen()) {
@@ -121,10 +129,10 @@ int main() {
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
     c.setFont("assets/freefont/FreeMono.ttf");
     if(switch1) {
-    c.drawText("YES", 250, 250, 30, GREEN);
-    c.drawCircle(x, y, 20, 32, BLACK, true);
+      c.drawText("YES", 250, 250, 30, GREEN);
+      c.drawCircle(x, y, 20, 32, BLACK, true);
     } else {
-    c.drawText("NO", 250, 250, 30, RED);
+      c.drawText("NO", 250, 250, 30, RED);
     }
     c.clear();
   }
@@ -155,22 +163,28 @@ int main() {
 
   //Bind the left mouse button so that when it's pressed 
   //the boolean switch is set to true.
-  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
-     switch1 = true;
-  });
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, 
+                    [&switch1]() {
+                          switch1 = true;
+                    }
+                );
 
   //Bind the left mouse button again so that when it's released 
   //the boolean switch is set to false.
-  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
-    switch1 = false;
-  });
+  c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, 
+                    [&switch1]() {
+                          switch1 = false;
+                    }
+                );
 
   //Bind the spacebar so that when it's pressed, the Canvas is cleared.
   //(Yes, you can also pass in the Canvas as a parameter to the Lambda function).
   //ANY variable that is in the scope of the Lambda function can be passed as a parameter.
-  c.bindToButton(TSGL_SPACE, TSGL_PRESS, [&c]() {
-    c.clear();
-  });
+  c.bindToButton(TSGL_SPACE, TSGL_PRESS, 
+                    [&c]() {
+                      c.clear();
+                    }
+                );
 
   //Drawing loop
   while(c.isOpen()) {
@@ -178,10 +192,10 @@ int main() {
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
     c.setFont("assets/freefont/FreeMono.ttf");
     if(switch1) {
-    c.drawText("YES", 270, 270, 30, GREEN);
-    c.drawCircle(x, y, 20, 32, BLACK, true);
+      c.drawText("YES", 270, 270, 30, GREEN);
+      c.drawCircle(x, y, 20, 32, BLACK, true);
     } else {
-    c.drawText("NO", 250, 250, 30, RED);
+      c.drawText("NO", 250, 250, 30, RED);
     }
   }
   c.wait();
@@ -190,11 +204,11 @@ int main() {
 
 Recompile and run. Now, draw a bunch of circles on the screen then press the spacebar. The screen should be cleared and the word "NO" should be the only thing on it.
 
-You can also bind the mouse scroll wheel using the bindToScroll() method. All it takes is a Lambda function. You can check out an excellent example of using bindToScroll() method in testMandelbrot.cpp located in the "tests" folder. 
+You can also bind the mouse scroll wheel using the bindToScroll() method. All it takes is a Lambda function. You can check out an excellent example of using bindToScroll() method in [testMandelbrot.cpp](https://github.com/Calvin-CS/TSGL/blob/master/src/tests/testMandelbrot.cpp) located in the "tests" folder. 
 
 In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events. 
 
-See Keynums.h for constants that are mapped to specific keys on the keyboard as well as are mapped to the mouse buttons and scroll wheel. 
+See [Keynums.h](http://calvin-cs.github.io/TSGL/html/_keynums_8h_source.html) for constants that are mapped to specific keys on the keyboard as well as are mapped to the mouse buttons and scroll wheel. 
 
 The CartesianCanvas handles I/O in exactly the same way as the standard Canvas does (since it is a subclass of the Canvas class). 
 
