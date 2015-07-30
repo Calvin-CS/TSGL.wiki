@@ -71,7 +71,7 @@ c.drawLine(10, 20, 30, 40, BLACK);
 
 The method takes in the first x and y-coordinate for a points and the x and y-coordinate for a second point and draws a black line from the first to the second point.
 
-Check out the documentation for the Canvas class in the "Doxygen" page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
+Check out the documentation for the [[Canvas]](http://calvin-cs.github.io/TSGL/html/_canvas_8h_source.html) class in the [[TSGL API]] page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
 
 As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system).
 
