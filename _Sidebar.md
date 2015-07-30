@@ -12,6 +12,7 @@
 
 ## Tutorials ##
 * [[Using Shapes]]
+* [[Using Text]]
 * [[Using Colors]]
 * [[Animation Loops]]
 * [[Using Functions]]
