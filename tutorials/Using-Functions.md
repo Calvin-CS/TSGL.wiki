@@ -50,7 +50,7 @@ Well, let's first tell the CartesianCanvas to draw axes:
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
+  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
   c.start();
   c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
   c.drawAxes(0, 0, 1, 5);
@@ -119,12 +119,10 @@ class CotangentFunction : public Function {
 };
 
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
+  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
   c.start();
-  c.setBackgroundColor(WHITE);
-  while(c.getIsOpen()) {
-    c.drawAxes(0, 0, 1, 5);
-  }
+  c.setBackgroundColor(WHITE); //Set the color to white to see the axes better
+  c.drawAxes(0, 0, 1, 5);
   c.wait();
 }
 ~~~
@@ -149,10 +147,10 @@ class CotangentFunction : public Function {
 int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
   c.start();
-  c.setBackgroundColor(WHITE);
+  c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
   CotangentFunction cot;  //Create an instance of the CotangentFunction class
+  //Drawing loop
   while(c.isOpen()) {
-    c.drawAxes(0, 0, 1, 5);
     c.drawFunction(cot); //Draw it onto the CartesianCanvas
   }
   c.wait();
