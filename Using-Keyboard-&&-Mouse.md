@@ -40,7 +40,7 @@ What does that mean? It is essentially an un-named function within a function th
 
 "Okay, great" you may be thinking "but how does this relate to the methods?"
 
-In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function (*ONLY* for bindToButton(). In the [bindToScroll()](, the Lambda function is the only parameter.). 
+In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function (*ONLY* for bindToButton(). In bindToScroll(), the Lambda function is the only parameter.). 
 
 Let's look at an example to make it clear:
 
@@ -51,21 +51,24 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
-  //This variable is in the scope of the Lambda function; they can be passed in.
+  //This variable is in the scope of the Lambda function. 
+  //It can be passed in.
   bool switch1 = false;
 
-  //Bind the left mouse button so that when it's pressed, the boolean switch is set to true.
+  //Bind the left mouse button so that when it's pressed 
+  //the boolean switch is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
      switch1 = true;
   });
 
-  //Bind the left mouse button again so that when it's released, the boolean switch is set to false.
+  //Bind the left mouse button again so that when it's released 
+  //the boolean switch is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
     switch1 = false;
   });
 
   //Drawing loop
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.sleep();
     c.setFont("assets/freefont/FreeMono.ttf");
     if(switch1) {
@@ -96,21 +99,24 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
-  //This variable is in the scope of the Lambda function; they can be passed in.
+  //This variable is in the scope of the Lambda function 
+  //It can be passed in.
   bool switch1 = false;
 
-  //Bind the left mouse button so that when it's pressed, the boolean switch is set to true.
+  //Bind the left mouse button so that when it's pressed
+  //the boolean switch is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
      switch1 = true;
   });
 
-  //Bind the left mouse button again so that when it's released, the boolean switch is set to false.
+  //Bind the left mouse button again so that when it's released 
+  //the boolean switch is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
     switch1 = false;
   });
 
   //Drawing loop
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.sleep();
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
     c.setFont("assets/freefont/FreeMono.ttf");
@@ -143,15 +149,18 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 500, "I/O Example", FRAME);
   c.start();
-  //This variable is in the scope of the Lambda function; they can be passed in.
+  //This variable is in the scope of the Lambda function.
+  //It can be passed in.
   bool switch1 = false;
 
-  //Bind the left mouse button so that when it's pressed, the boolean switch is set to true.
+  //Bind the left mouse button so that when it's pressed 
+  //the boolean switch is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, [&switch1]() {
      switch1 = true;
   });
 
-  //Bind the left mouse button again so that when it's released, the boolean switch is set to false.
+  //Bind the left mouse button again so that when it's released 
+  //the boolean switch is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, [&switch1]() {
     switch1 = false;
   });
@@ -164,7 +173,7 @@ int main() {
   });
 
   //Drawing loop
-  while(c.getIsOpen()) {
+  while(c.isOpen()) {
     c.sleep();
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
     c.setFont("assets/freefont/FreeMono.ttf");
@@ -191,4 +200,4 @@ The CartesianCanvas handles I/O in exactly the same way as the standard Canvas d
 
 That completes this tutorial!
 
-Next up, we take a look at using command-line arguments in our animations.
+Next up, in [[Command-line arguments]], we take a look at using command-line arguments in our animations.
