@@ -90,9 +90,25 @@ Recompile and run. The word "NO" should appear in red on the screen. Click the s
 
 In the bindToButton() method, it takes in three parameters: A key or button to bind to (e.g. TSGL_A for the 'A' key), an event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released), and an unnamed function that will be passed to bindToButton() when that method is invoked.  
 
-As you can see, whenever the left mouse button is clicked, the boolean variable "switch" is set to true and when the left mouse button is released it is set to false. 
+Allow us to explain Lambda functions a little more in-depth.
 
-The mouse click and release event are associated with the Lambda functions that set a boolean variable to true and false (respectively). 
+The variables in the brackets are actual variables outside of the function that are in scope and that can be passed into the function. The amperstand makes the variable a reference parameter. In a nutshell, that means that whatever you do to that parameter in the function will affect the variable being passed as the parameter. So, if we passed the boolean ```switch``` as the parameter and it has a value of ```false``` before passing it as a parameter. If we change the value of the parameter in the function to ```true```, then the variable ```switch``` will no longer have ```false``` as its value and will now have ```true``` as its value. 
+
+The variables *MUST* be passed as reference parameters.
+
+Passing reference variables to the unnamed Lambda function is called "capturing" the parameters.
+
+Now, in the definition of the Lambda function, you can alter the reference parameters so that whenever the Lambda function is invoked the reference parameters are changed to values you want to assign to them. 
+
+The mouse click and release event are bound to the Lambda functions that set a boolean variable to true and false (respectively). 
+
+Once the mouse has been clicked, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```switch``` changes to true. 
+
+Once it has been released, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```switch``` changes to false.
+
+"Bound" means that the corresponding Lambda function will be invoked once the action occurs.
+
+As you can see, whenever the left mouse button is clicked, the boolean variable "switch" is set to true and when the left mouse button is released it is set to false. 
 
 Now, how do we get the Canvas to draw stuff once the mouse button is clicked? 
 
