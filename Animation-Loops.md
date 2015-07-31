@@ -146,9 +146,9 @@ In sum, in order to have an animation, follow these steps:
 3). In between the calls to the start() and wait methods, place the drawing loop: 
 ~~~{.cpp}
 while(canvasName.isOpen()) {
-canvasName.sleep();
-//Code to draw something....
-canvasName.clear(); //At the very end of the loop
+  canvasName.sleep();
+  //Code to draw something....
+  canvasName.clear(); //At the very end of the loop
 }
 ~~~
 
