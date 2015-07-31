@@ -29,7 +29,7 @@ The drawCircle() method takes these parameters:
 * The color of the circle (optional parameter; set to ```BLACK``` by default).
 * A boolean that determines whether the circle is filled or not (optional parameter; set to ```true``` by default). 
 
-The drawCircle() function lets you specify the two optional arguments; the color to be used (default BLACK) and a boolean indicating whether the circle should be filled (default true) like so:
+The drawCircle() function lets you specify the two optional arguments; the color to be used (default ```BLACK```) and a boolean indicating whether the circle should be filled (default ```true```) like so:
 
 ~~~{.cpp}
   c.drawCircle(250, 300, 50, 32, RED, false);  //Color = RED, filled = false
