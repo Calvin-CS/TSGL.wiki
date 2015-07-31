@@ -18,45 +18,69 @@ int main() {
 }
 ~~~
 
-Compile and run it. A window should appear with a circle drawn in the center. The c.drawCircle() method takes as parameters the x and y-coordinates for the center of the circle, the radius, the resolution of the circle (32 or 64. 64 makes it look nicer and smoother), the color, and a boolean which determines if the circle should be filled or not.
+Compile and run it. A window should appear with a circle drawn in the center. 
 
-The last two parameters; color and boolean for filling, are optional and will be set to default arguments if they are not set explicitly. 
+The drawCircle() method takes these parameters:
 
-You can set them explicitly if you want to, however:
+* x-coordinate for the center of the circle (```250```).
+* y-coordinate for the center of the circle (```300```).
+* The radius of the circle (```50```).
+* The resolution of the circle (32 or 64; 64 makes it look nicer and smoother) (```32```). 
+* The color of the circle (optional parameter; set to ```BLACK``` by default).
+* A boolean that determines whether the circle is filled or not (optional parameter; set to ```false``` by default). 
+
+The drawCircle() function lets you specify the two optional arguments; the color to be used (default BLACK) and a boolean indicating whether the circle should be filled (default false) like so:
 
 ~~~{.cpp}
-  c.drawCircle(250, 300, 50, 32, RED, false);
+  c.drawCircle(250, 300, 50, 32, RED, true);  //Color = RED, filled = true
 ~~~
 
-Rectangles are drawn in a similar fashion (and also have optional color and filling parameters):
+Rectangles are drawn in a similar fashion:
 
 ~~~{.cpp}
-c.drawRectangle(50, 100, 100, 200, BLACK, true);
+  c.drawRectangle(50, 100, 100, 200);
 ~~~
 
-The method takes in the coordinates for the top left corner of the rectangle and the bottom right corner of the rectangle and draws it onto the Canvas in black. Since the boolean value for filling the shape is set to ```true``` the rectangle drawn on the Canvas will be filled black.
+drawRectangle() takes in these parameters:
+
+* x-coordinate for the top left corner of the rectangle (```50```).
+* y-coordinate for the top left corner of the rectangle (```100```).
+* x-coordinate for the bottom right corner of the rectangle (```100```).
+* y-coordinate for the bottom right corner of the rectangle (```200```).
+* The color of the rectangle (optional parameter; set to ```BLACK``` by default).
+* A boolean that determines whether the rectangle is filled or not (optional parameter; set to ```false``` by default).
 
 How about a triangle? Well:
 
 ~~~{.cpp}
-c.drawTriangle(150, 100, 250, 200, 150, 300, RED, false);  //Last two parameters are also optional
+  c.drawTriangle(150, 100, 250, 200, 150, 300);
 ~~~
 
-The method takes in the coordinates for the three points of the triangle: (150, 100), (250, 200), and (150, 300). It then draws the triangle in red without filling it.
+drawTriangle() takes in these parameters:
 
-In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last two are for the color and whether or not it should be filled.
+* x-coordinate for the first point of the triangle (```150```).
+* y-coordinate for the first point of the triangle (```100```).
+* x-coordinate for the second point of the triangle (```250```).
+* y-coordinate for the second point of the triangle (```200```).
+* x-coordinate for the third point of the triangle (```150```).
+* y-coordinate for the third point of the triangle (```300```).
+* The color of the triangle (optional parameter; set to ```BLACK``` by default).
+* A boolean that determines whether the triangle is filled or not (optional parameter; set to ```false``` by default).
+
+In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last two are optional and are for the color and whether or not it should be filled.
 
 Putting all of this code together:
+
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 600, "Shapes!", FRAME);
+  Canvas c(0, 0, 500, 600, "Shapes!");
   c.start();
-  c.drawCircle(250, 300, 50, 32, BLACK, false);
-  c.drawRectangle(50, 100, 100, 200, BLACK, true);
-  c.drawTriangle(150, 100, 250, 200, 150, 300, RED, false);
+  c.drawCircle(250, 300, 50, 32);  //Circle
+  c.drawRectangle(50, 100, 100, 200);  //Rectangle
+  c.drawTriangle(150, 100, 250, 200, 150, 300);  //Triangle
   c.wait();
 }
 ~~~
@@ -66,10 +90,16 @@ Compile and run it. A circle, red triangle, and black rectangle should appear on
 You can also draw regular lines:
 
 ~~~{.cpp}
-c.drawLine(10, 20, 30, 40, BLACK);
+c.drawLine(10, 20, 30, 40, PURPLE);
 ~~~
 
-The method takes in the first x and y-coordinate for a points and the x and y-coordinate for a second point and draws a black line from the first to the second point.
+drawLine() takes in these parameters:
+
+* x-coordinate of the first point of the line (```10```).
+* y-coordinate of the first point of the line (```20```).
+* x-coordinate of the second point of the line (```30```).
+* y-coordinate of the second point of the line (```40```).
+* The color of the line (```PURPLE```) (set to ```BLACK``` by default if not explicitly set).
 
 Check out the documentation for the [Canvas](http://calvin-cs.github.io/TSGL/html/_canvas_8h_source.html) class in the [[TSGL API]] page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
 
