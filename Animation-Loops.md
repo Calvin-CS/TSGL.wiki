@@ -95,7 +95,7 @@ int main() {
     c.sleep();
     //Let's draw a circle!
     //Pass the x and y coordinates
-    c.drawCircle(x, y, 50, 32, BLACK, false);
+    c.drawCircle(x, y, 50, 32);
     //And change the x-coordinate once the circle has been drawn
     x += 5;
   }
@@ -122,7 +122,7 @@ int main() {
     c.sleep();
     //Let's draw a circle!
     //Pass the x and y coordinates
-    c.drawCircle(x, y, 50, 32, BLACK, false);
+    c.drawCircle(x, y, 50, 32);
     //And change the x-coordinate once the circle has been drawn
     x += 5;
     c.clear(); //New statement
