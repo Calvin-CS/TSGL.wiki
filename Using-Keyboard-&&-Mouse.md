@@ -36,11 +36,13 @@ Well, before I answer that, allow me to explain a crucial aspect of these method
 Taken from http://en.cppreference.com/w/cpp/language/lambda, a Lambda function:
 "Constructs a closure: an unnamed function object capable of capturing variables in scope."
 
-What does that mean? It is essentially an un-named function within a function that takes in variables that are in scope. 
+What does that mean? 
+
+It is essentially an unnamed function that can access any variables that are in scope, and that can be passed as an argument to another function.
 
 "Okay, great" you may be thinking "but how does this relate to the methods?"
 
-In order to do I/O stuff, the two methods take in Lambda functions as a parameter. Then, in the method, the passed key and action are associated with the corresponding Lambda function (*ONLY* for bindToButton(). In bindToScroll(), the Lambda function is the only parameter.). 
+In order to handle mouse and/or keyboard I/O, the bindToButton() and bindToScroll() methods each take a Lambda function as an argument. In the bindToButton() method, the Lambda function is associated with a keyboard key or mouse button and an action, which are also passed as arguments. In the bindToScroll() method, the Lambda function is the only argument.
 
 Let's look at an example to make it clear:
 
@@ -53,21 +55,21 @@ int main() {
   c.start();
   //This variable is in the scope of the Lambda function. 
   //It can be passed in.
-  bool switch1 = false;
+  bool leftMouseButtonPressed = false;
 
   //Bind the left mouse button so that when it's pressed 
-  //the boolean switch is set to true.
+  //the boolean is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, 
-                    [&switch1]() {
-                          switch1 = true;
+                    [&leftMouseButtonPressed]() {
+                          leftMouseButtonPressed = true;
                     }
                 );
 
   //Bind the left mouse button again so that when it's released 
-  //the boolean switch is set to false.
+  //the boolean is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, 
-                    [&switch1]() {
-                          switch1 = false;
+                    [&leftMouseButtonPressed]() {
+                          leftMouseButtonPressed = false;
                     }
                 );
 
@@ -75,7 +77,7 @@ int main() {
   while(c.isOpen()) {
     c.sleep();
     c.setFont("assets/freefont/FreeMono.ttf");
-    if(switch1) {
+    if(leftMouseButtonPressed) {
       c.drawText("YES", 250, 250, 30, GREEN);
     } else {
       c.drawText("NO", 250, 250, 30, RED);
@@ -92,7 +94,7 @@ In the bindToButton() method, it takes in three parameters: A key or button to b
 
 Allow us to explain Lambda functions a little more in-depth.
 
-The variables in the brackets are actual variables outside of the function that are in scope and that can be passed into the function. The amperstand makes the variable a reference parameter. In a nutshell, that means that whatever you do to that parameter in the function will affect the variable being passed as the parameter. So, if we passed the boolean ```switch``` as the parameter and it has a value of ```false``` before passing it as a parameter. If we change the value of the parameter in the function to ```true```, then the variable ```switch``` will no longer have ```false``` as its value and will now have ```true``` as its value. 
+The variables in the brackets are actual variables outside of the function that are in scope and that can be passed into the function. The amperstand makes the variable a reference parameter. In a nutshell, that means that whatever you do to that parameter in the function will affect the variable being passed as the parameter. So, if we passed a boolean ```switch``` as the parameter and it has a value of ```false``` before passing it as a parameter; If we change the value of the parameter in the function to ```true```, then the variable ```switch``` will no longer have ```false``` as its value and will now have ```true``` as its value. 
 
 The variables *MUST* be passed as reference parameters.
 
@@ -104,15 +106,15 @@ The mouse click and release event are bound to the Lambda functions that set a b
 
 "Bound" means that the corresponding Lambda function will be invoked once the action occurs.
 
-Once the mouse has been clicked, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```switch``` changes to true. 
+Once the mouse has been clicked, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to true. 
 
-Once it has been released, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```switch``` changes to false.
+Once it has been released, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to false.
 
-As you can see, whenever the left mouse button is clicked, the boolean variable "switch" is set to true and when the left mouse button is released it is set to false. 
+As you can see, whenever the left mouse button is clicked, the boolean variable "leftMouseButtonPressed" is set to true and when the left mouse button is released it is set to false. 
 
 Now, how do we get the Canvas to draw stuff once the mouse button is clicked? 
 
-In the conditional for the boolean ```switch1```, if it has been set to ```true``` then we can have the Canvas draw a circle that is centered by the mouse's x and y-coordinates:
+In the conditional for the boolean ```leftMouseButtonPressed```, if it has been set to ```true``` then we can have the Canvas draw a circle that is centered by the mouse's x and y-coordinates:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -123,21 +125,21 @@ int main() {
   c.start();
   //This variable is in the scope of the Lambda function 
   //It can be passed in.
-  bool switch1 = false;
+  bool leftMouseButtonPressed = false;
 
   //Bind the left mouse button so that when it's pressed
-  //the boolean switch is set to true.
+  //the boolean is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, 
-                    [&switch1]() {
-                          switch1 = true;
+                    [&leftMouseButtonPressed]() {
+                          leftMouseButtonPressed = true;
                     }
                 );
 
   //Bind the left mouse button again so that when it's released 
-  //the boolean switch is set to false.
+  //the boolean is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, 
-                    [&switch1]() {
-                          switch1 = false;
+                    [&leftMouseButtonPressed]() {
+                          leftMouseButtonPressed = false;
                     }
                 );
 
@@ -146,7 +148,7 @@ int main() {
     c.sleep();
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
     c.setFont("assets/freefont/FreeMono.ttf");
-    if(switch1) {
+    if(leftMouseButtonPressed) {
       c.drawText("YES", 250, 250, 30, GREEN);
       c.drawCircle(x, y, 20, 32, BLACK, true);  //Draw the circle
     } else {
@@ -177,21 +179,21 @@ int main() {
   c.start();
   //This variable is in the scope of the Lambda function.
   //It can be passed in.
-  bool switch1 = false;
+  bool leftMouseButtonPressed = false;
 
   //Bind the left mouse button so that when it's pressed 
-  //the boolean switch is set to true.
+  //the boolean is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS, 
-                    [&switch1]() {
-                          switch1 = true;
+                    [&leftMouseButtonPressed]() {
+                          leftMouseButtonPressed = true;
                     }
                 );
 
   //Bind the left mouse button again so that when it's released 
-  //the boolean switch is set to false.
+  //the boolean is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE, 
-                    [&switch1]() {
-                          switch1 = false;
+                    [&leftMouseButtonPressed]() {
+                          leftMouseButtonPressed = false;
                     }
                 );
 
@@ -212,7 +214,7 @@ int main() {
     c.sleep();
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
     c.setFont("assets/freefont/FreeMono.ttf");
-    if(switch1) {
+    if(leftMouseButtonPressed) {
       c.drawText("YES", 270, 270, 30, GREEN);
       c.drawCircle(x, y, 20, 32, BLACK, true);  //Draw the circle
     } else {
