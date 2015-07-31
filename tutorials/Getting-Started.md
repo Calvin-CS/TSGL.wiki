@@ -27,10 +27,6 @@ int main() {
 
 This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 200 and a height of 300. It has a title, "Hello World!".
 
-There is also an optional timer length parameter in the Canvas constructor which will be set to 0.0 seconds if it is not explicitly set. 
-
-The timer keeps the Canavs in sync essentially. It will expire every so often and once it does the Canvas will update itself and draw whatever it needs to on the screen. 
-
 The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
 
 In between the c.start() and c.wait() statements is where the magic happens. We will place a new statement which will draw text to the Canvas:
@@ -40,7 +36,7 @@ In between the c.start() and c.wait() statements is where the magic happens. We 
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 200, 300, "Hello World!", FRAME);
+  Canvas c(0, 0, 200, 300, "Hello World!");
   c.start();
   c.setFont("assets/freefont/FreeMono.ttf");
   c.drawText("Hello World!", 50, 150, 20, BLACK);
