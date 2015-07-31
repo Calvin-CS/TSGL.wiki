@@ -87,7 +87,7 @@ int main() {
 }
 ~~~
 
-Recompile and run. The word "NO" should appear in red on the screen. Click the screen with the left mouse button. "NO" should now change to "YES" in green.
+Recompile and run. A rectangle should appear in red on the screen. Click the screen with the left mouse button. The color of the rectangle should change to green.
 
 In the bindToButton() method, it takes in three parameters: A key or button to bind to (e.g. TSGL_A for the 'A' key), an event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released), and an unnamed function that will be passed to bindToButton() when that method is invoked.  
 
@@ -222,7 +222,7 @@ int main() {
 }
 ~~~
 
-Recompile and run. Now, draw a bunch of circles on the screen then press the spacebar. The screen should be cleared and the word "NO" should be the only thing on it.
+Recompile and run. Now, draw a bunch of circles on the screen then press the spacebar. The screen should be cleared and the red rectangle should be the only thing on it.
 
 You can also bind the mouse scroll wheel using the bindToScroll() method. All it takes is a Lambda function. You can check out an excellent example of using bindToScroll() method in [testMandelbrot.cpp](https://github.com/Calvin-CS/TSGL/blob/master/src/tests/testMandelbrot.cpp) located in the "tests" folder. 
 
