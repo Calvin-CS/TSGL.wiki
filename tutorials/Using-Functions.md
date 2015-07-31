@@ -68,14 +68,18 @@ int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
   c.start();
   c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
-  c.drawAxes(0, 0, 1, 5);
+  c.drawAxes(0.0, 0.0, 1.0, 5.0);
   c.wait();
 }
 ~~~
 
 Recompile and run. The screen should pop up with a white background and axes drawn.
 
-The drawAxes() method takes in the CartesianCanvas origin (in this case, (0, 0)), the spacing between the tick marks along the x-axis, and the spacing between the tick marks along the y-axis.
+The drawAxes() method takes in these parameters:
+* x-coordinate of the center of the CartesianCanvas (```0.0```).
+* y-coordinate of the center of the CartesianCanvas (```0.0```).
+* The spacing between the tick marks along the x-axis (```1.0```).
+* The spacing between the tick marks along the y-axis (```5.0```).
 
 Now, let's graph a function!
 
@@ -137,7 +141,7 @@ int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
   c.start();
   c.setBackgroundColor(WHITE); //Set the color to white to see the axes better
-  c.drawAxes(0, 0, 1, 5);
+  c.drawAxes(0.0, 0.0, 1.0, 5.0);
   c.wait();
 }
 ~~~
@@ -163,6 +167,7 @@ int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
   c.start();
   c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
+  c.drawAxes(0.0, 0.0, 1.0, 5.0);
   CotangentFunction cot;  //Create an instance of the CotangentFunction class
   //Drawing loop
   while(c.isOpen()) {
