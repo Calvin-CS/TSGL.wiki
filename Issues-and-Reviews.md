@@ -6,6 +6,8 @@ Whatever tickles your fancy, click the "Issues" tab and you'll be taken to the "
 
 We are currently using this as a makeshift review board as well as an issues page.
 
-Create a "New Issue" on the page and mark it with the corresponding label. 
+Create a "New Issue" on the page and mark it with the corresponding label.
+
+Then, subscribe to the issue board and be sure to watch the repository in order to receive notifications of replies to your post. 
 
 We will check it out or someone else will for you!
