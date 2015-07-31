@@ -78,9 +78,9 @@ int main() {
     c.sleep();
     c.setFont("assets/freefont/FreeMono.ttf");
     if(leftMouseButtonPressed) {
-      c.drawText("YES", 250, 250, 30, GREEN);
+      c.drawRectangle(250, 250, 40, 30, GREEN);
     } else {
-      c.drawText("NO", 250, 250, 30, RED);
+      c.drawRectangle(250, 250, 40, 30, RED);
     }
     c.clear();
   }
@@ -147,12 +147,11 @@ int main() {
   while(c.isOpen()) {
     c.sleep();
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
-    c.setFont("assets/freefont/FreeMono.ttf");
     if(leftMouseButtonPressed) {
-      c.drawText("YES", 250, 250, 30, GREEN);
+      c.Rectangle(250, 250, 40, 30, GREEN);
       c.drawCircle(x, y, 20, 32, BLACK, true);  //Draw the circle
     } else {
-      c.drawText("NO", 250, 250, 30, RED);
+      c.drawRectangle(250, 250, 40, 30, RED);
     }
     c.clear();
   }
@@ -213,12 +212,11 @@ int main() {
   while(c.isOpen()) {
     c.sleep();
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
-    c.setFont("assets/freefont/FreeMono.ttf");
     if(leftMouseButtonPressed) {
-      c.drawText("YES", 270, 270, 30, GREEN);
+      c.drawRectangle(250, 250, 40, 30, GREEN);
       c.drawCircle(x, y, 20, 32, BLACK, true);  //Draw the circle
     } else {
-      c.drawText("NO", 250, 250, 30, RED);
+      c.drawRectangle(250, 250, 40, 30, RED);
     }
   }
   c.wait();
