@@ -27,12 +27,12 @@ The drawCircle() method takes these parameters:
 * The radius of the circle (```50```).
 * The resolution of the circle (32 or 64; 64 makes it look nicer and smoother) (```32```). 
 * The color of the circle (optional parameter; set to ```BLACK``` by default).
-* A boolean that determines whether the circle is filled or not (optional parameter; set to ```false``` by default). 
+* A boolean that determines whether the circle is filled or not (optional parameter; set to ```true``` by default). 
 
-The drawCircle() function lets you specify the two optional arguments; the color to be used (default BLACK) and a boolean indicating whether the circle should be filled (default false) like so:
+The drawCircle() function lets you specify the two optional arguments; the color to be used (default BLACK) and a boolean indicating whether the circle should be filled (default true) like so:
 
 ~~~{.cpp}
-  c.drawCircle(250, 300, 50, 32, RED, true);  //Color = RED, filled = true
+  c.drawCircle(250, 300, 50, 32, RED, false);  //Color = RED, filled = false
 ~~~
 
 Rectangles are drawn in a similar fashion:
@@ -48,7 +48,7 @@ drawRectangle() takes in these parameters:
 * x-coordinate for the bottom right corner of the rectangle (```100```).
 * y-coordinate for the bottom right corner of the rectangle (```200```).
 * The color of the rectangle (optional parameter; set to ```BLACK``` by default).
-* A boolean that determines whether the rectangle is filled or not (optional parameter; set to ```false``` by default).
+* A boolean that determines whether the rectangle is filled or not (optional parameter; set to ```true``` by default).
 
 How about a triangle? Well:
 
@@ -65,7 +65,7 @@ drawTriangle() takes in these parameters:
 * x-coordinate for the third point of the triangle (```150```).
 * y-coordinate for the third point of the triangle (```300```).
 * The color of the triangle (optional parameter; set to ```BLACK``` by default).
-* A boolean that determines whether the triangle is filled or not (optional parameter; set to ```false``` by default).
+* A boolean that determines whether the triangle is filled or not (optional parameter; set to ```true``` by default).
 
 In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last two are optional and are for the color and whether or not it should be filled.
 
