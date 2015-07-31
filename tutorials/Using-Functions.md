@@ -10,7 +10,7 @@ It's affectionately called the CartesianCanvas.
 
 Its a subclass of the Canvas class and so inherits and overrides many of the Canvas methods as well as adds some of its own. 
 
-This type of Canvas has a Cartesian coordinate system. What that means is that instead of the point (0, 0) being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
+This type of Canvas has an adjustable Cartesian coordinate system. What that means is that instead of the point (0, 0) being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
 
 You can also draw axes on this type of Canvas which makes it a *LOT* easier to draw mathematical functions.
 
@@ -31,10 +31,11 @@ int main() {
 
 Compile the code and run it. A blank gray screen should pop up.
 
-Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters. The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate (0,0), with a width of 500 and a height of 500. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is x = -5.0 in the Cartesian coordinate system, the bottom edge is y = -5.0, the right edge is x = +5.0, and the top edge is y = +50.0. It then gives the window a title, "Cartesian Example", and sets the optional timer length to 0.0 (which you can set explicitly if you so desire).
+Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate (0,0), with a width of 500 and a height of 500. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is x = -5.0 in the Cartesian coordinate system, the bottom edge is y = -5.0, the right edge is x = +5.0, and the top edge is y = +50.0. 	It then gives the window a title, "Cartesian Example", and uses the default timer length of 0.0 (which you can set explicitly if you so desire, as described in our [[Animation Loops]] tutorial).
 
 If we wanted to instead center the CartesianCanvas somewhere else, all we would have to do is change the first two parameters:
 
+~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
@@ -43,14 +44,15 @@ int main() {
   c.start();
   c.wait();
 }
+~~~
 
-That should center the CartesianCanvas someplace else on your monitor. 
+That should position the CartesianCanvas someplace else on your monitor.
 
 Notice how the Canvas has integer coordinates whereas the CartesianCanvas has Decimal coordinates. 
 
 Notice also how you can set the upper left corner of the CartesianCanvas with the first two arguments. These arguments can be used to position the canvas arbitrarily. You can set it pretty much anywhere you want (within reason of course. It has to be within the range of the size of the screen.). 
 
-You can use the 4th, 5th, 6th, and 7th arguments to set the bounds of the coordinate system with the screen.
+You can use the 4th, 5th, 6th, and 7th arguments to set the bounds of the coordinate system within the Canvas.
 
 As mentioned before, the CartesianCanvas handles colors, shapes, and drawing loops in much the same way as a standard Canvas does. 
 
@@ -79,9 +81,9 @@ Now, let's graph a function!
 
 Wait...how do we do that?
 
-It's rather simple really. TSGL comes with a predefined Function class that draws the graph of a generic function.
+It's rather simple really. TSGL comes with a built in Function class, and CartesianCanvas has a drawFunction() method that draws the graph of a given Function.
 
-To draw a specific mathematical function, we must define it as a subclass of this class:
+To draw a specific mathematical function, we must define it as a subclass of this Function class:
 
 ~~~{.cpp}
 class CotangentFunction : public Function {
@@ -94,7 +96,7 @@ The subclass, CotangentFunction, must define methods that are declared in Functi
 In particular, we need to define this method that is declared in the Function class:
 
 ~~~{.cpp}
-virtual Decimal valueAt(Decimal x) const = 0;
+  virtual Decimal valueAt(Decimal x) const = 0;
 ~~~
 
 This method is called an "abstract method." It can't be used on its own because there is no definition provided to it in the Function class. 
@@ -158,7 +160,7 @@ class CotangentFunction : public Function {
 
 //Main program
 int main() {
-  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example", FRAME);
+  CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
   c.start();
   c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
   CotangentFunction cot;  //Create an instance of the CotangentFunction class
@@ -181,7 +183,7 @@ Omitting this parameter just draws the entire drawing in one go and so therefore
 We can change this, however, by not omitting the second parameter:
 
 ~~~{.cpp}
-c.drawFunction(cot, FRAME);
+  c.drawFunction(cot, FRAME);
 ~~~
 
 By placing FRAME as the second parameter, we tell the main thread to sleep for FRAME seconds (1/60th of a second) and then that syncs with the Canvas so that we can see the drawing actually occurring.
@@ -191,7 +193,7 @@ It's a little slow though, how can we speed it up?
 To make it go faster, simply change the second parameter:
 
 ~~~{.cpp}
-c.drawFunction(cot, FRAME/2);
+  c.drawFunction(cot, FRAME/2);
 ~~~
 
 This makes it so that the thread sleeps for every FRAME/2 of a second (or 1/120th of a second) and then a point is drawn on the Canvas.
