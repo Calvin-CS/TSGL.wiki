@@ -44,24 +44,51 @@ int main() {
   ColorFloat black2(0.0f, 0.0f, 0.0f);
   //The above colors will not be transparent
   ColorFloat white2(1.0f, 1.0f, 1.0f, 0.0f); //This color will be transparent
-  ColorInt color(67.0f, 28.0f, 200.0f, 50.0f); //This color will be semi-transparent 
+  ColorFloat color2(67.0f, 28.0f, 200.0f, 50.0f); //This color will be semi-transparent 
 }
 ~~~
 
-A ColorInt takes in the Red, Green, Blue, and Alpha components as parameters. Each one can be in the range 0 to 255. The Alpha component can be omitted and will be set to 255 as default if it is omitted (the color will not be transparent if the Alpha component is omitted. An Alpha value of 0 will cause the color to be completely transparent. In between those extremes will cause the color to fade.).
+The ColorInt constructor takes in these parameters:
+
+* Red component of the color.
+* Green component of the color.
+* Blue component of the color.
+* Alpha component of the color (optional parameter; set to 255 by default). 
+
+Each one can be in the range from 0 to 255.
+
+The Alpha component can be omitted and will be set to 255 as default if it is omitted (the color will not be transparent if the Alpha component is omitted. An Alpha value of 0 will cause the color to be completely transparent. In between those extremes will cause the color to fade.).
 
 White has 255 as its Red, Green, and Blue values, black has 0. In between those two extremes will be the other colors (red, orange, yellow, green, blue, indigo, violet, etc.).
 
-Similarly for a ColorFloat, it also takes in the Red, Green, Blue, and Alpha components as parameters. It represents a color on the RGBA scale in the same way as a ColorInt struct does, except it takes in floating-point numbers as parameters. Also, White has 1.0 as its Red, Green, and Blue values and black has 0.0. The Alpha component can also be omitted when creating a ColorFloat struct and it will be set to 1.0f as default (the color will not be transparent at that point. An Alpha value of 0.0 will cause the color to be completely transparent and the color will fade if its Alpha value is in between those two extremes.).
+Similarly for a ColorFloat, the constructor takes in these parameters: 
+
+* Red component of the color.
+* Green component of the color.
+* Blue component of the color.
+* Alpha component of the color (optional parameter; set to 1.0f by default). 
+
+The range of values for each one is from 0.0 to 1.0.
+
+It represents a color on the RGBA scale in the same way as a ColorInt struct does, except it takes in floating-point numbers as parameters. Also, White has 1.0 as its Red, Green, and Blue values and black has 0.0. 
+
+The Alpha component can also be omitted when creating a ColorFloat struct and it will be set to 1.0f as default (the color will not be transparent at that point. An Alpha value of 0.0 will cause the color to be completely transparent and the color will fade if its Alpha value is in between those two extremes.).
 
 For the HSVA color scale, we have the ColorHSV struct:
 
 ~~~{.cpp}
-ColorHSV minColor(0.0, 0.0, 0.0);
-ColorHSV maxColor(6.0, 1.0, 1.0);
+  ColorHSV minColor(0.0, 0.0, 0.0);
+  ColorHSV maxColor(6.0, 1.0, 1.0);
 ~~~
 
-The ColorHSV struct takes in the Hue, Saturation, Value, and Alpha components. It takes in floating-point values for the parameters. The range of values for the Hue parameter is: 0.0 to 6.0. For the Saturation, Value, and Alpha components: 0.0 to 1.0.
+The ColorHSV constructor takes in these parameters:
+
+* Hue component of the color.
+* Saturation component of the color.
+* Value component of the color. 
+* Alpha component of the color (optional parameter; set to 1.0f by default). 
+
+It takes in floating-point values for the parameters. The range of values for the Hue parameter is: 0.0 to 6.0. For the Saturation, Value, and Alpha components: 0.0 to 1.0.
 
 Now, given these three structs, the question remains: "How can I use these in drawing?"
 
@@ -79,6 +106,7 @@ int main() {
   c.wait();
 }
 ~~~
+
 The code will create a ColorInt struct and then create and initialize a Canvas object. Then, it will draw a line on the Canvas passing the constructed ColorInt struct as the color parameter.
 
 You can construct and pass ColorFloat and ColorHSV structs in the same manner.
@@ -116,14 +144,16 @@ As a final note, you can also change the background color of the Canvas using th
 
 ~~~{.cpp}
 //Set the background to red
-c.setBackgroundColor(RED);
+  c.setBackgroundColor(RED);
 
 //Construct a ColorInt and pass it as an argument to the method.
-ColorFloat color(0.5, 1.0, 0.4);
-c.setBackgroundColor(color);
+  ColorFloat color(0.5, 1.0, 0.4);
+  c.setBackgroundColor(color);
 
 //etc...
 ~~~
+
+setBackgroundColor() takes in the color to use as an argument for the new background color of the Canvas.
 
 That concludes this tutorial!
 
