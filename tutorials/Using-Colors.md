@@ -14,7 +14,7 @@ Given these two scales, you're probably wondering: "How in the heck are these tw
 
 Well, given that we are coding in C++, there are structures in the language that are known affectionately as "structs". Structs can contain data and are perfect for representing these two scales.
 
-In the TSGL library, there are two structs used to represent a color on the RGBA scale: ColorInt && ColorFloat. They are constructed in this way:
+In the TSGL library, there are two structs used to represent a color on the RGBA scale: ```ColorInt``` && ```ColorFloat```. They are constructed in this way:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -115,20 +115,20 @@ But wait...in the previous tutorial, a constant was used instead of a constructe
 
 Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ColorFloat structs that already have values that are defined for certain colors. They are: 
 
-* BLACK 
-* DARKGRAY 
-* GRAY 
-* WHITE 
-* RED 
-* ORANGE 
-* YELLOW 
-* GREEN 
-* BLUE 
-* PURPLE 
-* MAGENTA 
-* LIME 
-* CYAN 
-* BROWN 
+* ```BLACK``` 
+* ```DARKGRAY``` 
+* ```GRAY``` 
+* ```WHITE``` 
+* ```RED``` 
+* ```ORANGE``` 
+* ```YELLOW``` 
+* ```GREEN``` 
+* ```BLUE``` 
+* ```PURPLE``` 
+* ```MAGENTA``` 
+* ```LIME``` 
+* ```CYAN``` 
+* ```BROWN``` 
 
 You can pass either a constructed ColorInt/ColorFloat/ColorHSV struct, or a predefined color constant for the color parameter. Whichever is easier for you. 
 
