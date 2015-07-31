@@ -95,9 +95,9 @@ class CotangentFunction : public Function {
 };
 ~~~  
 
-The subclass, CotangentFunction, must define methods that are declared in Function, in order to draw the Cotangent function.
+In order for drawFunction() to draw it, the subclass, CotangentFunction, must supply a definition for the valueAt() method that is declared in the Function class.  
 
-In particular, we need to define this method that is declared in the Function class:
+Here is the declaration from class Function:
 
 ~~~{.cpp}
   virtual Decimal valueAt(Decimal x) const = 0;
