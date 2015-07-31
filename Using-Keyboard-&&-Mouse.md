@@ -76,7 +76,6 @@ int main() {
   //Drawing loop
   while(c.isOpen()) {
     c.sleep();
-    c.setFont("assets/freefont/FreeMono.ttf");
     if(leftMouseButtonPressed) {
       c.drawRectangle(250, 250, 40, 30, GREEN);
     } else {
@@ -148,7 +147,7 @@ int main() {
     c.sleep();
     int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
     if(leftMouseButtonPressed) {
-      c.Rectangle(250, 250, 40, 30, GREEN);
+      c.drawRectangle(250, 250, 40, 30, GREEN);
       c.drawCircle(x, y, 20, 32, BLACK, true);  //Draw the circle
     } else {
       c.drawRectangle(250, 250, 40, 30, RED);
