@@ -89,7 +89,9 @@ int main() {
 
 Recompile and run. A rectangle should appear in red on the screen. Click the screen with the left mouse button. The color of the rectangle should change to green.
 
-In the bindToButton() method, it takes in three parameters: A key or button to bind to (e.g. TSGL_A for the 'A' key), an event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released), and an unnamed function that will be passed to bindToButton() when that method is invoked.  
+The bindToButton() method takes in three parameters: 
+* A key or button to bind to (e.g. TSGL_A for the 'A' key).
+* An event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released). * An unnamed (Lambda) function that will be passed to bindToButton() when that method is invoked.  
 
 Allow us to explain Lambda functions a little more in-depth.
 
@@ -103,11 +105,10 @@ Now, in the definition of the Lambda function, you can alter the reference param
 
 The mouse click and release event are bound to the Lambda functions that set a boolean variable to true and false (respectively). 
 
-"Bound" means that the corresponding Lambda function will be invoked once the action occurs.
+"Bound" means that the corresponding Lambda function will be invoked once the action occurs: 
 
-Once the mouse has been clicked, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to true. 
-
-Once it has been released, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to false.
+* Once the mouse has been clicked, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to true. 
+* Once it has been released, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to false.
 
 As you can see, whenever the left mouse button is clicked, the boolean variable "leftMouseButtonPressed" is set to true and when the left mouse button is released it is set to false. 
 
