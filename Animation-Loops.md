@@ -137,6 +137,37 @@ The clear() method tells the Canvas to clear the screen so that its blank again.
 
 By placing that method call at the end of the draw loop, the Canvas will draw a circle, change the x-coordinate, clear itself, and then redraw the circle with the new x-coordinate in the next frame.
 
+The circle just moves off screen though...is there anyway to make it so that once it goes off screen it gets redrawn back onto the screen?
+
+Certainly:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation Loop Example");
+  c.start();
+  //Store the x and y-coordinate values in variables outside of the loop
+  int x = 250, y = 300;
+  //Drawing loop
+  while(c.isOpen()) {
+    c.sleep();
+    //Check to see if we are off screen
+    if (x >= can.getWindowWidth()) {
+       x = 250; //If so, reset the x-coordinate
+    }
+    //Let's draw a circle!
+    //Pass the x and y coordinates
+    c.drawCircle(x, y, 50, 32);
+    //And change the x-coordinate once the circle has been drawn
+    x += 5;
+    c.clear(); //New statement
+  }
+  c.wait();
+}
+~~~
+
 In sum, in order to have an animation, follow these steps:
 
 1). Create and initialize a Canvas object.
