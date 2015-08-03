@@ -20,7 +20,7 @@ We tested against version 2.3.5.
 [GLEW](http://glew.sourceforge.net/) - We tested against version 1.12.0.
 
 ## All platforms:
-[stb](https://github.com/nothings/stb/archive/master.zip) - Downloads it manually from github, most recent version.
+[stb](https://github.com/nothings/stb/archive/master.zip) - Downloads it manually from GitHub, most recent version.
 
 [GL](https://www.opengl.org/) We tested against 3.2 & 3.3.
 
