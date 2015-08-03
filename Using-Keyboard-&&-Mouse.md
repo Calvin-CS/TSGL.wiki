@@ -259,6 +259,18 @@ int main() {
 }
 ~~~
 
+Recompile and run. A black circle should appear on the screen. Scroll up to make the circle go up, scroll down to make the circle go down.
+
+Allow us to explain this example. 
+
+The bindToScroll() method takes in a Lambda function, which in turn, takes in two parameters:
+* dx, which is an x parameter to be called when the mouse is scrolled.
+* dy, which is a y parameter to be called when the mouse is scrolled.
+
+Think of dy as the state of the mouse: 1.0 means that we are scrolling down, anything else is scrolling up (as seen in the if-else block above). 
+
+The bindToScroll() method *MUST* take in those two parameters, regardless of not using the x parameter.
+
 In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events.
 
 See [Keynums.h](http://calvin-cs.github.io/TSGL/html/_keynums_8h_source.html) for constants that are mapped to specific keys on the keyboard as well as are mapped to the mouse buttons and scroll wheel. 
