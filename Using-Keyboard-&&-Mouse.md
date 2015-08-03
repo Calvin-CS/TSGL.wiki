@@ -226,7 +226,13 @@ int main() {
 
 Recompile and run. Now, draw a bunch of circles on the screen then press the spacebar. The screen should be cleared and the red rectangle should be the only thing on it.
 
-You can also bind the mouse scroll wheel using the bindToScroll() method. All it takes is a Lambda function. You can check out an excellent example of using bindToScroll() method in [testMandelbrot.cpp](https://github.com/Calvin-CS/TSGL/blob/master/src/tests/testMandelbrot.cpp) located in the "tests" folder. 
+How about an example using the bindToScroll() method?
+
+Let's take a look:
+
+~~~{.cpp}
+//STILL NEEDS ONE
+~~~
 
 In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events.
 
