@@ -154,7 +154,7 @@ int main() {
   while(c.isOpen()) {
     c.sleep();
     //Check to see if we are off screen
-    if (x >= can.getWindowWidth()) {
+    if (x >= c.getWindowWidth()) {
        x = 250; //If so, reset the x-coordinate
     }
     //Let's draw a circle!
@@ -167,6 +167,8 @@ int main() {
   c.wait();
 }
 ~~~
+
+c.getWindowWidth() is the accessor for the width of the current Canvas. If the x-coordinate value is greater than or equal to that value, then it gets reset back to 250 and so appears to be animated!
 
 In sum, in order to have an animation, follow these steps:
 
