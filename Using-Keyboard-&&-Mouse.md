@@ -91,7 +91,8 @@ Recompile and run. A rectangle should appear in red on the screen. Click the scr
 
 The bindToButton() method takes in three parameters: 
 * A key or button to bind to (e.g. TSGL_A for the 'A' key).
-* An event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released). * An unnamed (Lambda) function that will be passed to bindToButton() when that method is invoked.  
+* An event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released). 
+* An unnamed (Lambda) function that will be passed to bindToButton() when that method is invoked.  
 
 Allow us to explain Lambda functions a little more in-depth.
 
