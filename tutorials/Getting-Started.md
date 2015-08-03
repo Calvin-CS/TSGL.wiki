@@ -19,13 +19,13 @@ For now, let's focus on the normal Canvas:
 
 ~~~{.cpp}
 int main() {
-  Canvas c(0, 0, 700, 600, "Hello World!");
+  Canvas c(0, 0, 600, 350, "Hello World!");
   c.start();
   c.wait();
 }
 ~~~
 
-This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 700 and a height of 600. It has a title, "Hello World!".
+This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 600 and a height of 350. It has a title, "Hello World!".
 
 The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
 
@@ -36,9 +36,27 @@ In between the c.start() and c.wait() statements is where the magic happens. We 
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 700, 600, "Hello World!");
+  Canvas c(0, 0, 600, 350, "Hello World!");
   c.start();
-  c.drawLine(100, 50, 100, 100);
+  //'H'
+  c.drawLine(100, 50, 100, 300);
+  c.drawLine(100, 150, 165, 150);
+  c.drawLine(165, 50, 165, 300);
+
+  //'E'
+  c.drawLine(200, 50, 280, 50);
+  c.drawLine(200, 50, 200, 300);
+  c.drawLine(200, 150, 280, 150);
+  c.drawLine(200, 300, 280, 300);
+
+  //The two 'L's
+  c.drawLine(300, 50, 300, 300);
+  c.drawLine(300, 300, 320, 300);
+  c.drawLine(350, 50, 350, 300);
+  c.drawLine(350, 300, 370, 300);
+
+  //'O'
+  c.drawCircle(480, 180, 100, 64, BLACK, false);
   c.wait();
 }
 ~~~
