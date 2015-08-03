@@ -231,7 +231,32 @@ How about an example using the bindToScroll() method?
 Let's take a look:
 
 ~~~{.cpp}
-//STILL NEEDS ONE
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 500, "I/O Example");
+  c.start();
+  //These variables are in the scope of the Lambda function.
+  //They can be passed in.
+  int circleX = 250, circleY = 250;
+
+  c.bindToScroll([&circleY](double dx, double dy) {
+    if(dy == 1.0) { //If you move the scroll wheel down...
+      circleY -= 50;  //Decrement the circle's y-coordinate.
+    } else { //Else...
+      circleY += 50;  //Increment the coordinate.
+    }
+  });
+
+  //Drawing loop
+  while(c.isOpen()) {
+    c.sleep();
+    c.drawCircle(circleX, circleY, 50, 32);
+    c.clear();
+  }
+  c.wait();
+}
 ~~~
 
 In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events.
