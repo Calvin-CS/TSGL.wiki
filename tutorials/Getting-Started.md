@@ -43,13 +43,13 @@ int main() {
 }
 ~~~
 
+We will examine the drawLine() and drawCircle() methods in the [[Using Shapes]] tutorial. For now, just know that drawLine() draws a line to the Canvas and drawCircle() draws a circle to the Canvas.
 
-
-Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center. To close the window, press the ESC key or click the 'x' in one of the corners.
+Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello" written on it. To close the window, press the ESC key or click the 'x' in one of the corners.
 
 Please note that the c.start() and c.wait() methods *MUST* be used at least once when working with the Canvas class. Bad things will happen if you do not have these methods and decide to draw something on a Canvas.
 
-Also, the special Canvas, CartesianCanvas, handles text in much the same way as the standard Canvas does (but on a Cartesian coordinate system instead). 
+Also, the special Canvas, CartesianCanvas, handles lines and circles in much the same way as the standard Canvas does (but on a Cartesian coordinate system instead). 
 
 You've just made your first TSGL project, congratulations!
 
