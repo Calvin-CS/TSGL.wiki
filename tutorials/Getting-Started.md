@@ -19,34 +19,31 @@ For now, let's focus on the normal Canvas:
 
 ~~~{.cpp}
 int main() {
-  Canvas c(0, 0, 200, 300, "Hello World!");
+  Canvas c(0, 0, 700, 600, "Hello World!");
   c.start();
   c.wait();
 }
 ~~~
 
-This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 200 and a height of 300. It has a title, "Hello World!".
+This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 700 and a height of 600. It has a title, "Hello World!".
 
 The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
 
-In between the c.start() and c.wait() statements is where the magic happens. We will place a new statement which will draw text to the Canvas:
+In between the c.start() and c.wait() statements is where the magic happens. We will place a new statement which will draw a line to the Canvas:
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 200, 300, "Hello World!");
+  Canvas c(0, 0, 700, 600, "Hello World!");
   c.start();
-  c.setFont("assets/freefont/FreeMono.ttf");
-  c.drawText("Hello World!", 50, 150, 20, BLACK);
+  c.drawLine(100, 50, 100, 100);
   c.wait();
 }
 ~~~
 
-c.setFont() sets the font of the text to draw. (*NOTE:* If you ever want to draw text, make sure you set the font first! See the freetype folder located in the assets folder of the TSGL source code for available fonts.).
 
-c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then it is drawn 20 pixels wide in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. We will take a look at these later.).
 
 Our code is now complete! Compile the code, and then once it has compiled correctly, run it. A window should pop up with "Hello World!" located in the center. To close the window, press the ESC key or click the 'x' in one of the corners.
 
