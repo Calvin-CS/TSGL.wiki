@@ -109,4 +109,4 @@ We will take a closer look at the CartesianCanvas in the "Using Functions" tutor
 
 That concludes this tutorial! 
 
-In the next tutorial, [[Using Colors]], you get to learn about colors! 
+In the next tutorial, [[Using Text]], you get to learn about text! 
