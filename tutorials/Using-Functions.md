@@ -52,7 +52,7 @@ Notice how the Canvas has integer coordinates whereas the CartesianCanvas has De
 
 Notice also how you can set the upper left corner of the CartesianCanvas with the first two arguments. These arguments can be used to position the canvas arbitrarily. You can set it pretty much anywhere you want (within reason of course. It has to be within the range of the size of the screen.). 
 
-You can use the 4th, 5th, 6th, and 7th arguments to set the bounds of the coordinate system within the Canvas.
+You can use the 4th, 5th, 6th, and 7th arguments to set the bounds of the coordinate system within the CartesianCanvas.
 
 As mentioned before, the CartesianCanvas handles colors, shapes, and drawing loops in much the same way as a standard Canvas does. 
 
@@ -171,6 +171,7 @@ int main() {
   CotangentFunction cot;  //Create an instance of the CotangentFunction class
   //Drawing loop
   while(c.isOpen()) {
+    c.sleep();
     c.drawFunction(cot); //Draw it onto the CartesianCanvas
   }
   c.wait();
