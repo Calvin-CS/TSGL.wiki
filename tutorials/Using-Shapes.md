@@ -99,7 +99,7 @@ drawLine() takes in these parameters:
 * y-coordinate of the first point of the line (```20```).
 * x-coordinate of the second point of the line (```30```).
 * y-coordinate of the second point of the line (```40```).
-* The color of the line (```PURPLE```) (set to ```BLACK``` by default if not explicitly set).
+* The color of the line (```PURPLE```) (optional parameter; set to ```BLACK``` by default.).
 
 Check out the documentation for the [Canvas](http://calvin-cs.github.io/TSGL/html/_canvas_8h_source.html) class in the [[TSGL API]] page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
 
