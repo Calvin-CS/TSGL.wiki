@@ -187,6 +187,74 @@ while(canvasName.isOpen()) {
 
 4). Done!
 
+There is an optional parameter in the Canvas constructor that controls the speed at which the circle moves, and that is the timerLength parameter. It essentially sets the length of time that the internal timer of the Canvas should keep before the Canvas should update itself. 
+
+TSGL has a constant for the standard length of time that the timer should keep: FRAME. When we pass this constant as the timer length parameter, the internal timer will expire every 1/60ths of a second and the Canvas will update itself. The standard frame rate of the TSGL library is 60 frames a second.
+
+Let's see what happens when we pass that constant as a parameter:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME);
+  c.start();
+  //Store the x and y-coordinate values in variables outside of the loop
+  int x = 250, y = 300;
+  //Drawing loop
+  while(c.isOpen()) {
+    c.sleep();
+    //Check to see if we are off screen
+    if (x >= c.getWindowWidth()) {
+       x = 250; //If so, reset the x-coordinate
+    }
+    //Let's draw a circle!
+    //Pass the x and y coordinates
+    c.drawCircle(x, y, 50, 32);
+    //And change the x-coordinate once the circle has been drawn
+    x += 5;
+    c.clear(); //New statement
+  }
+  c.wait();
+}
+~~~
+
+Recompile and run. The circle will still move at the same speed.
+
+However, if we alter the timer length parameter, we can change the speed of the animation!
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 600, "Animation Loop Example", FRAME / 2);
+  c.start();
+  //Store the x and y-coordinate values in variables outside of the loop
+  int x = 250, y = 300;
+  //Drawing loop
+  while(c.isOpen()) {
+    c.sleep();
+    //Check to see if we are off screen
+    if (x >= c.getWindowWidth()) {
+       x = 250; //If so, reset the x-coordinate
+    }
+    //Let's draw a circle!
+    //Pass the x and y coordinates
+    c.drawCircle(x, y, 50, 32);
+    //And change the x-coordinate once the circle has been drawn
+    x += 5;
+    c.clear(); //New statement
+  }
+  c.wait();
+}
+~~~
+
+Recompile and run. Dividing the FRAME constant by 2 will speed up the animation!
+
+We encourage you to try other divisors and see how they affect the animation rate!
+
 As mentioned, there is a special kind of Canvas: The CartesianCanvas. Drawing loops and animations are handled in the same way (only with a Cartesian coordinate system).
 
 That completes this tutorial!
