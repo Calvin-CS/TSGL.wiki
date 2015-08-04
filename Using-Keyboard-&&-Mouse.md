@@ -40,6 +40,7 @@ What does that mean?
 
 It is essentially an unnamed function that can access any variables that are in scope, and that can be passed as an argument to another function.
 
+
 "Okay, great" you may be thinking "but how does this relate to the methods?"
 
 In order to handle mouse and/or keyboard I/O, the bindToButton() and bindToScroll() methods each take a Lambda function as an argument. In the bindToButton() method, the Lambda function is associated with a keyboard key or mouse button and an action, which are also passed as arguments. In the bindToScroll() method, the Lambda function is the only argument.
