@@ -138,4 +138,4 @@ You must then include any checks to make sure there have been command-line argum
 
 That concludes this tutorial!
 
-In the final one, "Bringing It All Together", we recap everything we've seen into an example with threading!
+In the final one, [[Bringing It All Together]], we recap everything we've seen into an example with threading!
