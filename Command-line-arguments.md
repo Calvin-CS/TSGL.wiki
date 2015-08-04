@@ -1,5 +1,3 @@
-***STILL A WORK IN PROGRESS***
-
 Love giving commands? This is the page for you!
 
 To begin, in the "tests" subfolder of the "src" folder of the TSGL source code there are a plethora of tests that you can launch individually.
