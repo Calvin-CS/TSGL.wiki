@@ -71,7 +71,7 @@ Attempting to run the code without command-line arguments now will trigger a seg
 To run a program with command-line arguments depends on your system's OS. There are videos that can show you how to run an individual test file in the TSGL bin folder from the command-line:
 
 * Linux/Mac: https://www.youtube.com/watch?v=ASMtIoJFJVI
-* Windows: 
+* Windows: https://www.youtube.com/watch?v=L1-Bybz_zCc&feature=youtu.be
 
 This code is being run on a Linux machine, so the tutorial will continue using this format.
 
