@@ -10,7 +10,7 @@ Let's start by creating a Canvas object and initializing it:
 
 ~~~{.cpp}
 #include <tsgl.h>
-using namespace tsgl
+using namespace tsgl;
 
 int main() {
   Canvas c(0, 0, 500, 500, "Texture example");
@@ -30,13 +30,13 @@ Perfect. Now, let's add two statements that will render our message onto the Can
 
 ~~~{.cpp}
 #include <tsgl.h>
-using namespace tsgl
+using namespace tsgl;
 
 int main() {
   Canvas c(0, 0, 500, 500, "Texture example");
   c.start();
   c.setFont("assets/freefont/FreeMono.ttf");
-  c.drawText("Hello, World!" 250, 250, 30);
+  c.drawText("Hello, World!", 250, 250, 30);
   c.wait();
 }
 
