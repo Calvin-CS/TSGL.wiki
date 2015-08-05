@@ -35,7 +35,7 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 500, "Texture example");
   c.start();
-  c.setFont("assets/freefont/FreeMono.ttf");
+  c.setFont("FreeMono.ttf");
   c.drawText("Hello, World!", 150, 250, 30);
   c.wait();
 }
