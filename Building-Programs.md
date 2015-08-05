@@ -1,1 +1,6 @@
 ***STILL A WORK IN PROGRESS***
+
+Linux/Mac users: VIDEO LINK HERE
+
+Windows: VIDEO LINK HERE
+
