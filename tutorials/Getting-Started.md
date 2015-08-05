@@ -4,7 +4,7 @@
 
 So, you've downloaded and installed TSGL. Congrats! Now what? Well, there's a *lot* you can do with TSGL. For now, let's start by making a simple Hello World program!
 
-Start off by creating a file name it hello.cpp.
+Start off by creating a folder and name it "Tutorial1". Create a file inside of "Tutorial1" and name it "hello.cpp". 
 
 We'll be writing in C++, so let's place our #include and using directives:
 
