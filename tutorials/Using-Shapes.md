@@ -85,7 +85,7 @@ int main() {
 }
 ~~~
 
-Compile and run it. A circle, red triangle, and black rectangle should appear on a gray screen.
+Compile and run it. A filled black circle, triangle, and rectangle should appear on a gray screen.
 
 You can also draw regular lines:
 
