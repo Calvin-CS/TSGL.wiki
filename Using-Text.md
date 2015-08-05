@@ -26,7 +26,7 @@ What should we say? What message should we broadcast to the world?
 
 How about "Hello, World!"?
 
-Perfect. Now, let's add two statements that will render our message onto the Canvas:
+Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, "FreeMono.ttf".
 
 ~~~{.cpp}
 #include <tsgl.h>
