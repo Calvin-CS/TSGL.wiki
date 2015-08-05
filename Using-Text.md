@@ -20,6 +20,28 @@ int main() {
 
 ~~~
 
+Alright, now let's add some text!
+
+What should we say? What message should we broadcast to the world?
+
+How about "Hello, World!"?
+
+Perfect. Now, let's add two statements that will render our message onto the Canvas:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl
+
+int main() {
+  Canvas c(0, 0, 500, 500, "Texture example");
+  c.start();
+  c.setFont("assets/freefont/FreeMono.ttf");
+  c.drawText("Hello, World!" 250, 250, 30);
+  c.wait();
+}
+
+~~~
+
 c.setFont() sets the font of the text to draw. (*NOTE:* If you ever want to draw text, make sure you set the font first! See the freetype folder located in the assets folder of the TSGL source code for available fonts.).
 
 c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then it is drawn 20 pixels wide in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. We will take a look at these later.).
