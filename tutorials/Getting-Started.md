@@ -1,5 +1,7 @@
 ##Getting Started
 
+***BEFORE PROCEEDING, PLEASE SEE THE BUILDING PROGRAMS PAGE FOR MORE INFORMATION ON HOW TO COMPILE AND RUN A PROGRAM WITH TSGL CODE!!!***
+
 So, you've downloaded and installed TSGL. Congrats! Now what? Well, there's a *lot* you can do with TSGL. For now, let's start by making a simple Hello World program!
 
 Start off by creating a folder and name it "Tutorial1". Create a file inside of "Tutorial1" and name it "hello.cpp". 
