@@ -1,4 +1,4 @@
-## FAQ
+Welcome to the FAQ page! In here, you can ask whatever burning question you have in regards to the library.
 
 Q: A test keeps crashing with the error "the font file could not be opened and read
 "! What do I do?
