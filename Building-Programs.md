@@ -1,6 +1,9 @@
 ***STILL A WORK IN PROGRESS***
 
-Linux/Mac users: VIDEO LINK HERE
+Linux/Mac users:
 
-Windows: VIDEO LINK HERE
+* Single file programs:
+* Multi-file/class programs:
+
+Windows: 
 
