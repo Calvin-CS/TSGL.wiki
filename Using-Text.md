@@ -1,5 +1,3 @@
-***STILL A WORK IN PROGRESS***
-
 Quit texting and pay attention to this tutorial!
 
 Placing text on a Canvas is pretty straight forward. It essentially requires a font file for the rendered text, and the Canvas method: drawText.
@@ -26,7 +24,7 @@ What should we say? What message should we broadcast to the world?
 
 How about "Hello, World!"?
 
-Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, "FreeMono.ttf".
+Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, "FreeMono.ttf". TSGL is compatible with FreeType fonts, but it can also use other fonts. Place the font file that you would like to have inside of the project folder so that you can load it and that way, the Canvas can render the text:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -42,8 +40,35 @@ int main() {
 
 ~~~
 
-c.setFont() sets the font of the text to draw. (*NOTE:* If you ever want to draw text, make sure you set the font first! See the freetype folder located in the assets folder of the TSGL source code for available fonts.).
+setFont() takes in one parameter: The name of the font file. It can also be a directory path that leads to the font file, such as: assets/freetype/Name_Of_Font_File.ttf. 
 
-c.drawText() draws text to the Canvas with the top left part of the text starting at (50, 150) and then it is drawn 20 pixels wide in black (BLACK is a TSGL color constant. There are multiple color constants available such as RED, BLUE, ORANGE, and so on. We will take a look at these later.).
+c.drawText() render the text onto the Canvas. It takes in these parameters:
 
-Hyperlink to next page: [[Using Colors]].
+* The text to render (```Hello, World!```).
+* The x-coordinate of the left bound of the text to render (```150```).
+* The y-coordinate of the left bound of the text to render (```250```).
+* The size of the text (```30```).
+* The color of the text (optional parameter; set to BLACK by default).
+
+There is also an overloaded drawText() method that handles UTF-8 encoded text. It takes in the same parameters. 
+
+That is essentially how you render text onto a Canvas!
+
+You can also render images onto a Canvas as well. The process is the same, except you only need one method: drawImage(). It takes in these parameters:
+
+* The file name of the image (which can also be a directory path to the image file).
+* The x-coordinate of the image's left bound.
+* The y-coordinate of the image's left bound.
+* The width of the image. 
+* The height of the image.
+* The alpha value of the image (optional parameter; set to 1.0f by default).
+
+The alpha value determines whether or not the image should be transparent. We will take a closer look at alpha values in the next tutorial, Using Colors.
+
+In sum, you *MUST* set the font using the setFont() method before rendering the text onto the Canvas. Then, you can render the actual text onto the Canvas using drawText().
+
+Images can be drawn onto a Canvas using drawImage().
+
+That concludes this tutorial!
+
+In the next tutorial, [[Using Colors]], you get to learn about colors!
