@@ -4,7 +4,7 @@ TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex 
 
 This means that you do not have to create a shape object and then draw it on the Canvas; the draw methods built into the Canvas class take care of that for you and draw the shape accordingly.
 
-Let's look at some examples. Create a file named shapes.cpp, and place this code inside of it:
+Let's look at some examples. Create a folder and name it "Started". Then, create a file inside of that folder and name it shapes.cpp and place this code inside of it:
 
 ~~~{.cpp}
 #include <tsgl.h>
