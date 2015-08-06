@@ -1,5 +1,3 @@
-##Colors
-
 You don't have to color inside of the lines with this library.
 
 To begin, there are different scales that contain different representations of a color. In the TSGL library these scales are used: RGBA and HSVA.
