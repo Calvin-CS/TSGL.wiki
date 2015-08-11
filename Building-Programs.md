@@ -1,6 +1,11 @@
 ***STILL A WORK IN PROGRESS***
 
-Linux/Mac users:
+Linux:
+
+* Single file programs:
+* Multi-file/class programs:
+
+Mac:
 
 * Single file programs:
 * Multi-file/class programs:
