@@ -16,7 +16,7 @@ We tested against version 2.3.5.
 
 glfw3 - Whichever version Homebrew installs.
 
-GLEW && [FreeType](http://downloads.sourceforge.net/project/gnuwin32/freetype/2.3.5-1/freetype-2.3.5-1-bin.zip) - Whichever versions MacPorts installs.
+[GLEW](http://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip) && [FreeType](http://downloads.sourceforge.net/project/gnuwin32/freetype/2.3.5-1/freetype-2.3.5-1-bin.zip) - Whichever versions MacPorts installs.
 
 (The libraries are installed automatically when you run the install-mac installation script).
 
