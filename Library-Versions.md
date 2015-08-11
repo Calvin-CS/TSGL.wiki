@@ -14,7 +14,7 @@ We tested against version 2.3.5.
 
 ## Mac OS X:
 
-glfw3 - Whichever version Homebrew installs.
+glfw3 - Whichever version Homebrew installs (3.1.1).
 
 [GLEW](http://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip) && [FreeType](http://downloads.sourceforge.net/project/gnuwin32/freetype/2.3.5-1/freetype-2.3.5-1-bin.zip) - Whichever versions MacPorts installs.
 
