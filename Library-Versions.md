@@ -9,8 +9,16 @@ We tested against version 2.3.5.
 [GLEW](http://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip) - We tested against 1.12.0.
 
 [FreeGLUT](http://downloads.sourceforge.net/project/freeglut/freeglut/3.0.0/freeglut-3.0.0.tar.gz) - We tested against 3.0.0.
+
+(The libraries are installed automatically when you run the install-windows.exe).
+
 ## Mac OS X:
 
+glfw3 - Whichever version Homebrew installs.
+
+GLEW && FreeType - Whichever versions MacPorts installs.
+
+(The libraries are installed automatically when you run the install-mac installation script).
 
 ## Linux:
 [GLFW](http://www.glfw.org/download.html) - We tested against version 3.1.1
