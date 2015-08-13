@@ -2,7 +2,7 @@
 
 ## Intro ##
 * [[Building Programs]]
-* [[Getting Started]]
+* [[Using Canvas]]
 * [[FAQ]]
 * [[TSGL API]]
 
