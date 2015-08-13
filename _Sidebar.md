@@ -2,11 +2,11 @@
 
 ## Basics ##
 * [[Building Programs]]
-* [[Using Canvas]]
-* [[FAQ]]
 * [[TSGL API]]
+* [[FAQ]]
 
 ## Tutorials ##
+* [[Using Canvas]]
 * [[Using Shapes]]
 * [[Using Text]]
 * [[Using Colors]]
