@@ -1,6 +1,6 @@
 [[Home]]
 
-## Intro ##
+## Basics ##
 * [[Building Programs]]
 * [[Using Canvas]]
 * [[FAQ]]
