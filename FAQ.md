@@ -26,3 +26,7 @@ If the test that keeps crashing is in the list above, go into the bin folder and
 Q: What is the maximum number of threads I can use in Windows?
 
 A: You can only have up to 64 threads at a time in Windows.
+
+Q: Why won't my tsgl Solution build in Windows?
+
+A: Have you built the tsgl project first? You must build that first in order to create the lib file for TSGL. Then, you can build the entire Solution. 
