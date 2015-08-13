@@ -5,12 +5,6 @@
 * [[FAQ]]
 * [[TSGL API]]
 
-## Notes ##
-* [[Building Programs]]
-* [[Library Versions]]
-* [GCC & OMP](GCC and OMP)
-* [[Issues and Reviews]]
-
 ## Tutorials ##
 * [[Using Shapes]]
 * [[Using Text]]
@@ -20,3 +14,9 @@
 * [[Using Keyboard && Mouse]]
 * [[Command-line arguments]]
 * [[Bringing It All Together]]
+
+## Notes ##
+* [[Building Programs]]
+* [[Library Versions]]
+* [GCC & OMP](GCC and OMP)
+* [[Issues and Reviews]]
