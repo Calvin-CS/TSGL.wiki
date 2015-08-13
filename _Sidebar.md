@@ -1,6 +1,7 @@
 [[Home]]
 
 ## Intro ##
+* [[Building Programs]]
 * [[Getting Started]]
 * [[FAQ]]
 * [[TSGL API]]
@@ -16,7 +17,6 @@
 * [[Bringing It All Together]]
 
 ## Notes ##
-* [[Building Programs]]
 * [[Library Versions]]
 * [GCC & OMP](GCC and OMP)
 * [[Issues and Reviews]]
