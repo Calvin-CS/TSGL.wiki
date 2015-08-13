@@ -2,7 +2,7 @@
 
 ## Basics ##
 * [[Building Programs]]
-* [[TSGL API]]
+* [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html)
 * [[FAQ]]
 
 ## Tutorials ##
