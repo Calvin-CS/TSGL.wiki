@@ -30,3 +30,7 @@ A: You can only have up to 64 threads at a time in Windows.
 Q: Why won't my tsgl Solution build in Windows?
 
 A: Have you built the tsgl project first? You must build that first in order to create the lib file for TSGL. Then, you can build the entire Solution. 
+
+Q: Does TSGL have Debug messages in case things break?
+
+A: In fact it does. Check out the Error.h file and you will see a commented out line, //#define TSGL_DEBUG . Uncommenting out this line will turn on Debug messages for the TSGL library in case things break (font not loading, image not foun, etc...). 
