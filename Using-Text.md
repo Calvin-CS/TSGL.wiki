@@ -2,7 +2,9 @@ Quit texting and pay attention to this tutorial!
 
 Placing text on a Canvas is pretty straight forward. It essentially requires a font file for the rendered text, and the Canvas method: drawText.
 
-Start off by creating a new folder and name it "Tutorial2". Then, create a file inside of that folder and name it "text.cpp". (Linux/Mac users: Don't forget to include the Makefile and rename the TARGET variable to "text"!).
+***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial3" and the file "text.cpp". Replace "program" in the "TARGET" line of the Makefile with "text".
+
+***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial3" and the Visual Studio project "Text". After adding the Property sheet, name the .cpp file "text.cpp".
 
 Let's start by creating a Canvas object and initializing it:
 
