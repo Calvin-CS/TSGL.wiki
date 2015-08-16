@@ -6,6 +6,8 @@ Placing text on a Canvas is pretty straight forward. It essentially requires a f
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial3" and the Visual Studio project "Text". After adding the Property sheet, name the .cpp file "text.cpp".
 
+All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+
 Let's start by creating a Canvas object and initializing it:
 
 ~~~{.cpp}
