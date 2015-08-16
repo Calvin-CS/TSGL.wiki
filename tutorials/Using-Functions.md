@@ -216,6 +216,8 @@ If you ever want to graph a mathematical function that is not predefined, you wi
 
 Please note: The CartesianCanvas is intended for drawing mathematical functions, the standard Canvas is not. Consider the standard Canvas intended for drawing animation loops and other things and the CartesianCanvas intended for drawing mathematical functions.
 
+See [CartesianCanvas](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_cartesian_canvas.html) in the TSGL API for more information on the special kind of Canvas. 
+
 That completes this tutorial!
 
 In the next tutorial, [[Using Keyboard && Mouse]], we take a look at how to handle keyboard and mouse events!
