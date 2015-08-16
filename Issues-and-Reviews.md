@@ -2,7 +2,7 @@ Found an issue with TSGL? Perhaps its an annoying bug, or maybe its a feature re
 
 Or perhaps you'd like to leave a review of the library as a whole.
 
-Whatever tickles your fancy, click the "Issues" tab and you'll be taken to the "Issues" page of the repository.
+Whatever tickles your fancy, click the [Issues](https://github.com/Calvin-CS/TSGL/issues) tab (it looks like a circle with an exclamation point (!) ) and you'll be taken to the [Issues](https://github.com/Calvin-CS/TSGL/issues) page of the repository.
 
 We are currently using this as a makeshift review board as well as an issues page.
 
