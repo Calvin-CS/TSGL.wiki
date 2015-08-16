@@ -6,7 +6,7 @@ Linux/Mac users: Start off by creating a folder and name it "Tutorial1". Create 
 
 Windows users: Create a new Solution folder and call it "Tutorial1". Then, add a Visual Studio project and call it "Canvas". Then, go to the Property Manager section and right click on the Canvas project. Click "Add existing Property sheet", and navigate to the TSGL-master folder. Select "testProperties" and then go back to the Solution Explorer.
 
-All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program. 
+All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
 
 Now, we'll be writing in C++, so let's place our #include and using directives:
 
