@@ -6,7 +6,7 @@ On a more serious note, TSGL has the capability to graph mathematical functions.
 
 We've been working with the standard Canvas class, but there's also another type of Canvas that is very useful for this purpose.
 
-It's affectionately called the CartesianCanvas.
+It's affectionately called the ***CartesianCanvas***.
 
 Its a subclass of the Canvas class and so inherits and overrides many of the Canvas methods as well as adds some of its own. 
 
