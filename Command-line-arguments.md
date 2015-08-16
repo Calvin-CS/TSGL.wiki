@@ -10,8 +10,9 @@ How do we give command-line capabilities to new animations though?
 
 We're about to find out.
 
-Begin by creating a file and name it command.cpp.
+***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial8" and the file "command.cpp". Replace "program" in the "TARGET" line of the Makefile with "command".
 
+***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial8" and the Visual Studio project "Commands". After adding the Property sheet, name the .cpp file "command.cpp".
 Let's start with skeleton code:
 
 ~~~{.cpp}
