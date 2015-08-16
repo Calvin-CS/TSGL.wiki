@@ -15,7 +15,7 @@ We're about to find out.
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial8" and the Visual Studio project "Commands". After adding the Property sheet, name the .cpp file "command.cpp".
 Let's start with skeleton code:
 
-All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
 
 ~~~{.cpp}
 #include <tsgl.h>
