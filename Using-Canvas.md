@@ -2,9 +2,13 @@
 
 So, you've downloaded and installed TSGL. Congrats! Now what? Well, there's a *lot* you can do with TSGL. For now, let's start by making a simple Hello World program!
 
-Start off by creating a folder and name it "Tutorial1". Create a file inside of "Tutorial1" and name it "hello.cpp". 
+Linux/Mac users: Start off by creating a folder and name it "Tutorial1". Create a file inside of Tutorial1 and name it "hello.cpp". Then, navigate to the TSGL-master folder and into the genericMakefile folder. Copy the Makefile into Tutorial1 and change the "TARGET" line so that "program" is now "hello".
 
-We'll be writing in C++, so let's place our #include and using directives:
+Windows users: Create a new Solution folder and call it "Tutorial1". Then, add a Visual Studio project and call it "Canvas". Then, go to the Property Manager section and right click on the Canvas project. Click "Add existing Property sheet", and navigate to the TSGL-master folder. Select "testProperties" and then go back to the Solution Explorer.
+
+All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program. 
+
+Now, we'll be writing in C++, so let's place our #include and using directives:
 
 ~~~{.cpp}
 #include <tsgl.h>
