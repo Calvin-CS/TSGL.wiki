@@ -33,4 +33,4 @@ A: Have you built the tsgl project first? You must build that first in order to 
 
 Q: Does TSGL have Debug messages in case things break?
 
-A: In fact it does. Check out the Error.h file and you will see a commented out line, //#define TSGL_DEBUG . Uncommenting out this line will turn on Debug messages for the TSGL library in case things break (font not loading, image not foun, etc...). 
+A: In fact it does. Check out the Error.h file and you will see a commented out line, //#define TSGL_DEBUG . Uncommenting out this line will turn on Debug messages for the TSGL library in case things break (font not loading, image not found, etc...). 
