@@ -6,7 +6,7 @@ So, you've downloaded and installed TSGL. Congrats! Now what? Well, there's a *l
 
 ***Windows users***: Create a new Solution folder and call it "Tutorial1". Then, add a Visual Studio project to that folder and call it "Canvas". Then, go to the Property Manager section and right click on the Canvas project. Click "Add existing Property sheet", and navigate to the TSGL-master folder. Select "testProperties" and then go back to the Solution Explorer. Open up Tutorial1 and right click on Canvas. Add a .cpp file and name it "canvas.cpp".
 
-All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
 
 Now, we'll be writing in C++, so let's place our #include and using directives:
 
