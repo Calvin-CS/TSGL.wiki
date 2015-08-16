@@ -16,6 +16,8 @@ You can also draw axes on this type of Canvas which makes it a *LOT* easier to d
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial6" and the Visual Studio project "Cartesian". After adding the Property sheet, name the .cpp file "cartesian.cpp".
 
+All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a multi-file program). 
+
 Let's start with a simple example:
 
 ~~~{.cpp}
@@ -31,7 +33,7 @@ int main() {
 
 Compile the code and run it. A blank gray screen should pop up.
 
-Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate (0,0), with a width of 500 and a height of 500. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is x = -5.0 in the Cartesian coordinate system, the bottom edge is y = -5.0, the right edge is x = +5.0, and the top edge is y = +50.0. 	It then gives the window a title, "Cartesian Example", and uses the default timer length of 0.0 (which you can set explicitly if you so desire, as described in our [[Animation Loops]] tutorial).
+Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate (0,0), with a width of 500 and a height of 500. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is x = -5.0 in the Cartesian coordinate system, the bottom edge is y = -5.0, the right edge is x = +5.0, and the top edge is y = +50.0. It then gives the window a title, "Cartesian Example", and uses the default timer length of 0.0 (which you can set explicitly if you so desire, as described in our [[Animation Loops]] tutorial).
 
 If we wanted to instead center the CartesianCanvas somewhere else, all we would have to do is change the first two parameters:
 
