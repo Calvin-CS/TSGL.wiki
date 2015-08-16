@@ -19,4 +19,4 @@ If the test that keeps crashing is in the list above, go into the bin folder and
 
 ***Q:*** Does TSGL have Debug messages in case things break?
 
-***A:*** In fact it does. Check out the [Error.h](http://calvin-cs.github.io/TSGL/html/_error_8h_source.html) file and you will see a commented out line, //#define TSGL_DEBUG . Uncommenting out this line will turn on Debug messages for the TSGL library in case things break (font not loading, image not found, etc...). 
+***A:*** In fact it does. Check out the [Error.h](http://calvin-cs.github.io/TSGL/html/_error_8h_source.html) file and you will see a commented out line, {.cpp}//#define TSGL_DEBUG~~~ . Uncommenting out this line will turn on Debug messages for the TSGL library in case things break (font not loading, image not found, etc...). 
