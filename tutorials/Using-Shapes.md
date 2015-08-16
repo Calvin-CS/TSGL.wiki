@@ -8,7 +8,7 @@ Let's look at some examples.
 
 ***Windows users:*** Create a Solution folder and name it "Tutorial2". Add a Visual Studio project to that folder and name it "Shape". Go to the Property Manager and right click on that project. Add the testProperties Property sheet (located in the TSGL-master folder). Go back to the Solution Explorer and open up Tutorial2. Add a .cpp to Shape and name it "shapes.cpp".
 
-All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
 
 ~~~{.cpp}
 #include <tsgl.h>
