@@ -6,8 +6,9 @@ You can add I/O interaction to any animation that you draw on a Canvas/Cartesian
 
 Actually, it's done in a rather simple method using code. 
 
-Create a file and name it IO.cpp.
+***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial7" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
 
+***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial7" and the Visual Studio project "Interactive". After adding the Property sheet, name the .cpp file "interaction.cpp".
 Let's begin by creating and initializing a Canvas object:
 
 ~~~{.cpp}
