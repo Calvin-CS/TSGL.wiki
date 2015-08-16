@@ -2,7 +2,11 @@ TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex 
 
 This means that you do not have to create a shape object and then draw it on the Canvas; the draw methods built into the Canvas class take care of that for you and draw the shape accordingly.
 
-Let's look at some examples. Create a folder and name it "Started". Then, create a file inside of that folder and name it shapes.cpp and place this code inside of it:
+Let's look at some examples. 
+
+***Linux/Mac user:*** Create a new folder and name it "Tutorial2". Create a file inside of that folder and call it "colors.cpp". Copy over the generic Makefile from the TSGL-master folder and change the "TARGET" line so that it now says "colors" instead of "program".
+
+***Windows users:*** Create a Solution folder and name it "Tutorial2". Add a Visual Studio project to that folder and name it "Color". Go to the Property Manager and right click on that project. Add the testProperties Property sheet (located in the TSGL-master folder). Go back to the Solution Explorer and open up Tutorial2. Add a .cpp to Color and name it "colors.cpp".
 
 ~~~{.cpp}
 #include <tsgl.h>
