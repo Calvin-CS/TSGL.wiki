@@ -11,6 +11,8 @@ Actually, it's done in a rather simple method using code.
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial7" and the Visual Studio project "Interactive". After adding the Property sheet, name the .cpp file "interaction.cpp".
 Let's begin by creating and initializing a Canvas object:
 
+All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
