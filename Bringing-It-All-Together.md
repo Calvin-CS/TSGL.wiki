@@ -6,4 +6,4 @@
 
 ***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
 
-***Get each pixel from a Canvas, change it a different color based off of the thread's ID. Use command-line arguments for the number of threads and the width and height of the Canvas. Use I/O for the clearing of the Canvas to a different color. The drawing loop will change the pixels a different color.***
+***Get each pixel from a Canvas, change it a different color based off of the thread's ID. Use command-line arguments for the number of threads and the width and height of the Canvas. Use I/O for the clearing of the Canvas to a different color and the drawing of a shape with text in the center ("That's all, folks!"). The drawing loop will change the pixels a different color.***
