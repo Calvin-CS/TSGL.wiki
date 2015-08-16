@@ -1,4 +1,4 @@
-## Windows:
+## Windows (Windows 7):
 [GLFW](https://github.com/glfw/glfw/releases/download/3.1.1/glfw-3.1.1.zip) - We tested against 3.1.1.
 
 [GLEW](http://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip) - We tested against 1.12.0.
@@ -20,7 +20,7 @@ glfw3 - We tested against version 3.1.1.
 
 (The libraries are installed automatically when you run the install-mac installation script).
 
-## Linux:
+## Linux (Ubuntu 14.04):
 [GLFW](http://www.glfw.org/download.html) - We tested against version 3.1.1
 
 [GLEW](http://glew.sourceforge.net/) - We tested against version 1.12.0.
