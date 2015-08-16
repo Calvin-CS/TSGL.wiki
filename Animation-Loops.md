@@ -2,6 +2,10 @@ Let's make a loop-da-loop!
 
 Now that you know how to draw simple shapes and use colors, it's time to learn how to make animations!
 
+***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial5" and the file "animation.cpp". Replace "program" in the "TARGET" line of the Makefile with "animation".
+
+***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial5" and the Visual Studio project "Animation". After adding the Property sheet, name the .cpp file "animation.cpp".
+
 Before we begin, allow us to explain drawing loops.
 
 Drawing loops are what allow us to make animations.
