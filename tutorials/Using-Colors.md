@@ -1,5 +1,9 @@
 You don't have to color inside of the lines with this library.
 
+***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial4" and the file "colors.cpp". Replace "program" in the "TARGET" line of the Makefile with "colors".
+
+***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial4" and the Visual Studio project "Color". After adding the Property sheet, name the .cpp file "colors.cpp".
+
 To begin, there are different scales that contain different representations of a color. In the TSGL library these scales are used: RGBA and HSVA.
 
 On both scales, a color has four components. However, the components represent entirely different things on the two scales.
