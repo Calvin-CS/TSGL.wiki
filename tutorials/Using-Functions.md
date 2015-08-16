@@ -16,7 +16,7 @@ You can also draw axes on this type of Canvas which makes it a *LOT* easier to d
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial6" and the Visual Studio project "Cartesian". After adding the Property sheet, name the .cpp file "cartesian.cpp".
 
-All three platforms: Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a multi-file program). 
+***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a multi-file program). 
 
 Let's start with a simple example:
 
