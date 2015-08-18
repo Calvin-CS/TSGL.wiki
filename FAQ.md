@@ -20,8 +20,13 @@ If the test that keeps crashing is in the list above, go into the bin folder and
 ***Q:*** Does TSGL have Debug messages in case things break?
 
 ***A:*** In fact it does. Check out the [Error.h](http://calvin-cs.github.io/TSGL/html/_error_8h_source.html) file and you will see a commented out line:
+
 ~~~{.cpp}
 //#define TSGL_DEBUG
 ~~~ 
 
 Uncommenting out this line will turn on Debug messages for the TSGL library in case things break (font not loading, image not found, etc...). 
+
+***Q:*** With which operating systems does TSGL work?
+
+***A:*** Good question! TSGL has been sucessfully tested on: Ubuntu 14.0.4, MacOS 10.9.5 (Wrangler) and Mac 10.10.x (Yosemite), using g++ 4.9 and 5.1. It has also been sucessfully tested on Windows 7 & Windows 10, using Visual Studion 2012. 
