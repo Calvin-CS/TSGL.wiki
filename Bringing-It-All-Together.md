@@ -12,7 +12,7 @@ We've seen how TSGL draws shapes, handles colors, text, I/O events, and command-
 
 Now...how exactly does threading come into play in this library?
 
-I mean, TSGL stands for "Thread-Safe Graphics Library."
+TSGL does stand for "Thread-Safe Graphics Library."
 
 Where is the threading?
 
