@@ -1,12 +1,12 @@
 /*!\mainpage TSGL Index Page
- * - [FAQ](docs-wiki/FAQ.md)
- * - [GCC and OMP](docs-wiki/GCC-and-OMP.md)
- * - [Library Versions](docs-wiki/Library-Versions.md)
- * - [Tutorials](docs-wiki/tutorials/Using-Canvas.md)
- *   - [Using Canvas](docs-wiki/Using-Canvas.md)
- *   - [Using Colors](docs-wiki/tutorials/Using-Colors.md)
- *   - [Using Shapes](docs-wiki/tutorials/Using-Shapes.md)
- *   - [Using Functions](docs-wiki/tutorials/Using-Functions.md)
+ * - [[FAQ]](docs-wiki/FAQ.md)
+ * - [[GCC and OMP]](docs-wiki/GCC-and-OMP.md)
+ * - [[Library Versions]](docs-wiki/Library-Versions.md)
+ * - [[Tutorials]](docs-wiki/tutorials/Using-Canvas.md)
+ *   - [[Using Canvas]](docs-wiki/Using-Canvas.md)
+ *   - [[Using Colors]](docs-wiki/tutorials/Using-Colors.md)
+ *   - [[Using Shapes]](docs-wiki/tutorials/Using-Shapes.md)
+ *   - [[Using Functions]](docs-wiki/tutorials/Using-Functions.md)
  *   .
  * .
  */
