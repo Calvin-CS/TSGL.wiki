@@ -91,15 +91,21 @@ Wait...how do we do that?
 
 It's rather simple really. TSGL comes with a built in Function class, and CartesianCanvas has a drawFunction() method that draws the graph of a given Function.
 
+Before we continue, let us say a few notes that are platform dependent:
+
+***Linux/Mac users:*** Create two new files: Cotangent.h and Cotangent.cpp. 
+
+***Windows users:*** Place the code on top of your main() function.
+
 To draw a specific mathematical function, we must define it as a subclass of this Function class:
 
 ~~~{.cpp}
-class CotangentFunction : public Function {
+class Cotangent : public Function {  //Linux/Mac users: This is in the .h file
 
 };
 ~~~  
 
-In order for drawFunction() to draw it, the subclass, CotangentFunction, must supply a definition for the valueAt() method that is declared in the Function class.  
+In order for drawFunction() to draw it, the subclass, Cotangent, must supply a definition for the valueAt() method that is declared in the Function class.  
 
 Here is the declaration from class Function:
 
@@ -111,16 +117,37 @@ This method is called an "abstract method." It can't be used on its own because 
 
 However, any subclass that inherits from the Function class can (and *MUST*) provide a definition to this method.
 
-That's exactly what we're going to do in the CotangentFunction class:
+That's exactly what we're going to do in the Cotangent class:
 
 ~~~{.cpp}
-class CotangentFunction : public Function {
+class Cotangent : public Function {
  public:
-    virtual Decimal valueAt(Decimal x) const {
+    virtual Decimal valueAt(Decimal x) const {  
       return cos(x) / sin(x);  //This is how the Cotangent function is defined
     }
 };
 ~~~
+
+(***Linux/Mac users:*** Place the definition of valueAt() inside of the .cpp file, like so:
+
+~~~{.cpp}
+Decimal Cotangent::valueAt(Decimal x) const {
+    return cos(x) / sin(x);
+}
+~~~
+
+Your .h should look like this:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+class Cotangent : public Function {
+   virtual Decimal valueAt(Decimal x) const;
+};
+~~~
+
+)
 
 As you can see, we define the valueAt(x) function to return the cotangent of x.
 
@@ -131,10 +158,11 @@ It does not predefine the Cotangent function, which is why we had to define it o
 Continuing forward, we can place the class declaration above our main method like so:
 
 ~~~{.cpp}
-#include <tsgl.h>
-using namespace tsgl;
+//Windows users: This is how your code should look like
+#include <tsgl.h>   //Linux/Mac users: #include "Cotangent.h" instead of <tsgl.h>
+using namespace tsgl;  //Linux/Mac users: No namespace inside of cartesian.cpp
 
-class CotangentFunction : public Function {
+class Cotangent : public Function {  
  public:
     virtual Decimal valueAt(Decimal x) const {
       return cos(x) / sin(x);
@@ -152,14 +180,14 @@ int main() {
 
 Now we are ready to graph the Cotangent function!
 
-To do so, simply create an instance of the CotangentFunction class and then pass it to the drawFunction() method from the CartesianCanvas object:
+To do so, simply create an instance of the Cotangent class and then pass it to the drawFunction() method from the CartesianCanvas object:
 
 ~~~{.cpp}
-#include <tsgl.h>
-using namespace tsgl;
+//Windows users: This is how your code should look like
+#include <tsgl.h>   //Linux/Mac users: #include "Cotangent.h" instead of <tsgl.h>
+using namespace tsgl;  //Linux/Mac users: No namespace inside of cartesian.cpp
 
-//Class definition of the Cotangent function
-class CotangentFunction : public Function {
+class Cotangent : public Function {
  public:
     virtual Decimal valueAt(Decimal x) const {
       return cos(x) / sin(x);
@@ -172,7 +200,7 @@ int main() {
   c.start();
   c.setBackgroundColor(WHITE);  //Set the color to white to see the axes better
   c.drawAxes(0.0, 0.0, 1.0, 5.0);
-  CotangentFunction cot;  //Create an instance of the CotangentFunction class
+  Cotangent cot;  //Create an instance of the Cotangent class
   //Drawing loop
   while(c.isOpen()) {
     c.sleep();
