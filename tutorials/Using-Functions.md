@@ -14,7 +14,7 @@ This type of Canvas has an adjustable Cartesian coordinate system. What that mea
 
 You can also draw axes on this type of Canvas which makes it a *LOT* easier to draw mathematical functions.
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial6" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
+***Linux/Mac users:*** Follow the steps from the previous tutorials. See video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial6" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial6" and the Visual Studio project "Cartesian". After adding the Property sheet, name the .cpp file "cartesian.cpp".
 
