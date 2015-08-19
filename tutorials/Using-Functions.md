@@ -1,5 +1,3 @@
-***STILL A WORK IN PROGRESS***
-
 You can't spell "functions" without "fun"!
 
 On a more serious note, TSGL has the capability to graph mathematical functions. 
