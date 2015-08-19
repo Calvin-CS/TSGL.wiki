@@ -100,8 +100,8 @@ Before we continue, let us say a few notes that are platform dependent:
 To draw a specific mathematical function, we must define it as a subclass of this Function class:
 
 ~~~{.cpp}
-class Cotangent : public Function {  //Linux/Mac users: This is in the .h file
-
+class Cotangent : public Function { 
+//Linux/Mac users: This is in the .h file
 };
 ~~~  
 
