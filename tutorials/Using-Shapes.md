@@ -109,4 +109,4 @@ As we have said, there is a special Canvas called the CartesianCanvas. That draw
 
 That concludes this tutorial! 
 
-In the next tutorial, [[Using Text]], you get to learn about text! 
+In the next tutorial, [[Using Text and Images]], you get to learn about text! 
