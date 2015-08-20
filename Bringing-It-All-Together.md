@@ -211,9 +211,7 @@ We first store the width and height of the Canvas in constants for ease of use. 
 
 This function allows us to see the threads coloring different sections of the Canvas and thereby make it ***MUCH*** easier to visualize.
 
-How about we add some functionality to this drawing? We can add support for command-line arguments and a drawing loop so that there can be more than ```4``` threads rendering and they can render in a loop. 
-
-Let's first add support for command-line arguments:
+How about we add some functionality to this drawing? We can add support for command-line arguments so that there can be more than ```4``` threads rendering and they can render in a loop:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -268,7 +266,7 @@ But....we didn't use the third one, number of threads to use in rendering.
 
 That's because we didn't pass it as a parameter to our ```drawTutorial()``` function.
 
-You see, the reason why we made our ```drawTutorial()``` function instead of a drawing loop was so that way we could pass the number of threads to use in rendering to a function which would handle the drawing for us. Remember, a drawing loop is used for animations. We haven't added an animation yet to this drawing, but we will shortly. 
+You see, the reason why we made our ```drawTutorial()``` function instead of a drawing loop was so that way we could pass the number of threads to use in rendering to a function which would handle the drawing for us. Remember, a drawing loop is used for animations. This function is only being used to render something onto the Canvas. It is not being used to animate things. 
 
 For now, let's edit ```drawTutorial()``` so that it takes in the number of threads to use in rendering:
 
