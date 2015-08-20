@@ -8,7 +8,7 @@
 ## Tutorials ##
 * [[Using Canvas]]
 * [[Using Shapes]]
-* [[Using Text]]
+* [[Using Text and Images]]
 * [[Using Colors]]
 * [[Animation Loops]]
 * [[Using Functions]]
