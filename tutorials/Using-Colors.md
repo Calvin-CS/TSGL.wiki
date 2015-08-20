@@ -18,7 +18,7 @@ Given these two scales, you're probably wondering: "How in the heck are these tw
 
 Well, given that we are coding in C++, there are structures in the language that are known affectionately as ```structs```. Structs can contain data and are perfect for representing these two scales.
 
-In the TSGL library, there are two structs used to represent a color on the RGBA scale: ```ColorInt``` && ```ColorFloat```. They are constructed in this way:
+In the TSGL library, there are two structs used to represent a color on the RGBA scale: ```ColorInt``` and ```ColorFloat```. They are constructed in this way:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -96,22 +96,43 @@ It takes in floating-point values for the parameters. The range of values for th
 
 Now, given these three structs, the question remains: "How can I use these in drawing?"
 
-Well, as seen in the previous tutorial with shapes, you can draw a shape or line in a non-default color by passing a color parameter. You can create a ```ColorInt/ColorFloat/ColorHSV``` struct that creates the color that you want and then pass that as the color parameter in the draw method. Example:
+Well, as seen in the previous tutorial with shapes, you can draw a shape or line in a non-default color by passing a color parameter. You can create a ```ColorInt/ColorFloat/ColorHSV``` struct that creates the color that you want and then pass that as the color parameter in the draw method. 
+
+Let's draw the flag of Norway as an example:
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-  ColorInt color(30, 50, 200);
-  Canvas c(0, 0, 300, 300, "Color Example");
+  ColorInt red(255, 0, 45);
+  //This uses the blend() method from the Colors class
+  ColorInt darkBlue = Colors::blend(BLUE, BLACK);
+  ColorInt white(255, 255, 255);
+
+  Canvas c(0, 0, 800, 600, "Color Example");
   c.start();
-  c.drawLine(30, 50, 100, 200, color);
+  c.setBackgroundColor(red);
+  //White rectangles
+  c.drawRectangle(0, 200, 800, 350, white);
+  c.drawRectangle(250, 0, 400, 600, white);
+  //Blue rectangles
+  c.drawRectangle(285, 0, 365, 600, darkBlue);
+  c.drawRectangle(0, 240, 800, 310, darkBlue);
   c.wait();
 }
 ~~~
+Compile and run. The flag of Norway will be drawn!
 
-The code will create a ```ColorInt``` struct and then create and initialize a Canvas object. Then, it will draw a line on the Canvas passing the constructed ```ColorInt``` struct as the color parameter.
+The code will create ```ColorInt``` structs: ```red```, ```darkBlue```, and ```white``` and then create and initialize a Canvas object. It will then use the Canvas' ```setBackgroundColor()``` method and set the background color to ```red```. Then, it will use ```darkBlue``` and ```white``` and ```drawRectangle()``` to draw the rectangles of the flag. 
+
+```setBackgroundColor()``` takes in only one parameter, a color to use for the background. 
+
+You may have also noticed that another method, ```blend()```, is being used to blend ```BLUE``` and ```BLACK``` together in order to create ```darkBlue```. That method is located in the ```Colors``` class and takes in these parameters:
+
+* The first color to blend (```BLUE```, can also be a ```ColorFloat```).
+* The second color to blend (```BLACK```, can also be a ```ColorFloat```). 
+* The bias to use in blending (optional parameter; set to ```0.5f``` by default).
 
 You can construct and pass ```ColorFloat``` and ```ColorHSV``` structs in the same manner.
 
@@ -143,21 +164,6 @@ There are also methods in a class, ```Colors```, that can blend the colors of tw
 See the [[TSGL API]] page on [Colors.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_colors.html) for more information on the predefined color constants as well as for the useful utility methods.
 
 As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does. 
-
-As a final note, you can also change the background color of the Canvas using the ```setBackgroundColor()``` method:
-
-~~~{.cpp}
-//Set the background to red
-  c.setBackgroundColor(RED);
-
-//Construct a ColorInt and pass it as an argument to the method.
-  ColorFloat color(0.5, 1.0, 0.4);
-  c.setBackgroundColor(color);
-
-//etc...
-~~~
-
-```setBackgroundColor()``` takes in the color to use as an argument for the new background color of the Canvas.
 
 That concludes this tutorial!
 
