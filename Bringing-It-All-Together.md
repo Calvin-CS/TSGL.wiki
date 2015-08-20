@@ -59,7 +59,7 @@ int main() {
 
 ~~~
 
-Let us explain what we did differently. We added a function stub ( ```drawTutorial()``` ) that takes in a reference to a Canvas object. The reason why we did this was so that we could have a function do the rendering instead of having a drawing loop do the rendering. 
+Let us explain what we did differently. We added a function stub ( ```drawTutorial()``` ) that takes in a reference to a Canvas object. 
 
 This enables us to do a lot more with rendering as we will see shortly.
 
@@ -193,4 +193,60 @@ void drawTutorial(Canvas & can) {
 
 ~~~
 
-We first store the width and height of the Canvas in constants for ease of use. Then, we create our parallel block with ```4``` threads. Then, we store the current thread's id in ```tid``` and the number of threads created in ```nthreads```. Then, we calculate a starting point for the current thread based off of its id number times the width of the Canvas divided by the number of threads (```tid * (WIDTH / nthreads)```) and we store it in ```bstart```. We then calculated an end point for the current thread and store it in ```bend```. Then, we choose a color based off of the current thread's id number and store it in ```color```. The first ```for``` loop is set to run from ```bstart``` to ```bend``` while the second is set from 0 to the height of the Canvas (```HEIGHT```). Then the current thread in the block draws its set of points from ```bstart``` to ```bend``` with its color ```color```. 
+We first store the width and height of the Canvas in constants for ease of use. Then, we create our parallel block with ```4``` threads. Then, we store the current thread's id in ```tid``` and the number of threads created in ```nthreads```. Then, we calculate a starting point for the current thread based off of its id number times the width of the Canvas divided by the number of threads (```tid * (WIDTH / nthreads)```) and we store it in ```bstart```. We then calculated an end point for the current thread and store it in ```bend```. Then, we choose a color based off of the current thread's id number and store it in ```color```. The first ```for``` loop is set to run from ```bstart``` to ```bend``` while the second is set from 0 to the height of the Canvas (```HEIGHT```). Then the current thread in the block draws its set of points from ```bstart``` to ```bend``` with its color ```color```.
+
+This function allows us to see the threads coloring different sections of the Canvas and thereby make it ***MUCH*** easier to visualize.
+
+How about we add some functionality to this drawing? We can add support for command-line arguments and a drawing loop so that there can be more than ```4``` threads rendering and they can render in a loop. 
+
+Let's first add support for command-line arguments:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & can) {
+  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  #pragma omp parallel num_threads(4)
+  {
+    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    unsigned bstart = tid*(WIDTH / nthreads);
+    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    ColorFloat color = Colors::highContrastColor(tid);
+    for (unsigned i = bstart; i <= bend; i++) {
+      for (unsigned int j = 0; j <= HEIGHT; j++) {
+        can.drawPoint(i, j, color);
+      }
+    }
+  }
+}
+
+//Adding command-line argument support...
+int main(int argc, char * argv[]) {
+  int width = (argc > 1) ? atoi(argv[1]) : 700;
+  int height = (argc > 2) ? atoi(argv[2]) : 800;
+  if(width <= 0 || height <= 0) {
+    width = height = 900;
+  }
+  //Threads...
+  int threads = (argc > 3) ? atoi(argv[3]) : omp_get_num_procs();
+  if(threads <= 0) {
+    threads = omp_get_num_procs();
+  }
+  Canvas c(100, 100, 500, 500, "Threading");
+  c.start();
+  drawTutorial(c);
+  c.wait();
+}
+
+~~~
+
+We just added support for three command-line arguments: the width and height of the Canvas, and the number of threads to use in rendering. We added checks to make sure that they were valid arguments, and then we used the first two as the width and height of the Canvas. 
+
+But....we didn't use the third one, number of threads to use in rendering. 
+
+That's because we didn't pass it as a parameter to our ```drawTutorial()``` function.
+
+You see, the reason why we made our ```drawTutorial()``` function instead of a drawing loop was so that way we could pass the number of threads to use in rendering to a function which would handle the drawing for us. Remember, a drawing loop is used for animations. We haven't added an animation yet to this drawing, but we will shortly. 
+
+For now, let's add 
