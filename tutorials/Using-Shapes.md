@@ -1,8 +1,6 @@
-TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex polygons are just some of the shapes that you can draw. Each shape has its own class that inherits from a generalized Shape class. To draw a given shape, the Canvas class has draw methods that will create and draw a corresponding shape on a Canvas object as well as shapes that do not have classes of their own (circles, for example).
+TSGL has a wide assortment of shapes. Rectangles, triangles, concave and convex polygons are just some of the shapes that you can draw.  To draw a given shape, the Canvas class has draw methods that will create and draw a corresponding shape on a Canvas object.
 
-This means that you do not have to create a shape object and then draw it on the Canvas; the draw methods built into the Canvas class take care of that for you and draw the shape accordingly.
-
-Let's look at some examples. 
+Let’s look at some examples.
 
 ***Linux/Mac user:*** Create a new folder and name it "Tutorial2". Create a file inside of that folder and call it "shapes.cpp". Copy over the generic Makefile from the TSGL-master folder and change the "TARGET" line so that it now says "shapes" instead of "program".
 
@@ -107,9 +105,7 @@ drawLine() takes in these parameters:
 
 Check out the documentation for the [Canvas](http://calvin-cs.github.io/TSGL/html/_canvas_8h_source.html) class in the [[TSGL API]] page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
 
-As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system).
-
-We will take a closer look at the CartesianCanvas in the "Using Functions" tutorial.
+As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system). We will take a closer look at the CartesianCanvas in the "Using Functions" tutorial.
 
 That concludes this tutorial! 
 
