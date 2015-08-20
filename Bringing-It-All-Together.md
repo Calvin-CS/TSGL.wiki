@@ -250,6 +250,7 @@ int main(int argc, char * argv[]) {
   //Threads...
   int threads = (argc > 3) ? atoi(argv[3]) : omp_get_num_procs();
   if(threads <= 0) {
+    //omp_get_num_procs() gets the number of available processors on your system
     threads = omp_get_num_procs();
   }
   Canvas c(100, 100, 500, 500, "Threading");
@@ -320,3 +321,9 @@ int main(int argc, char * argv[]) {
 Compile and run the program, passing these command-line arguments: 700, 700, 8. There should now be 8 differently colored sections of the Canvas!
 
 Notice how in the ```drawTutorial()``` function we added the parameter, ```int numberOfThreads```, and then we used that parameter in the ```#pragma``` directive: ```#pragma omp parallel num_threads(numberOfThreads)```? That was so that we could take in the number of threads that was passed via the command-line, and use it in the parallel block during rendering. 
+
+In sum, threading plays a major role in rendering as well as creating and initializing a Canvas. You can pass command-line arguments so that you can change the number of threads to use in rendering as well as create a function that renders a specific drawing for you (with threads). 
+
+That concludes this tutorial!
+
+We hope that you learned much from these tutorial pages and make amazing creations with this library!
