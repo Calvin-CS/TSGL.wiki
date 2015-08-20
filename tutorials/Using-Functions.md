@@ -10,9 +10,7 @@ Its a subclass of the Canvas class and so inherits and overrides many of the Can
 
 This type of Canvas has an adjustable Cartesian coordinate system. What that means is that instead of the point ```(0, 0)``` being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
 
-You can also draw axes on this type of Canvas which makes it a *LOT* easier to draw mathematical functions.
-
-***Linux/Mac users:*** Follow the steps from the previous tutorials. See video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial6" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
+***Linux/Mac users:*** Follow the steps from the previous tutorials. See the video on multi file programs in [Building Programs](https://github.com/Calvin-CS/TSGL/wiki/Building-Programs) page. Name the folder "Tutorial6" and the file "cartesian.cpp". Replace "program" in the "TARGET" line of the Makefile with "cartesian".
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial6" and the Visual Studio project "Cartesian". After adding the Property sheet, name the .cpp file "cartesian.cpp".
 
@@ -42,13 +40,13 @@ If we wanted to instead center the CartesianCanvas somewhere else, all we would 
 using namespace tsgl;
 
 int main() {
-  CartesianCanvas c(500, 500, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
+  CartesianCanvas c(300, 400, 500, 500, -5.0, -5.0, 5.0, 50.0, "Cartesian Example");
   c.start();
   c.wait();
 }
 ~~~
 
-That should position the CartesianCanvas someplace else on your monitor.
+That should create a 500x500 CartesianCanvas whose upper left corner is positioned at ```(300, 400)``` on your monitor.
 
 Notice how the Canvas has integer coordinates whereas the CartesianCanvas has Decimal coordinates. 
 
@@ -87,19 +85,22 @@ Now, let's graph a function!
 
 Wait...how do we do that?
 
-It's rather simple really. TSGL comes with a built in ```Function``` class, and CartesianCanvas has a ```drawFunction()``` method that draws the graph of a given ```Function```.
+It's rather simple really. TSGL comes with a built in ```Function``` class, and CartesianCanvas has a ```drawFunction()``` method that draws the graph of a given ```Function``` ***OR*** any subclass of ```Function```.
 
 Before we continue, let us say a few notes that are platform dependent:
 
 ***Linux/Mac users:*** Create two new files: Cotangent.h and Cotangent.cpp. 
 
-***Windows users:*** Place the code on top of your main() function.
+***Windows users:*** Add a Cotangent.cpp and Cotangent.h file to your project. 
 
 To draw a specific mathematical function, we must define it as a subclass of the ```Function``` class:
 
 ~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
 class Cotangent : public Function { 
-//Linux/Mac users: This is in the .h file
+//This is the .h file
 };
 ~~~  
 
@@ -118,34 +119,24 @@ However, any subclass that inherits from the ```Function``` class can (and *MUST
 That's exactly what we're going to do in the ```Cotangent``` class:
 
 ~~~{.cpp}
-class Cotangent : public Function {
- public:
-    virtual Decimal valueAt(Decimal x) const {  
-      return cos(x) / sin(x);  //This is how the Cotangent function is defined
-    }
-};
-~~~
-
-(***Linux/Mac users:*** Place the definition of ```valueAt()``` inside of the .cpp file, like so:
-
-~~~{.cpp}
-Decimal Cotangent::valueAt(Decimal x) const {
-    return cos(x) / sin(x);
-}
-~~~
-
-Your .h should look like this:
-
-~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 class Cotangent : public Function {
-   virtual Decimal valueAt(Decimal x) const;
+ //This is the .h file
+ public:
+    virtual Decimal valueAt(Decimal x) const; 
 };
 ~~~
 
-)
+~~~{.cpp}
+#include "Cotangent.h"
+
+//This is the .cpp file
+Decimal Cotangent::valueAt(Decimal x) const {
+    return cos(x) / sin(x);
+}
+~~~
 
 As you can see, we define the ```valueAt(x)``` function to return the cotangent of x.
 
@@ -156,16 +147,7 @@ It does not predefine the ```Cotangent``` function, which is why we had to defin
 Continuing forward, we can place the class declaration above our main method like so:
 
 ~~~{.cpp}
-//Windows users: This is how your code should look like
-#include <tsgl.h>   //Linux/Mac users: #include "Cotangent.h" instead of <tsgl.h>
-using namespace tsgl;  //Linux/Mac users: No namespace inside of cartesian.cpp
-
-class Cotangent : public Function {  
- public:
-    virtual Decimal valueAt(Decimal x) const {
-      return cos(x) / sin(x);
-    }
-};
+#include "Cotangent.h"
 
 int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
@@ -181,16 +163,7 @@ Now we are ready to graph the ```Cotangent``` function!
 To do so, simply create an instance of the ```Cotangent``` class and then pass it to the ```drawFunction()``` method from the CartesianCanvas object:
 
 ~~~{.cpp}
-//Windows users: This is how your code should look like
-#include <tsgl.h>   //Linux/Mac users: #include "Cotangent.h" instead of <tsgl.h>
-using namespace tsgl;  //Linux/Mac users: No namespace inside of cartesian.cpp
-
-class Cotangent : public Function {
- public:
-    virtual Decimal valueAt(Decimal x) const {
-      return cos(x) / sin(x);
-    }
-};
+#include "Cotangent.h"
 
 //Main program
 int main() {
