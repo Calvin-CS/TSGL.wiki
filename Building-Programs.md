@@ -3,7 +3,7 @@ Linux/Mac:
 * Single file programs: https://www.youtube.com/watch?v=DHSMKTXII8k
 * Multi-file/class programs: https://www.youtube.com/watch?v=-nR9kCeEAR0
 
-***NOTE:*** Type "make clean" after you have made a change to a .cpp or .h file. Then type "make" to remake the project. 
+***NOTE:*** Type "make clean" after you have made a change to a .cpp or .h file. Then type "make" to remake the project (Linux/Mac only). 
 
 Windows: https://www.youtube.com/watch?v=it19F38oAMk
 
