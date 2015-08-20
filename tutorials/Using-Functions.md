@@ -176,7 +176,7 @@ int main() {
 }
 ~~~
 
-Now we are ready to graph the Cotangent function!
+Now we are ready to graph the ```Cotangent``` function!
 
 To do so, simply create an instance of the ```Cotangent``` class and then pass it to the ```drawFunction()``` method from the CartesianCanvas object:
 
