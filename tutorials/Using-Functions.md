@@ -144,10 +144,11 @@ TSGL predefines the ```Power```, ```Square Root```, ```Sine```, ```Cosine```, ``
 
 It does not predefine the ```Cotangent``` function, which is why we had to define it ourselves.
 
-Continuing forward, we can place the class declaration above our main method like so:
+Continuing forward, let's add a change to our cartesian.cpp file:
 
 ~~~{.cpp}
-#include "Cotangent.h"
+#include "Cotangent.h" //Take out the #include <tsgl.h> directive
+                       //As well as the using namespace tsgl directive
 
 int main() {
   CartesianCanvas c(0, 0, 500, 500, -5, -5, 5, 50, "Cartesian Example");
@@ -163,7 +164,8 @@ Now we are ready to graph the ```Cotangent``` function!
 To do so, simply create an instance of the ```Cotangent``` class and then pass it to the ```drawFunction()``` method from the CartesianCanvas object:
 
 ~~~{.cpp}
-#include "Cotangent.h"
+#include "Cotangent.h" //Take out the #include <tsgl.h> directive
+                       //As well as the using namespace tsgl directive
 
 //Main program
 int main() {
