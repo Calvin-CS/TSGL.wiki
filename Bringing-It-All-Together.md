@@ -140,6 +140,57 @@ Let's take a look at the parallel block:
 
 This is nice and all....but we can't really visualize the four threads coloring different pixels. We know they are coloring them '''RED''', but which ones?
 
-Let's add some code to better visualize this:
+Let's add some more code to better visualize this:
 
-  
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & can) {
+  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  #pragma omp parallel num_threads(4)
+  {
+    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    unsigned bstart = tid*(WIDTH / nthreads);
+    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    ColorFloat color = Colors::highContrastColor(tid);
+    for (unsigned i = bstart; i <= bend; i++) {
+      for (unsigned int j = 0; j <= HEIGHT; j++) {
+        can.drawPoint(i, j, color);
+      }
+    }
+  }
+}
+
+int main() {
+  Canvas c(100, 100, 500, 500, "Threading");
+  c.start();
+  drawTutorial(c);
+  c.wait();
+}
+
+~~~
+Recompile and run. There should now be four differently colored sections!
+
+Since the changes were made only to '''drawTutorial()''', let's take a closer look at that function:
+
+~~~{.cpp}
+void drawTutorial(Canvas & can) {
+  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  #pragma omp parallel num_threads(4)
+  {
+    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    unsigned bstart = tid*(WIDTH / nthreads);
+    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    ColorFloat color = Colors::highContrastColor(tid);
+    for (unsigned i = bstart; i <= bend; i++) {
+      for (unsigned int j = 0; j <= HEIGHT; j++) {
+        can.drawPoint(i, j, color);
+      }
+    }
+  }
+}
+
+~~~
+
+We first store the width and height of the Canvas in constants for ease of use. Then, we create our parallel block with '''4''' threads. Then, we store the current thread's id in '''tid''' and the number of threads created in '''nthreads'''. Then, we calculate a starting point for the current thread based off of its id number times the width of the Canvas divided by the number of threads ('''tid * (WIDTH / nthreads)''') and we store it in '''bstart'''. We then calculated an end point for the current thread and store it in '''bend'''. Then, we choose a color based off of the current thread's id number and store it in '''color'''. The first '''for''' loop is set to run from '''bstart''' to '''bend''' while the second is set from 0 to the height of the Canvas ('''HEIGHT'''). Then the current thread in the block draws its set of points from '''bstart''' to '''bend''' with its color '''color'''. 
