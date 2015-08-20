@@ -8,7 +8,7 @@ It's affectionately called the ***CartesianCanvas***.
 
 Its a subclass of the Canvas class and so inherits and overrides many of the Canvas methods as well as adds some of its own. 
 
-This type of Canvas has an adjustable Cartesian coordinate system. What that means is that instead of the point (0, 0) being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
+This type of Canvas has an adjustable Cartesian coordinate system. What that means is that instead of the point ```(0, 0)``` being in the top-left corner of the screen like in the standard Canvas, you can now specify where you want the center to be. 
 
 You can also draw axes on this type of Canvas which makes it a *LOT* easier to draw mathematical functions.
 
@@ -33,7 +33,7 @@ int main() {
 
 Compile the code and run it. A blank gray screen should pop up.
 
-Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate (0,0), with a width of 500 and a height of 500. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is x = -5.0 in the Cartesian coordinate system, the bottom edge is y = -5.0, the right edge is x = +5.0, and the top edge is y = +50.0. It then gives the window a title, "Cartesian Example", and uses the default timer length of 0.0 (which you can set explicitly if you so desire, as described in our [[Animation Loops]] tutorial).
+Looking at the code, it looks eerily similar to how a Canvas is constructed but with a few added parameters The constructor creates a CartesianCanvas whose upper left corner is at screen coordinate ```(0, 0)```, with a width of ```500``` and a height of ```500```. It then sets and scales the CartesianCanvas’s axes and internal coordinate system so that the left edge of the canvas is ```x = -5.0``` in the Cartesian coordinate system, the bottom edge is ```y = -5.0```, the right edge is ```x = +5.0```, and the top edge is ```y = +50.0```. It then gives the window a title, ```Cartesian Example```, and uses the default timer length of ```0.0``` (which you can set explicitly if you so desire, as described in our [[Animation Loops]] tutorial).
 
 If we wanted to instead center the CartesianCanvas somewhere else, all we would have to do is change the first two parameters:
 
@@ -77,7 +77,7 @@ int main() {
 
 Recompile and run. The screen should pop up with a white background and axes drawn.
 
-The drawAxes() method takes in these parameters:
+The ```drawAxes()``` method takes in these parameters:
 * x-coordinate of the center of the CartesianCanvas (```0.0```).
 * y-coordinate of the center of the CartesianCanvas (```0.0```).
 * The spacing between the tick marks along the x-axis (```1.0```).
@@ -87,7 +87,7 @@ Now, let's graph a function!
 
 Wait...how do we do that?
 
-It's rather simple really. TSGL comes with a built in Function class, and CartesianCanvas has a drawFunction() method that draws the graph of a given Function.
+It's rather simple really. TSGL comes with a built in ```Function``` class, and CartesianCanvas has a ```drawFunction()``` method that draws the graph of a given ```Function```.
 
 Before we continue, let us say a few notes that are platform dependent:
 
@@ -95,7 +95,7 @@ Before we continue, let us say a few notes that are platform dependent:
 
 ***Windows users:*** Place the code on top of your main() function.
 
-To draw a specific mathematical function, we must define it as a subclass of this Function class:
+To draw a specific mathematical function, we must define it as a subclass of the ```Function``` class:
 
 ~~~{.cpp}
 class Cotangent : public Function { 
@@ -103,19 +103,19 @@ class Cotangent : public Function {
 };
 ~~~  
 
-In order for drawFunction() to draw it, the subclass, Cotangent, must supply a definition for the valueAt() method that is declared in the Function class.  
+In order for ```drawFunction()``` to draw it, the subclass, ```Cotangent```, must supply a definition for the ```valueAt()``` method that is declared in the ```Function``` class.  
 
-Here is the declaration from class Function:
+Here is the declaration from class ```Function```:
 
 ~~~{.cpp}
   virtual Decimal valueAt(Decimal x) const = 0;
 ~~~
 
-This method is called an "abstract method." It can't be used on its own because there is no definition provided to it in the Function class. 
+This method is called an "abstract method." It can't be used on its own because there is no definition provided to it in the ```Function``` class. 
 
-However, any subclass that inherits from the Function class can (and *MUST*) provide a definition to this method.
+However, any subclass that inherits from the ```Function``` class can (and *MUST*) provide a definition to this method.
 
-That's exactly what we're going to do in the Cotangent class:
+That's exactly what we're going to do in the ```Cotangent``` class:
 
 ~~~{.cpp}
 class Cotangent : public Function {
@@ -126,7 +126,7 @@ class Cotangent : public Function {
 };
 ~~~
 
-(***Linux/Mac users:*** Place the definition of valueAt() inside of the .cpp file, like so:
+(***Linux/Mac users:*** Place the definition of ```valueAt()``` inside of the .cpp file, like so:
 
 ~~~{.cpp}
 Decimal Cotangent::valueAt(Decimal x) const {
@@ -147,11 +147,11 @@ class Cotangent : public Function {
 
 )
 
-As you can see, we define the valueAt(x) function to return the cotangent of x.
+As you can see, we define the ```valueAt(x)``` function to return the cotangent of x.
 
-TSGL predefines the Power, Square Root, Sine, Cosine, Tangent, Absolute Value, Exponential, Natural Log, Common Log, Ceiling, Floor, and Round functions in a similar fashion. 
+TSGL predefines the ```Power```, ```Square Root```, ```Sine```, ```Cosine```, ```Tangent```, ```Absolute Value```, ```Exponential```, ```Natural Log```, ```Common Log```, ```Ceiling```, ```Floor```, and ```Round``` functions in a similar fashion. 
 
-It does not predefine the Cotangent function, which is why we had to define it ourselves.
+It does not predefine the ```Cotangent``` function, which is why we had to define it ourselves.
 
 Continuing forward, we can place the class declaration above our main method like so:
 
@@ -178,7 +178,7 @@ int main() {
 
 Now we are ready to graph the Cotangent function!
 
-To do so, simply create an instance of the Cotangent class and then pass it to the drawFunction() method from the CartesianCanvas object:
+To do so, simply create an instance of the ```Cotangent``` class and then pass it to the ```drawFunction()``` method from the CartesianCanvas object:
 
 ~~~{.cpp}
 //Windows users: This is how your code should look like
@@ -208,7 +208,7 @@ int main() {
 }
 ~~~
 
-Recompile and run. The graph of the Cotangent function should be drawn!
+Recompile and run. The graph of the ```Cotangent``` function should be drawn!
 
 We didn't see it being drawn though...
 
@@ -222,7 +222,7 @@ We can change this, however, by not omitting the second parameter:
   c.drawFunction(cot, FRAME);
 ~~~
 
-By placing FRAME as the second parameter, we tell the main thread to sleep for FRAME seconds (1/60th of a second) and then that syncs with the Canvas so that we can see the drawing actually occurring.
+By placing ```FRAME``` as the second parameter, we tell the main thread to sleep for ```FRAME``` seconds (1/60th of a second) and then that syncs with the Canvas so that we can see the drawing actually occurring.
 
 It's a little slow though, how can we speed it up?
 
@@ -232,13 +232,13 @@ To make it go faster, simply change the second parameter:
   c.drawFunction(cot, FRAME/2);
 ~~~
 
-This makes it so that the thread sleeps for every FRAME/2 of a second (or 1/120th of a second) and then a point is drawn on the Canvas.
+This makes it so that the thread sleeps for every ```FRAME/2``` of a second (or 1/120th of a second) and then a point is drawn on the Canvas.
 
-There's also a third optional parameter which is the color of the function (set to BLACK by default).
+There's also a third optional parameter which is the color of the function (set to ```BLACK``` by default).
 
 See [Function.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_function.html) for more information on the predefined functions in TSGL.
 
-If you ever want to graph a mathematical function that is not predefined, you will have to define it yourself in the same way as we did for the Cotangent function. 
+If you ever want to graph a mathematical function that is not predefined, you will have to define it yourself in the same way as we did for the ```Cotangent``` function. 
 
 Please note: The CartesianCanvas is intended for drawing mathematical functions, the standard Canvas is not. Consider the standard Canvas intended for drawing animation loops and other things and the CartesianCanvas intended for drawing mathematical functions.
 
