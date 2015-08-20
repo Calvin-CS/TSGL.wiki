@@ -112,9 +112,9 @@ Here is the declaration from class ```Function```:
   virtual Decimal valueAt(Decimal x) const = 0;
 ~~~
 
-This method is called an "abstract method." It can't be used on its own because there is no definition provided to it in the ```Function``` class. 
+This method is called an "abstract method” or “pure virtual function”. It can't be used on its own because there is no definition for it in the ```Function``` class.
 
-However, any subclass that inherits from the ```Function``` class can (and *MUST*) provide a definition to this method.
+However, any subclass that inherits from the ```Function``` class can (and *MUST*) provide a definition for this method.
 
 That's exactly what we're going to do in the ```Cotangent``` class:
 
@@ -189,7 +189,7 @@ We didn't see it being drawn though...
 
 That's because we omitted a second parameter, which is the length of time that we should have the main thread sleep for so that it can be in sync with the Canvas.
 
-Omitting this parameter just draws the entire drawing in one go and so therefore, we can't see it.
+Omitting this parameter just draws the entire function “instantly" and so therefore, we can't see it.
 
 We can change this, however, by not omitting the second parameter:
 
@@ -215,7 +215,7 @@ See [Function.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_function.htm
 
 If you ever want to graph a mathematical function that is not predefined, you will have to define it yourself in the same way as we did for the ```Cotangent``` function. 
 
-Please note: The CartesianCanvas is intended for drawing mathematical functions, the standard Canvas is not. Consider the standard Canvas intended for drawing animation loops and other things and the CartesianCanvas intended for drawing mathematical functions.
+Please note: The standard Canvas is intended for drawing shapes and animation loops; the CartesianCanvas is a specialized kind of Canvas for drawing mathematical functions.
 
 See [CartesianCanvas](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_cartesian_canvas.html) in the TSGL API for more information on the special kind of Canvas. 
 
