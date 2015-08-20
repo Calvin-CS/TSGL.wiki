@@ -249,4 +249,48 @@ That's because we didn't pass it as a parameter to our ```drawTutorial()``` func
 
 You see, the reason why we made our ```drawTutorial()``` function instead of a drawing loop was so that way we could pass the number of threads to use in rendering to a function which would handle the drawing for us. Remember, a drawing loop is used for animations. We haven't added an animation yet to this drawing, but we will shortly. 
 
-For now, let's add 
+For now, let's edit ```drawTutorial()``` so that it takes in the number of threads to use in rendering:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & can, int numberOfThreads) {
+  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  #pragma omp parallel num_threads(numberOfThreads)
+  {
+    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    unsigned bstart = tid*(WIDTH / nthreads);
+    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    ColorFloat color = Colors::highContrastColor(tid);
+    for (unsigned i = bstart; i <= bend; i++) {
+      for (unsigned int j = 0; j <= HEIGHT; j++) {
+        can.drawPoint(i, j, color);
+      }
+    }
+  }
+}
+
+//Adding command-line argument support...
+int main(int argc, char * argv[]) {
+  int width = (argc > 1) ? atoi(argv[1]) : 700;
+  int height = (argc > 2) ? atoi(argv[2]) : 800;
+  if(width <= 0 || height <= 0) {
+    width = height = 900;
+  }
+  //Threads...
+  int threads = (argc > 3) ? atoi(argv[3]) : omp_get_num_procs();
+  if(threads <= 0) {
+    threads = omp_get_num_procs();
+  }
+  Canvas c(100, 100, 500, 500, "Threading");
+  c.start();
+  drawTutorial(c, threads);
+  c.wait();
+}
+
+~~~
+
+Compile and run the program, passing these command-line arguments: 700, 700, 8. There should now be 8 differently colored sections of the Canvas!
+
+Notice how in the ```drawTutorial()``` function we added the parameter, ```int numberOfThreads```, and then we used that parameter in the ```#pragma``` directive: ```#pragma omp parallel num_threads(numberOfThreads)```? That was so that we could take in the number of threads that was passed via the command-line, and use it in the parallel block during rendering. 
