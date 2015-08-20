@@ -22,13 +22,12 @@ while(canvasName.isOpen()) {
   //Code to execute as long as the Canvas is open...
 }
 ~~~
-This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, isOpen(), returns ```true```. This method essentially checks if the Canvas window is still open and returns ```true``` if it is. 
 
-The sleep() method tells the Canvas to wait until something is ready to be drawn and then draw it once its ready. 
+This is the skeleton code for a drawing loop. The while loop executes its code as long as the accessor method, ```isOpen()```, returns ```true```. This method essentially checks if the Canvas window is still open and returns ```true``` if it is. 
+
+The ```sleep()``` method tells the Canvas to wait until something is ready to be drawn and then draw it once its ready. 
 
 Drawing loops are key to making a Canvas continually draw something until its closed. Let's make one!
-
-Begin by creating a file and name it loop.cpp. 
 
 First, let's start by making and initializing a Canvas:
 
@@ -139,7 +138,7 @@ int main() {
 
 Recompile and run the code. Now the circle appears to be moving on its own!
 
-The clear() method tells the Canvas to clear the screen so that its blank again.
+The ```clear()``` method tells the Canvas to clear the screen so that its blank again.
 
 By placing that method call at the end of the draw loop, the Canvas will draw a circle, change the x-coordinate, clear itself, and then redraw the circle with the new x-coordinate in the next frame.
 
@@ -174,15 +173,18 @@ int main() {
 }
 ~~~
 
-c.getWindowWidth() is the accessor for the width of the current Canvas. If the x-coordinate value is greater than or equal to that value, then it gets reset back to 250 and so appears to be animated!
+```c.getWindowWidth()``` is the accessor for the width of the current Canvas. If the x-coordinate value is greater than or equal to that value, then it gets reset back to 250 and so appears to be animated!
+
+There is also another accessor method, ```getWindowHeight()```, which gets the height of the current Canvas.
 
 In sum, in order to have an animation, follow these steps:
 
 1). Create and initialize a Canvas object.
 
-2). Call the start() and wait() methods.
+2). Call the ```start()``` and ```wait()``` methods.
 
-3). In between the calls to the start() and wait methods, place the drawing loop: 
+3). In between the calls to the ```start()``` and ```wait()``` methods, place the drawing loop: 
+
 ~~~{.cpp}
 while(canvasName.isOpen()) {
   canvasName.sleep();
@@ -193,9 +195,9 @@ while(canvasName.isOpen()) {
 
 4). Done!
 
-There is an optional parameter in the Canvas constructor that controls the speed at which the circle moves, and that is the timerLength parameter. It essentially sets the length of time that the internal timer of the Canvas should keep before the Canvas should update itself. 
+There is an optional parameter in the Canvas constructor that controls the speed at which the circle moves, and that is the ```timerLength``` parameter. It essentially sets the length of time that the internal timer of the Canvas should keep before the Canvas should update itself. 
 
-TSGL has a constant for the standard length of time that the timer should keep: FRAME. When we pass this constant as the timer length parameter, the internal timer will expire every 1/60ths of a second and the Canvas will update itself. The standard frame rate of the TSGL library is 60 frames a second.
+TSGL has a constant for the standard length of time that the timer should keep: ```FRAME```. When we pass this constant as the timer length parameter, the internal timer will expire every 1/60ths of a second and the Canvas will update itself. The standard frame rate of the TSGL library is 60 frames a second.
 
 Let's see what happens when we pass that constant as a parameter:
 
@@ -257,7 +259,7 @@ int main() {
 }
 ~~~
 
-Recompile and run. Dividing the FRAME constant by 2 will speed up the animation!
+Recompile and run. Dividing the ```FRAME``` constant by 2 will speed up the animation!
 
 We encourage you to try other divisors and see how they affect the animation rate!
 
