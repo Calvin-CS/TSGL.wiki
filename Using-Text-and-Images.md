@@ -67,7 +67,7 @@ You can also render images onto a Canvas as well. The process is the same, excep
 * The y-coordinate of the image's left bound.
 * The width of the image. 
 * The height of the image.
-* The alpha value of the image (optional parameter; set to 1.0f by default).
+* The alpha value of the image (optional parameter; set to ```1.0f``` by default).
 
 The alpha value determines whether or not the image should be transparent. We will take a closer look at alpha values in the next tutorial, Using Colors.
 
