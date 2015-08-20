@@ -16,4 +16,44 @@ TSGL does stand for "Thread-Safe Graphics Library."
 
 Where is the threading?
 
+The threading is in rendering, as well as in the Canvas. 
+
+There is a renderThread inside of the Canvas that draws things onto the Canvas. There is also a main thread that creates and initializes a Canvas itself. A mutex locks access to the draw buffer of the Canvas so only one thread has access at a time to it. With mutexes, and the OMP library (which enables multithreading of drawings), threads can safely render onto the same Canvas without running into the hazards of multithreading (race conditions, livelock, deadlock, and so forth...). 
+
+Now, how can we utilize threading in our drawings? 
+
+Simple. Let's first write some skeleton code:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(100, 100, 500, 500, "Threading");
+  c.start();
+  c.wait();
+}
+
+~~~
+
+Compile and run. A gray screen should appear.
+
+Now, lets add an extra '''#include''' directive:
+
+~~~{.cpp}
+#include <tsgl.h>
+#include <omp.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(100, 100, 500, 500, "Threading");
+  c.start();
+  c.wait();
+}
+
+~~~
+
+This '''#include''' directive enables us to use OMP library functions such as omp_get_num_threads() and omp_get_thread_num(), as well as allow us to utilize the #pragma directive which enables us to write blocks of code that should be executed in parallel. 
+
+ 
 ***Get each pixel from a Canvas, change it a different color based off of the thread's ID. Use command-line arguments for the number of threads and the width and height of the Canvas. Use I/O for the clearing of the Canvas to a different color and the drawing of a shape with text in the center ("That's all, folks!"). The drawing loop will change the pixels a different color.***
