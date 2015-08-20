@@ -1,6 +1,6 @@
 Quit texting and pay attention to this tutorial!
 
-Placing text on a Canvas is pretty straight forward. It essentially requires a font file for the rendered text, and the Canvas method: drawText.
+Placing text on a Canvas is pretty straight forward. It essentially requires a font file for the rendered text, and the Canvas method: ```drawText()```.
 
 ***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial3" and the file "text.cpp". Replace "program" in the "TARGET" line of the Makefile with "text".
 
@@ -28,7 +28,7 @@ What should we say? What message should we broadcast to the world?
 
 How about "Hello, World!"?
 
-Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, "FreeMono.ttf". The font file (along with a plethora of others) is located in the ```freefont``` folder which is in the ```assets``` folder located in the TSGL root directory (where the ```Makefile```) is. You can copy that font file (or another if you so desire) from the ```freefont``` folder into your folder (***Linux/Mac users***) or into your Solution folder in your Visual Studio project (***Windows users***). 
+Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, ```FreeMono.ttf```. The font file (along with a plethora of others) is located in the ```freefont``` folder which is in the ```assets``` folder located in the TSGL root directory (where the ```Makefile```) is. You can copy that font file (or another if you so desire) from the ```freefont``` folder into your folder (***Linux/Mac users***) or into your Solution folder in your Visual Studio project (***Windows users***). 
 
 TSGL is compatible with FreeType fonts, but it can also use other fonts. Make certain that you have that font file (or another one like it) in your project/Solution folder so the Canvas can render the text:
 
@@ -46,9 +46,9 @@ int main() {
 
 ~~~
 
-setFont() takes in one parameter: The name of the font file. It can also be a directory path that leads to the font file, such as: assets/freetype/Name_Of_Font_File.ttf. 
+```setFont()``` takes in one parameter: The name of the font file. It can also be a directory path that leads to the font file, such as: ```assets/freetype/Name_Of_Font_File.ttf```. 
 
-c.drawText() render the text onto the Canvas. It takes in these parameters:
+```drawText()``` renders the text onto the Canvas. It takes in these parameters:
 
 * The text to render (```Hello, World!```).
 * The x-coordinate of the left bound of the text to render (```150```).
@@ -56,11 +56,11 @@ c.drawText() render the text onto the Canvas. It takes in these parameters:
 * The size of the text (```30```).
 * The color of the text (optional parameter; set to BLACK by default).
 
-There is also an overloaded drawText() method that handles UTF-8 encoded text. It takes in the same parameters. 
+There is also an overloaded ```drawText()``` method that handles UTF-8 encoded text. It takes in the same parameters. 
 
 That is essentially how you render text onto a Canvas!
 
-You can also render images onto a Canvas as well. The process is the same, except you only need one method: drawImage(). It takes in these parameters:
+You can also render images onto a Canvas as well. The process is the same, except you only need one method: ```drawImage()```. It takes in these parameters:
 
 * The file name of the image (which can also be a directory path to the image file).
 * The x-coordinate of the image's left bound.
@@ -93,9 +93,9 @@ int main() {
 ~~~
 Recompile and run. The image should now appear and the text "Hello, World!" should be drawn on top of it.
 
-In sum, you *MUST* set the font using the setFont() method before rendering the text onto the Canvas. Then, you can render the actual text onto the Canvas using drawText().
+In sum, you *MUST* set the font using the ```setFont()``` method before rendering the text onto the Canvas. Then, you can render the actual text onto the Canvas using ```drawText()```.
 
-Images can be drawn onto a Canvas using drawImage().
+Images can be drawn onto a Canvas using ```drawImage()```.
 
 That concludes this tutorial!
 
