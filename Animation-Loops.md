@@ -195,7 +195,7 @@ while(canvasName.isOpen()) {
 
 4). Done!
 
-There is an optional parameter in the Canvas constructor that controls the speed at which the circle moves, and that is the ```timerLength``` parameter. It essentially sets the length of time that the internal timer of the Canvas should keep before the Canvas should update itself. 
+There is an optional parameter in the Canvas constructor that controls the speed at which the circle moves, and that is the ```timerLength``` parameter. It essentially sets the length of time that the ```c.sleep()``` call will cause the Canvas to sleep each iteration of the animation loop. 
 
 TSGL has a constant for the standard length of time that the timer should keep: ```FRAME```. When we pass this constant as the timer length parameter, the internal timer will expire every 1/60ths of a second and the Canvas will update itself. The standard frame rate of the TSGL library is 60 frames a second.
 
