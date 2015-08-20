@@ -161,7 +161,7 @@ Now, there are also methods and operators defined in the structs that manipulate
 
 There are also methods in a class, ```Colors```, that can blend the colors of two ```ColorInt/ColorFloat/ColorHSV``` structs as well as other useful utility methods. 
 
-See the [[TSGL API]] page on [Colors.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_colors.html) for more information on the predefined color constants as well as for the useful utility methods.
+See the [[TSGL API]] page on [Colors.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_colors.html) for more information on ```blend()``` and on the predefined color constants as well as for other useful utility methods.
 
 As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does. 
 
