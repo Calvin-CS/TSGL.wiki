@@ -29,7 +29,7 @@ int main() {
 }
 ~~~
 
-This is essentially the skeleton code for any TSGL program. Let's break it down. In the main method, a Canvas object is created centered at (0, 0) (on your monitor) with a width of 600 and a height of 350. It has a title, "Hello World!".
+This is essentially the skeleton code for any TSGL program. Let's break it down.  In the main method, a Canvas object is created positioned at (0, 0) (on your monitor) with a width of 600 and a height of 350. It has a title, "Hello World!".
 
 The c.start() and c.wait() statements tell the Canvas to start drawing and then wait to close once it has completed drawing.
 
