@@ -130,8 +130,8 @@ The code will create ```ColorInt``` structs: ```red```, ```darkBlue```, and ```w
 
 You may have also noticed that another method, ```blend()```, is being used to blend ```BLUE``` and ```BLACK``` together in order to create ```darkBlue```. That method is located in the ```Colors``` class and takes in these parameters:
 
-* The first color to blend (```BLUE```, can also be a ```ColorFloat```).
-* The second color to blend (```BLACK```, can also be a ```ColorFloat```). 
+* The first color to blend (```BLUE```, can also be a constructed ```ColorFloat```).
+* The second color to blend (```BLACK```, can also be a constructed ```ColorFloat```). 
 * The bias to use in blending (optional parameter; set to ```0.5f``` by default).
 
 You can construct and pass ```ColorFloat``` and ```ColorHSV``` structs in the same manner.
