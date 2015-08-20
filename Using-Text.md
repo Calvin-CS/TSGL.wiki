@@ -28,7 +28,9 @@ What should we say? What message should we broadcast to the world?
 
 How about "Hello, World!"?
 
-Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, "FreeMono.ttf". TSGL is compatible with FreeType fonts, but it can also use other fonts. Place the font file that you would like to have inside of the project folder so that you can load it and that way, the Canvas can render the text:
+Perfect. Now, let's set our font. For the purposes of this tutorial, we have a font file already inside of our folder, "FreeMono.ttf". The font file (along with a plethora of others) is located in the ```freefont``` folder which is in the ```assets``` folder located in the TSGL root directory (where the ```Makefile```) is. You can copy that font file (or another if you so desire) from the ```freefont``` folder into your folder (***Linux/Mac users***) or into your Solution folder in your Visual Studio project (***Windows users***). 
+
+TSGL is compatible with FreeType fonts, but it can also use other fonts. Make certain that you have that font file (or another one like it) in your project/Solution folder so the Canvas can render the text:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -68,6 +70,26 @@ You can also render images onto a Canvas as well. The process is the same, excep
 * The alpha value of the image (optional parameter; set to 1.0f by default).
 
 The alpha value determines whether or not the image should be transparent. We will take a closer look at alpha values in the next tutorial, Using Colors.
+
+Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the "pics" folder located in the "assets" folder which is located in the TSGL root directory. TSGL handles .jpg, .png, and .bmp picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder or in your Solution folder depending on what machine you are using) and then pass the full file name into the file name parameter for ```drawImage()```. 
+
+For the purposes of this tutorial, we used ```background.jpg```: 
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+int main() {
+  Canvas c(0, 0, 500, 500, "Texture example");
+  c.start();
+  c.drawImage("background.jpg", 0, 0, c.getWindowWidth(), c.getWindowHeight());
+  c.setFont("FreeMono.ttf");
+  c.drawText("Hello, World!", 150, 250, 30);
+  c.wait();
+}
+
+~~~
+Recompile and run. The image should now appear and the text "Hello, World!" should be drawn on top of it.
 
 In sum, you *MUST* set the font using the setFont() method before rendering the text onto the Canvas. Then, you can render the actual text onto the Canvas using drawText().
 
