@@ -147,13 +147,20 @@ Let's add some more code to better visualize this:
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
+  //Store width and height of screen for ease of use
   const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  //Parallel block
   #pragma omp parallel num_threads(4)
   {
+    //Current thread id & number of threads
     float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    //Where does the current thread start rendering?
     unsigned bstart = tid*(WIDTH / nthreads);
+    //Where does it end?
     unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    //Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
+    //Color the pixels
     for (unsigned i = bstart; i <= bend; i++) {
       for (unsigned int j = 0; j <= HEIGHT; j++) {
         can.drawPoint(i, j, color);
@@ -176,13 +183,20 @@ Since the changes were made only to ```drawTutorial()```, let's take a closer lo
 
 ~~~{.cpp}
 void drawTutorial(Canvas & can) {
+  //Store width and height of screen for ease of use
   const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  //Parallel block
   #pragma omp parallel num_threads(4)
   {
+    //Current thread id & number of threads
     float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    //Where does the current thread start rendering?
     unsigned bstart = tid*(WIDTH / nthreads);
+    //Where does it end?
     unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    //Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
+    //Color the pixels
     for (unsigned i = bstart; i <= bend; i++) {
       for (unsigned int j = 0; j <= HEIGHT; j++) {
         can.drawPoint(i, j, color);
@@ -206,13 +220,20 @@ Let's first add support for command-line arguments:
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
+  //Store width and height of screen for ease of use
   const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  //Parallel block
   #pragma omp parallel num_threads(4)
   {
+    //Current thread id & number of threads
     float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    //Where does the current thread start rendering?
     unsigned bstart = tid*(WIDTH / nthreads);
+    //Where does it end? 
     unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    //Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
+    //Color the pixels
     for (unsigned i = bstart; i <= bend; i++) {
       for (unsigned int j = 0; j <= HEIGHT; j++) {
         can.drawPoint(i, j, color);
@@ -256,13 +277,20 @@ For now, let's edit ```drawTutorial()``` so that it takes in the number of threa
 using namespace tsgl;
 
 void drawTutorial(Canvas & can, int numberOfThreads) {
+  //Store width and height of screen for ease of use
   const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
+  //Parallel block
   #pragma omp parallel num_threads(numberOfThreads)
   {
+    //Current thread id & number of threads
     float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
+    //Where does the current thread start rendering?
     unsigned bstart = tid*(WIDTH / nthreads);
+    //Where does it end?
     unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    //Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
+    //Color the pixels
     for (unsigned i = bstart; i <= bend; i++) {
       for (unsigned int j = 0; j <= HEIGHT; j++) {
         can.drawPoint(i, j, color);
