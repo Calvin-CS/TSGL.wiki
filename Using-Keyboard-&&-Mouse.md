@@ -45,7 +45,7 @@ It is essentially an unnamed function that can access any variables that are in 
 
 "Okay, great" you may be thinking "but how does this relate to the methods?"
 
-In order to handle mouse and/or keyboard I/O, the bindToButton() and bindToScroll() methods each take a Lambda function as an argument. In the bindToButton() method, the Lambda function is associated with a keyboard key or mouse button and an action, which are also passed as arguments. In the bindToScroll() method, the Lambda function is the only argument.
+In order to handle mouse and/or keyboard I/O, the ```bindToButton()``` and ```bindToScroll()``` methods each take a Lambda function as an argument. In the ```bindToButton()``` method, the Lambda function is associated with a keyboard key or mouse button and an action, which are also passed as arguments. In the ```bindToScroll()``` method, the Lambda function is the only argument.
 
 Let's look at an example to make it clear:
 
@@ -92,10 +92,10 @@ int main() {
 
 Recompile and run. A rectangle should appear in red on the screen. Click the screen with the left mouse button. The color of the rectangle should change to green.
 
-The bindToButton() method takes in three parameters: 
+The ```bindToButton()``` method takes in three parameters: 
 * A key or button to bind to (e.g. TSGL_A for the 'A' key).
-* An event associated with that key (TSGL_PRESS for when it's pressed, TSGL_RELEASE when it is released). 
-* An unnamed (Lambda) function that will be passed to bindToButton() when that method is invoked.  
+* An event associated with that key (```TSGL_PRESS``` for when it's pressed, ```TSGL_RELEASE``` when it is released). 
+* An unnamed (Lambda) function that will be passed to ```bindToButton()``` when that method is invoked.  
 
 Allow us to explain Lambda functions a little more in-depth.
 
@@ -114,7 +114,7 @@ The mouse click and release event are bound to the Lambda functions that set a b
 * Once the mouse has been clicked, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to true. 
 * Once it has been released, the Lambda function bound to the left mouse button click event will be invoked and the boolean ```leftMouseButtonPressed``` changes to false.
 
-As you can see, whenever the left mouse button is clicked, the boolean variable "leftMouseButtonPressed" is set to true and when the left mouse button is released it is set to false. 
+As you can see, whenever the left mouse button is clicked, the boolean variable ```leftMouseButtonPressed``` is set to true and when the left mouse button is released it is set to false. 
 
 Now, how do we get the Canvas to draw stuff once the mouse button is clicked? 
 
@@ -167,11 +167,11 @@ Recompile and run the code. Now, click on the left mouse button while the mouse 
 
 You can even hold down the left mouse button and drag the mouse over the screen and the black circle will follow your mouse!
 
-Notice how there's a c.clear() statement in the draw loop? There's a way to register that event to a keyboard key!
+Notice how there's a ```c.clear()``` statement in the draw loop? There's a way to register that event to a keyboard key!
 
 We can use the spacebar to clear the Canvas. 
 
-To do so, we can bind the spacebar on-press event to a Lambda function that will call the Canvas clear() method:
+To do so, we can bind the spacebar on-press event to a Lambda function that will call the Canvas ```clear()``` method:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -229,7 +229,7 @@ int main() {
 
 Recompile and run. Now, draw a bunch of circles on the screen then press the spacebar. The screen should be cleared and the red rectangle should be the only thing on it.
 
-How about an example using the bindToScroll() method?
+How about an example using the ```bindToScroll()``` method?
 
 Let's take a look:
 
@@ -266,15 +266,15 @@ Recompile and run. A black circle should appear on the screen. Scroll up to make
 
 Allow us to explain this example. 
 
-The bindToScroll() method takes in a Lambda function, which in turn, takes in two parameters:
+The ```bindToScroll()``` method takes in a Lambda function, which in turn, takes in two parameters:
 * dx, which is an x parameter to be called when the mouse is scrolled.
 * dy, which is a y parameter to be called when the mouse is scrolled.
 
-Think of dy as the state of the mouse: 1.0 means that we are scrolling down, anything else is scrolling up (as seen in the if-else block above). 
+Think of ```dy``` as the state of the mouse: ```1.0``` means that we are scrolling down, anything else is scrolling up (as seen in the if-else block above). 
 
-The bindToScroll() method *MUST* take in those two parameters, regardless of not using the x parameter.
+The ```bindToScroll()``` method *MUST* take in those two parameters, regardless of not using the ```dx``` parameter.
 
-In sum, in order to do animations with I/O capabilities, you need to use bindToButton() for keyboard and mouse button events and bindToScroll() for mouse scroll wheel events.
+In sum, in order to do animations with I/O capabilities, you need to use ```bindToButton()``` for keyboard and mouse button events and ```bindToScroll()``` for mouse scroll wheel events.
 
 See [Keynums.h](http://calvin-cs.github.io/TSGL/html/_keynums_8h_source.html) for constants that are mapped to specific keys on the keyboard as well as are mapped to the mouse buttons and scroll wheel. 
 
