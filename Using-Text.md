@@ -71,7 +71,7 @@ You can also render images onto a Canvas as well. The process is the same, excep
 
 The alpha value determines whether or not the image should be transparent. We will take a closer look at alpha values in the next tutorial, Using Colors.
 
-Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the ```pics``` folder located in the ```assets``` folder which is located in the TSGL root directory. TSGL handles .jpg, .png, and .bmp picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder or in your Solution folder depending on what machine you are using) and then pass the full file name into the file name parameter for ```drawImage()```. 
+Let's look at an example where we first draw an image and then draw text on top of it. You can get pictures from the ```pics``` folder located in the ```assets``` folder which is located in the TSGL root directory. TSGL handles ```.jpg```, ```.png```, and ```.bmp``` picture files perfectly fine. Copy over whatever picture file you would like to draw text on (either in your project folder or in your Solution folder depending on what machine you are using) and then pass the full file name into the file name parameter for ```drawImage()```. 
 
 For the purposes of this tutorial, we used ```background.jpg```: 
 
