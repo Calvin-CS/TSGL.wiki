@@ -54,7 +54,7 @@ int main() {
 * The x-coordinate of the left bound of the text to render (```150```).
 * The y-coordinate of the left bound of the text to render (```250```).
 * The size of the text (```30```).
-* The color of the text (optional parameter; set to BLACK by default).
+* The color of the text (optional parameter; set to ```BLACK``` by default).
 
 There is also an overloaded ```drawText()``` method that handles UTF-8 encoded text. It takes in the same parameters. 
 
