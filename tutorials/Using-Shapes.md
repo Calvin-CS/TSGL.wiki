@@ -22,7 +22,7 @@ int main() {
 
 Compile and run it. A window should appear with a circle drawn in the center. 
 
-The drawCircle() method takes these parameters:
+The ```drawCircle()``` method takes these parameters:
 
 * x-coordinate for the center of the circle (```250```).
 * y-coordinate for the center of the circle (```300```).
@@ -31,7 +31,7 @@ The drawCircle() method takes these parameters:
 * The color of the circle (optional parameter; set to ```BLACK``` by default).
 * A boolean that determines whether the circle is filled or not (optional parameter; set to ```true``` by default). 
 
-The drawCircle() function lets you specify the two optional arguments; the color to be used (default ```BLACK```) and a boolean indicating whether the circle should be filled (default ```true```) like so:
+The ```drawCircle()``` function lets you specify the two optional arguments; the color to be used (default ```BLACK```) and a boolean indicating whether the circle should be filled (default ```true```) like so:
 
 ~~~{.cpp}
   c.drawCircle(250, 300, 50, 32, RED, false);  //Color = RED, filled = false
@@ -43,7 +43,7 @@ Rectangles are drawn in a similar fashion:
   c.drawRectangle(50, 100, 100, 200);
 ~~~
 
-drawRectangle() takes in these parameters:
+```drawRectangle()``` takes in these parameters:
 
 * x-coordinate for the top left corner of the rectangle (```50```).
 * y-coordinate for the top left corner of the rectangle (```100```).
@@ -58,7 +58,7 @@ How about a triangle? Well:
   c.drawTriangle(150, 100, 250, 200, 150, 300);
 ~~~
 
-drawTriangle() takes in these parameters:
+```drawTriangle()``` takes in these parameters:
 
 * x-coordinate for the first point of the triangle (```150```).
 * y-coordinate for the first point of the triangle (```100```).
@@ -95,7 +95,7 @@ You can also draw regular lines:
 c.drawLine(10, 20, 30, 40, PURPLE);
 ~~~
 
-drawLine() takes in these parameters:
+```drawLine()``` takes in these parameters:
 
 * x-coordinate of the first point of the line (```10```).
 * y-coordinate of the first point of the line (```20```).
@@ -105,7 +105,7 @@ drawLine() takes in these parameters:
 
 Check out the documentation for the [Canvas](http://calvin-cs.github.io/TSGL/html/_canvas_8h_source.html) class in the [[TSGL API]] page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
 
-As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system). We will take a closer look at the CartesianCanvas in the "Using Functions" tutorial.
+As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system). We will take a closer look at the CartesianCanvas in the [[Using Functions]] tutorial.
 
 That concludes this tutorial! 
 
