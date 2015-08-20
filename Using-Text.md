@@ -82,6 +82,7 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 500, "Texture example");
   c.start();
+  //We will explain what getWindowWidth() & getWindowHeight() do in the next tutorial
   c.drawImage("background.jpg", 0, 0, c.getWindowWidth(), c.getWindowHeight());
   c.setFont("FreeMono.ttf");
   c.drawText("Hello, World!", 150, 250, 30);
