@@ -1,6 +1,6 @@
 Love giving commands? This is the page for you!
 
-To begin, in the "tests" subfolder of the "src" folder of the TSGL source code there are a plethora of tests that you can launch individually.
+To begin, in the ```tests``` subfolder of the ```src``` folder of the TSGL source code there are a plethora of tests that you can launch individually.
 
 Some of these tests take in command-line arguments. Command-line arguments are values which you pass whenever you execute a test file from the command-line (for Linux: ./testName argument1 argument2 ...). 
 
@@ -13,9 +13,10 @@ We're about to find out.
 ***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial8" and the file "command.cpp". Replace "program" in the "TARGET" line of the Makefile with "command".
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial8" and the Visual Studio project "Commands". After adding the Property sheet, name the .cpp file "command.cpp".
-Let's start with skeleton code:
 
 ***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+
+Let's start with skeleton code:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -45,7 +46,7 @@ int main(int argc, char * argv[]) {
 }
 ~~~
 
-Notice how we add parameters to the main method? This is the standard way to receive arguments from the command-line. The argc parameter is the number of arguments passed and the argv parameter is the array containing the arguments (with index 0 being the name of the program). 
+Notice how we add parameters to the main method? This is the standard way to receive arguments from the command-line. The ```argc``` parameter is the number of arguments passed and the ```argv``` parameter is the array containing the arguments (with ```argv[0]``` being the name of the program). 
 
 Here's a way to get the arguments passed from the command-line and into the code:
 
@@ -61,7 +62,7 @@ int main(int argc, char * argv[]) {
 }
 ~~~
 
-Since the types of elements in argv are char pointers, we need to convert them into integers for this example in order to use them for the width and the height of the Canvas. 
+Since the types of elements in ```argv``` are char pointers, we need to convert them into integers for this example in order to use them for the width and the height of the Canvas. 
 
 ```atoi()``` converts alphabet characters into integers. 
 
@@ -99,7 +100,11 @@ Now compile and run the code without command-line arguments. The window should s
 
 The checks are essentially conditional operators that are laid out as follows:
 
+~~~{.cpp}
+
 (conditional statement) ? expression_if_true : expression_if_false;
+
+~~~
 
 What this means is that it evaluates a conditional statement (usually a boolean expression) and if it evaluates to true then it assigns the first expression and if it evaluates to false then it assigns the second expression to the variable.
 
@@ -127,7 +132,7 @@ int main(int argc, char * argv[]) {
 
 Compile and run the code with a negative value or 0. The window should still appear without causing any problems.
 
-In sum, to add command-line arguments to your animation, you *MUST* edit the main() method signature so that it looks like this:
+In sum, to add command-line arguments to your animation, you *MUST* edit the ```main()``` method signature so that it looks like this:
 
 ~~~{.cpp}
 int main(int argc, char * argv[]) {
