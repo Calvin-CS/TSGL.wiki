@@ -18,7 +18,7 @@ Where is the threading?
 
 The threading is in rendering, as well as in the Canvas. 
 
-There is a renderThread inside of the Canvas that draws things onto the Canvas. There is also a main thread that creates and initializes a Canvas itself. A mutex locks access to the draw buffer of the Canvas so only one thread has access at a time to it. With mutexes, and the OMP library (which enables multithreading of drawings), threads can safely render onto the same Canvas without running into the hazards of multithreading (race conditions, livelock, deadlock, and so forth...). 
+There is a thread that draws things onto the Canvas. There is also a main thread that creates and initializes a Canvas itself. A mutex locks access to the draw buffer of the Canvas so only one thread has access at a time to it. With mutexes, and the OMP library (which enables multithreading of drawings), threads can safely render onto the same Canvas without running into the hazards of multithreading (race conditions, livelock, deadlock, and so forth...). 
 
 Now, how can we utilize threading in our drawings? 
 
@@ -38,22 +38,108 @@ int main() {
 
 Compile and run. A gray screen should appear.
 
-Now, lets add an extra '''#include''' directive:
+In '''tsgl.h''', several .h files are also included. Some of these files already '''#include''' the header file needed in order to use the OMP library: '''#include <omp.h>'''. This '''#include''' directive enables us to use OMP library functions such as omp_get_num_threads() and omp_get_thread_num() (which gets the number of threads spawned and the id number of a thread, respectively) as well as allow us to utilize the #pragma directive which enables us to write blocks of code that should be executed in parallel. 
+
+Now, we've seen drawing loops in the tutorial, [[Animation Loops]], but we aren't going to be adding one to this code. Instead, we are going to do something a little differently:
 
 ~~~{.cpp}
 #include <tsgl.h>
-#include <omp.h>
 using namespace tsgl;
+
+void drawTutorial(Canvas & can) {
+
+}
 
 int main() {
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
+  drawTutorial(c);
   c.wait();
 }
 
 ~~~
 
-This '''#include''' directive enables us to use OMP library functions such as omp_get_num_threads() and omp_get_thread_num(), as well as allow us to utilize the #pragma directive which enables us to write blocks of code that should be executed in parallel. 
+Let us explain what we did differently. We added a function stub ( '''drawTutorial()''' ) that takes in a reference to a Canvas object. The reason why we did this was so that we could have a function do the rendering instead of having a drawing loop do the rendering. 
 
- 
-***Get each pixel from a Canvas, change it a different color based off of the thread's ID. Use command-line arguments for the number of threads and the width and height of the Canvas. Use I/O for the clearing of the Canvas to a different color and the drawing of a shape with text in the center ("That's all, folks!"). The drawing loop will change the pixels a different color.***
+This enables us to do a lot more with rendering as we will see shortly.
+
+For now, let's define the function so that it actually draws something onto the passed Canvas:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & can) {
+   ColorFloat color = RED;
+   for(unsigned i = 0; i < can.getWindowWidth(); i++) {
+      for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+         can.drawPoint(i, j, color);
+      }
+   }
+}
+
+int main() {
+  Canvas c(100, 100, 500, 500, "Threading");
+  c.start();
+  drawTutorial(c);
+  c.wait();
+}
+
+~~~
+
+Re-compile and run. The screen should now be red.
+
+The function will take in our created Canvas, '''c''', and will take each pixel from '''c''' and color it red. 
+
+Looking at the code, there really isn't much threading involved. We have the main thread creating and initializing a Canvas object, and we have a thread rendering stuff onto the Canvas. 
+
+Well, that is because we haven't added a parallel block to our function:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & can) {
+   ColorFloat color = RED;
+   #pragma omp parallel num_threads(4)
+   {
+     for(unsigned i = 0; i < can.getWindowWidth(); i++) {
+        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+           can.drawPoint(i, j, color);
+        }
+     }
+   }
+}
+
+int main() {
+  Canvas c(100, 100, 500, 500, "Threading");
+  c.start();
+  drawTutorial(c);
+  c.wait();
+}
+
+~~~
+
+Re-compile and run. The screen should still be red. 
+
+Let's take a look at the parallel block: 
+
+~~~{.cpp}
+   ColorFloat color = RED;
+   #pragma omp parallel num_threads(4)
+   {
+     for(unsigned i = 0; i < can.getWindowWidth(); i++) {
+        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+           can.drawPoint(i, j, color);
+        }
+     }
+   }
+~~~
+
+'''color''' is set to '''RED''', and a parallel block is made with '''4''' threads. Each thread will take a portion of the two '''for''' loops and color a pixel '''RED'''. 
+
+This is nice and all....but we can't really visualize the four threads coloring different pixels. We know they are coloring them '''RED''', but which ones?
+
+Let's add some code to better visualize this:
+
+  
