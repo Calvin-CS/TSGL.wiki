@@ -12,13 +12,7 @@ Now...how exactly does threading come into play in this library?
 
 TSGL does stand for "Thread-Safe Graphics Library."
 
-Where is the threading?
-
-The threading is in rendering, as well as in the Canvas. 
-
-There is a thread that draws things onto the Canvas. There is also a main thread that creates and initializes a Canvas itself. A mutex locks access to the draw buffer of the Canvas so only one thread has access at a time to it. With mutexes, and the OMP library (which enables multithreading of drawings), threads can safely render onto the same Canvas without running into the hazards of multithreading (race conditions, livelock, deadlock, and so forth...). 
-
-Now, how can we utilize threading in our drawings? 
+How can we utilize threading in our drawings?
 
 Simple. Let's first write some skeleton code:
 
@@ -36,7 +30,7 @@ int main() {
 
 Compile and run. A gray screen should appear.
 
-In ```tsgl.h```, several .h files are also included. Some of these files already ```#include``` the header file needed in order to use the OMP library: ```#include <omp.h>```. This ```#include``` directive enables us to use OMP library functions such as ```omp_get_num_threads()``` and ```omp_get_thread_num()``` (which gets the number of threads spawned and the id number of a thread, respectively) as well as allow us to utilize the ```#pragma``` directive which enables us to write blocks of code that should be executed in parallel. 
+When your program includes the header file ```tsgl.h```, you also include the header file (```omp.h```) needed in order to use OpenMP library functions such as ```omp_get_num_threads()``` and ```omp_get_thread_num()``` (which gets the number of threads spawned and the id number of a thread, respectively) as well as allow us to utilize the ```#pragma``` directive which enables us to write blocks of code that should be executed in parallel. 
 
 Now, we've seen drawing loops in the tutorial, [[Animation Loops]], but we aren't going to be adding one to this code. Instead, we are going to do something a little differently:
 
@@ -89,7 +83,7 @@ Re-compile and run. The screen should now be red.
 
 The function will take in our created Canvas, ```c```, and will take each pixel from ```c``` and color it red. 
 
-Looking at the code, there really isn't much threading involved. We have the main thread creating and initializing a Canvas object, and we have a thread rendering stuff onto the Canvas. 
+Looking at the code, we just have the main thread creating and initializing a Canvas object, and then coloring it red in the ```drawTutorial()``` function. 
 
 Well, that is because we haven't added a parallel block to our function:
 
