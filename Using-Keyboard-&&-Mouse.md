@@ -2,9 +2,9 @@ Let's get down to the "key" points here.
 
 You can add I/O interaction to any animation that you draw on a Canvas/CartesianCanvas. That includes keyboard and mouse events only. 
 
-"Is that done using magic??" You may be asking us.
+You may be asking us, "Is that done using magic??”
 
-Actually, it's done in a rather simple method using code. 
+Well, TSGL makes it fairly easy. 
 
 ***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial7" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
 
@@ -34,7 +34,7 @@ They allow us to bind keys, mouse buttons, and the mouse scroll wheel to a Canva
 
 But how do these methods work? 
 
-Well, before I answer that, allow me to explain a crucial aspect of these methods: Lambda functions.
+Well, before we answer that, allow us to explain a crucial aspect of these methods: Lambda functions.
 
 Taken from http://en.cppreference.com/w/cpp/language/lambda, a Lambda function:
 "Constructs a closure: an unnamed function object capable of capturing variables in scope."
@@ -97,9 +97,9 @@ The ```bindToButton()``` method takes in three parameters:
 * An event associated with that key (```TSGL_PRESS``` for when it's pressed, ```TSGL_RELEASE``` when it is released). 
 * An unnamed (Lambda) function that will be passed to ```bindToButton()``` when that method is invoked.  
 
-Allow us to explain Lambda functions a little more in-depth.
+Allow us to explain Lambda functions in a little more depth.
 
-The variables in the brackets are actual variables outside of the function that are in scope and that can be passed into the function. The amperstand makes the variable a reference parameter. In a nutshell, that means that whatever you do to that parameter in the function will affect the variable being passed as the parameter. So, if we passed a boolean ```switch``` as the parameter and it has a value of ```false``` before passing it as a parameter; If we change the value of the parameter in the function to ```true```, then the variable ```switch``` will no longer have ```false``` as its value and will now have ```true``` as its value. 
+Variables inside the brackets are variables defined outside of the function that are in its scope, and that are being passed into the function. The ampersand makes the variable a reference parameter. In a nutshell, that means that whatever you do to that parameter in the function will affect the variable being passed as the parameter.  So, if we passed a boolean ```switch``` as the parameter and it has a value of ```false``` before the function runs and inside the function, we change the value of the parameter to ```true```, then when the function finishes, the variable ```switch``` will have ```true``` as its value instead of ```false```.
 
 The variables *MUST* be passed as reference parameters.
 
@@ -118,7 +118,7 @@ As you can see, whenever the left mouse button is clicked, the boolean variable 
 
 Now, how do we get the Canvas to draw stuff once the mouse button is clicked? 
 
-In the conditional for the boolean ```leftMouseButtonPressed```, if it has been set to ```true``` then we can have the Canvas draw a circle that is centered by the mouse's x and y-coordinates:
+In the animation loop shown below, if ```leftMouseButtonPressed``` has been set to ```true``` then we can have the Canvas draw a circle that is centered by the mouse's x and y-coordinates:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -163,13 +163,13 @@ int main() {
 }
 ~~~
 
-Recompile and run the code. Now, click on the left mouse button while the mouse is on the screen. A black, filled-in circle should appear below your mouse!
+Recompile and run the code. Now, click on the left mouse button while the mouse is on the screen. A black, filled-in circle should appear below your mouse cursor!
 
 You can even hold down the left mouse button and drag the mouse over the screen and the black circle will follow your mouse!
 
-Notice how there's a ```c.clear()``` statement in the draw loop? There's a way to register that event to a keyboard key!
+Notice how there's a ```c.clear()``` statement in the draw loop? There's a way to make that happen in response to a keyboard key being pressed!  
 
-We can use the spacebar to clear the Canvas. 
+Let’s change our program so that pressing the spacebar will clear the Canvas.
 
 To do so, we can bind the spacebar on-press event to a Lambda function that will call the Canvas ```clear()``` method:
 
@@ -266,13 +266,14 @@ Recompile and run. A black circle should appear on the screen. Scroll up to make
 
 Allow us to explain this example. 
 
-The ```bindToScroll()``` method takes in a Lambda function, which in turn, takes in two parameters:
-* dx, which is an x parameter to be called when the mouse is scrolled.
-* dy, which is a y parameter to be called when the mouse is scrolled.
+The bindToScroll() method takes in a Lambda function, which in turn, takes in two parameters:
 
-Think of ```dy``` as the state of the mouse: ```1.0``` means that we are scrolling down, anything else is scrolling up (as seen in the if-else block above). 
+* dx, which is an x parameter whose value is set when the mouse is scrolled.
+* dy, which is a y parameter whose value is set when the mouse is scrolled.
 
-The ```bindToScroll()``` method *MUST* take in those two parameters, regardless of not using the ```dx``` parameter.
+Those two parameters can be used for a variety of things: a new point to zoom in on in a drawing, scrolling up and down (and potentially side scrolling, though this has ***NOT*** been tested), and more. 
+
+The ```bindToScroll()``` method MUST take in those two parameters, even if one or both parameters are not used.
 
 In sum, in order to do animations with I/O capabilities, you need to use ```bindToButton()``` for keyboard and mouse button events and ```bindToScroll()``` for mouse scroll wheel events.
 
