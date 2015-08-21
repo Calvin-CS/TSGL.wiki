@@ -93,7 +93,7 @@ using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
    ColorFloat color = RED;
-   #pragma omp parallel num_threads(4)
+   #pragma omp parallel
    {
      for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
@@ -104,6 +104,7 @@ void drawTutorial(Canvas & can) {
 }
 
 int main() {
+  omp_set_num_threads(4);  //Set the number of threads to use
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
   drawTutorial(c);
@@ -118,7 +119,7 @@ Let's take a look at the parallel block:
 
 ~~~{.cpp}
    ColorFloat color = RED;
-   #pragma omp parallel num_threads(4)
+   #pragma omp parallel
    {
      for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
@@ -128,7 +129,7 @@ Let's take a look at the parallel block:
    }
 ~~~
 
-```color``` is set to ```RED```, and a parallel block is made with ```4``` threads. Each thread will take a portion of the two ```for``` loops and color a pixel ```RED```. 
+```color``` is set to ```RED```, and a parallel block is made with ```4``` threads (see the ```omp_set_num_threads()``` function in the main method before we create a Canvas). Each thread will take a portion of the two ```for``` loops and color a pixel ```RED```. 
 
 This is nice and all....but we can't really visualize the four threads coloring different pixels. We know they are coloring them ```RED```, but which ones?
 
@@ -139,29 +140,27 @@ Let's add some more code to better visualize this:
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
-  //Store width and height of screen for ease of use
-  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
   //Parallel block
-  #pragma omp parallel num_threads(4)
+  #pragma omp parallel
   {
     //Current thread id & number of threads
-    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
-    //Where does the current thread start rendering?
-    unsigned bstart = tid*(WIDTH / nthreads);
-    //Where does it end?
-    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    float tid = omp_get_thread_num();
+   
     //Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
+    
     //Color the pixels
-    for (unsigned i = bstart; i <= bend; i++) {
-      for (unsigned int j = 0; j <= HEIGHT; j++) {
-        can.drawPoint(i, j, color);
-      }
+    #pragma omp for
+    for(unsigned i = 0; i < can.getWindowWidth(); i++) {
+        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+            can.drawPoint(i, j, color);
+          }
     }
   }
 }
 
 int main() {
+  omp_set_num_threads(4);  //Set the number of threads to use
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
   drawTutorial(c);
@@ -175,31 +174,27 @@ Since the changes were made only to ```drawTutorial()```, let's take a closer lo
 
 ~~~{.cpp}
 void drawTutorial(Canvas & can) {
-  //Store width and height of screen for ease of use
-  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
   //Parallel block
-  #pragma omp parallel num_threads(4)
+  #pragma omp parallel
   {
     //Current thread id & number of threads
-    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
-    //Where does the current thread start rendering?
-    unsigned bstart = tid*(WIDTH / nthreads);
-    //Where does it end?
-    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    float tid = omp_get_thread_num();
+   
     //Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
+    
     //Color the pixels
-    for (unsigned i = bstart; i <= bend; i++) {
-      for (unsigned int j = 0; j <= HEIGHT; j++) {
-        can.drawPoint(i, j, color);
-      }
+    #pragma omp for
+    for(unsigned i = 0; i < can.getWindowWidth(); i++) {
+        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+            can.drawPoint(i, j, color);
+          }
     }
   }
 }
-
 ~~~
 
-We first store the width and height of the Canvas in constants for ease of use. Then, we create our parallel block with ```4``` threads. Then, we store the current thread's id in ```tid``` and the number of threads created in ```nthreads```. Then, we calculate a starting point for the current thread based off of its id number times the width of the Canvas divided by the number of threads (```tid * (WIDTH / nthreads)```) and we store it in ```bstart```. We then calculated an end point for the current thread and store it in ```bend```. Then, we choose a color based off of the current thread's id number and store it in ```color```. The first ```for``` loop is set to run from ```bstart``` to ```bend``` while the second is set from 0 to the height of the Canvas (```HEIGHT```). Then the current thread in the block draws its set of points from ```bstart``` to ```bend``` with its color ```color```.
+We first store the width and height of the Canvas in constants for ease of use. Then, we create our parallel block with ```4``` threads (we set the number of threads to use with ```omp_set_num_threads()```). Then, we store the current thread's id in ```tid```. Then, we choose a color based off of the current thread's id number and store it in ```color```. The first ```for``` loop is set to run from ```0``` to the width of the Canvas ( ```can.getWindowWidth()``` ) while the second is set from ```0``` to the height of the Canvas (```can.getWindowHeight()```). Then the current thread in the block colors its set of points with its color ```color```.
 
 This function allows us to see the threads coloring different sections of the Canvas and thereby make it ***MUCH*** easier to visualize.
 
@@ -210,24 +205,21 @@ How about we add some functionality to this drawing? We can add support for comm
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
-  //Store width and height of screen for ease of use
-  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
   //Parallel block
-  #pragma omp parallel num_threads(4)
+  #pragma omp parallel
   {
     //Current thread id & number of threads
-    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
-    //Where does the current thread start rendering?
-    unsigned bstart = tid*(WIDTH / nthreads);
-    //Where does it end? 
-    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
+    float tid = omp_get_thread_num();
+   
     //Give it a color
     ColorFloat color = Colors::highContrastColor(tid);
+    
     //Color the pixels
-    for (unsigned i = bstart; i <= bend; i++) {
-      for (unsigned int j = 0; j <= HEIGHT; j++) {
-        can.drawPoint(i, j, color);
-      }
+    #pragma omp for
+    for(unsigned i = 0; i < can.getWindowWidth(); i++) {
+        for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+            can.drawPoint(i, j, color);
+          }
     }
   }
 }
@@ -245,6 +237,7 @@ int main(int argc, char * argv[]) {
     //omp_get_num_procs() gets the number of available processors on your system
     threads = omp_get_num_procs();
   }
+  omp_set_num_threads(threads); //Use the number of threads passed via command-line
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
   drawTutorial(c);
@@ -255,64 +248,11 @@ int main(int argc, char * argv[]) {
 
 We just added support for three command-line arguments: the width and height of the Canvas, and the number of threads to use in rendering. We added checks to make sure that they were valid arguments, and then we used the first two as the width and height of the Canvas. 
 
-But....we didn't use the third one, number of threads to use in rendering. 
+We are then passing the third argument, the number of threads to use, into ```omp_set_num_threads()``` so that we can use that number in rendering. 
 
-That's because we didn't pass it as a parameter to our ```drawTutorial()``` function.
-
-You see, the reason why we made our ```drawTutorial()``` function instead of a drawing loop was so that way we could pass the number of threads to use in rendering to a function which would handle the drawing for us. Remember, a drawing loop is used for animations. This function is only being used to render something onto the Canvas. It is not being used to animate things. 
-
-For now, let's edit ```drawTutorial()``` so that it takes in the number of threads to use in rendering:
-
-~~~{.cpp}
-#include <tsgl.h>
-using namespace tsgl;
-
-void drawTutorial(Canvas & can, int numberOfThreads) {
-  //Store width and height of screen for ease of use
-  const unsigned int WIDTH = can.getWindowWidth(), HEIGHT = can.getWindowHeight();
-  //Parallel block
-  #pragma omp parallel num_threads(numberOfThreads)
-  {
-    //Current thread id & number of threads
-    float tid = omp_get_thread_num(), nthreads = omp_get_num_threads();
-    //Where does the current thread start rendering?
-    unsigned bstart = tid*(WIDTH / nthreads);
-    //Where does it end?
-    unsigned bend = (tid==nthreads) ? WIDTH - 1 : bstart + WIDTH / nthreads;
-    //Give it a color
-    ColorFloat color = Colors::highContrastColor(tid);
-    //Color the pixels
-    for (unsigned i = bstart; i <= bend; i++) {
-      for (unsigned int j = 0; j <= HEIGHT; j++) {
-        can.drawPoint(i, j, color);
-      }
-    }
-  }
-}
-
-//Adding command-line argument support...
-int main(int argc, char * argv[]) {
-  int width = (argc > 1) ? atoi(argv[1]) : 700;
-  int height = (argc > 2) ? atoi(argv[2]) : 800;
-  if(width <= 0 || height <= 0) {
-    width = height = 900;
-  }
-  //Threads...
-  int threads = (argc > 3) ? atoi(argv[3]) : omp_get_num_procs();
-  if(threads <= 0) {
-    threads = omp_get_num_procs();
-  }
-  Canvas c(100, 100, 500, 500, "Threading");
-  c.start();
-  drawTutorial(c, threads);
-  c.wait();
-}
-
-~~~
+Before continuing, let us say a reason why we made our ```drawTutorial()``` function instead of a drawing loop. The reason was so that way we could have a function handle the static drawing for us. Remember, a drawing loop is used for animations. This function is only being used to render something onto the Canvas. It is not being used to animate things. 
 
 Compile and run the program, passing these command-line arguments: 700, 700, 8. There should now be 8 differently colored sections of the Canvas!
-
-Notice how in the ```drawTutorial()``` function we added the parameter, ```int numberOfThreads```, and then we used that parameter in the ```#pragma``` directive: ```#pragma omp parallel num_threads(numberOfThreads)```? That was so that we could take in the number of threads that was passed via the command-line, and use it in the parallel block during rendering. 
 
 In sum, threading plays a major role in rendering as well as creating and initializing a Canvas. You can pass command-line arguments so that you can change the number of threads to use in rendering as well as create a function that renders a specific drawing for you (with threads). 
 
