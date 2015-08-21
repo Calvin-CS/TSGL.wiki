@@ -252,7 +252,7 @@ We are then passing the third argument, the number of threads to use, into ```om
 
 Before continuing, let us say a reason why we made our ```drawTutorial()``` function instead of a drawing loop. The reason was so that way we could have a function handle the static drawing for us. Remember, a drawing loop is used for animations. This function is only being used to render something onto the Canvas. It is not being used to animate things. 
 
-Compile and run the program, passing these command-line arguments: 700, 700, 8. There should now be 8 differently colored sections of the Canvas!
+Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 8 differently colored sections of the Canvas!
 
 In sum, threading plays a major role in rendering as well as creating and initializing a Canvas. You can pass command-line arguments so that you can change the number of threads to use in rendering as well as create a function that renders a specific drawing for you (with threads). 
 
