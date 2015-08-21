@@ -62,11 +62,11 @@ int main(int argc, char * argv[]) {
 }
 ~~~
 
-Since the types of elements in ```argv``` are char pointers, we need to convert them into integers for this example in order to use them for the width and the height of the Canvas. 
+Since the types of elements in ```argv``` are char pointers, we need to convert them into integers in order for this example to use them as the width and the height of the Canvas.
 
 ```atoi()``` converts alphabet characters into integers. 
 
-Compile the code. Now that we have added command-line argument capabilities to our code, we *MUST* pass some of them. 
+Compile the code. Because of the way that we have added command-line argument capabilities to our code, we MUST pass two of them, or a segmentation fault (a run-time error) will occur. (We will fix this shortly.)
 
 Attempting to run the code without command-line arguments now will trigger a segmentation fault (an error). 
 
@@ -102,11 +102,19 @@ The checks are essentially conditional operators that are laid out as follows:
 
 ~~~{.cpp}
 
-(conditional statement) ? expression_if_true : expression_if_false;
+(condition) ? expression_if_true : expression_if_false;
 
 ~~~
 
-What this means is that it evaluates a conditional statement (usually a boolean expression) and if it evaluates to true then it assigns the first expression and if it evaluates to false then it assigns the second expression to the variable.
+When execution reaches a conditional expression, its ```condition``` (usually a boolean expression) gets evaluated. If it evaluates to ```true``` then ```expression_if_true``` is the value produced by the expression. If it evaluates to ```false``` then ```expression_if_false``` is the value produced by the expression. So when this appears on the right side of an assignment statement:
+
+~~~{.cpp}
+
+variable = (condition) ? expression_if_true : expression_if_false;
+
+~~~
+
+the value assigned to ```variable``` varies depending on the value of the ```condition```, which is why it is called a "conditional expression".
 
 In a nutshell, think of it as a one-line if-else statement.
 
@@ -132,7 +140,7 @@ int main(int argc, char * argv[]) {
 
 Compile and run the code with a negative value or 0. The window should still appear without causing any problems.
 
-In sum, to add command-line arguments to your animation, you *MUST* edit the ```main()``` method signature so that it looks like this:
+In sum, to use command-line arguments to control your application, you *MUST* edit the ```main()``` method signature so that it looks like this:
 
 ~~~{.cpp}
 int main(int argc, char * argv[]) {
@@ -140,7 +148,7 @@ int main(int argc, char * argv[]) {
 }
 ~~~
 
-Then, you can use the second argument, ```argv```, in order to get arguments passed from the command-line.
+Then, you can use the first parameter, ```argc```, to determine whether any arguments have been given on the command-line. If so, you can use the second parameter, ```argv```, to retrieve those arguments from the command-line.
 
 You must then include any checks to make sure there have been command-line arguments passed and then make sure those arguments are valid for you animation.
 
