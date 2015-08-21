@@ -271,7 +271,7 @@ The bindToScroll() method takes in a Lambda function, which in turn, takes in tw
 * dx, which is an x parameter whose value is set when the mouse is scrolled.
 * dy, which is a y parameter whose value is set when the mouse is scrolled.
 
-Those two parameters can be used for a variety of things: a new point to zoom in on in a drawing, scrolling up and down (and potentially side scrolling, though this has ***NOT*** been tested), and more. 
+The parameters dx and dy contain the x and y coordinates of the mouse when the event occurs — when the method is invoked — and can be used to access those coordinates within the body of the method.   
 
 The ```bindToScroll()``` method MUST take in those two parameters, even if one or both parameters are not used.
 
