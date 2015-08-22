@@ -4,7 +4,7 @@
 
 ***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
 
-End of the line, folks.
+End of the line, folks!
 
 We've seen how TSGL draws shapes, handles colors, text, I/O events, and command-line arguments.
 
