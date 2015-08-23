@@ -30,7 +30,7 @@ int main() {
 
 Compile and run. A gray screen should appear.
 
-When your program includes the header file ```tsgl.h```, you also include the header file (```omp.h```) needed in order to use OpenMP library functions such as ```omp_get_num_threads()``` and ```omp_get_thread_num()``` (which gets the number of threads spawned and the id number of a thread, respectively) as well as allow us to utilize the ```#pragma``` directive which enables us to write blocks of code that should be executed in parallel. 
+When your program includes the header file ```tsgl.h```, it also includes the header file (```omp.h```) needed in order to use OpenMP library functions such as ```omp_get_num_threads()``` and ```omp_get_thread_num()``` (which gets the number of threads spawned and the id number of a thread, respectively). It also allows us to utilize the ```#pragma omp``` directive, which enables us to write blocks of code that should be executed in parallel.
 
 Now, we've seen drawing loops in the tutorial, [[Animation Loops]], but we aren't going to be adding one to this code. Instead, we are going to do something a little differently:
 
@@ -53,9 +53,7 @@ int main() {
 
 Let us explain what we did differently. We added a function stub ( ```drawTutorial()``` ) that takes in a reference to a Canvas object. 
 
-This enables us to do a lot more with rendering as we will see shortly.
-
-For now, let's define the function so that it actually draws something onto the passed Canvas:
+Next, let's define the function so that it actually draws something onto the passed Canvas:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -81,11 +79,11 @@ int main() {
 
 Re-compile and run. The screen should now be red.
 
-The function will take in our created Canvas, ```c```, and will take each pixel from ```c``` and color it red. 
+The main function passes our created Canvas, ```c```, and passes it to the ```drawTutorial()``` function. That function colors each pixel of its ```can``` parameter red, and since ```can``` is a reference parameter for our argument ```c```, this colors each pixel of ```c``` red.
 
-Looking at the code, we just have the main thread creating and initializing a Canvas object, and then coloring it red in the ```drawTutorial()``` function. 
+So where do threads come in?  
 
-Well, that is because we haven't added a parallel block to our function:
+As it stands, we just have the main thread creating and initializing a Canvas object, and then coloring it red in the ```drawTutorial()``` function. To spread the work of coloring the Canvas across multiple threads, we can add a parallel block and parallel ```for``` loop to our function:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -95,6 +93,7 @@ void drawTutorial(Canvas & can) {
    ColorFloat color = RED;
    #pragma omp parallel
    {
+     #pragma omp for
      for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
            can.drawPoint(i, j, color);
@@ -121,6 +120,7 @@ Let's take a look at the parallel block:
    ColorFloat color = RED;
    #pragma omp parallel
    {
+     #pragma omp for
      for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
            can.drawPoint(i, j, color);
@@ -129,7 +129,9 @@ Let's take a look at the parallel block:
    }
 ~~~
 
-```color``` is set to ```RED```, and a parallel block is made with ```4``` threads (see the ```omp_set_num_threads()``` function in the main method before we create a Canvas). Each thread will take a portion of the two ```for``` loops and color a pixel ```RED```. 
+```color``` is set to ```RED```, and a parallel block is made with ```4``` threads (see the ```omp_set_num_threads()``` function in the main method before we create a Canvas). 
+
+Because of the ```omp_set_num_threads(4);``` statement in the ```main()``` function, the ```#pragma omp parallel``` directive causes the main thread to fork 3 new threads.  Each of the four threads will then perform the statements in the block that follows the ```pragma```. The ```#pragma omp for``` directive then divides up the iterations of the ```for``` loop that follows it among those four threads.  Since the inner loop colors the pixels ```RED```, all of the threads end up coloring their pixels the same color.
 
 This is nice and all....but we can't really visualize the four threads coloring different pixels. We know they are coloring them ```RED```, but which ones?
 
@@ -194,11 +196,9 @@ void drawTutorial(Canvas & can) {
 }
 ~~~
 
-We first store the width and height of the Canvas in constants for ease of use. Then, we create our parallel block with ```4``` threads (we set the number of threads to use with ```omp_set_num_threads()```). Then, we store the current thread's id in ```tid```. Then, we choose a color based off of the current thread's id number and store it in ```color```. The first ```for``` loop is set to run from ```0``` to the width of the Canvas ( ```can.getWindowWidth()``` ) while the second is set from ```0``` to the height of the Canvas (```can.getWindowHeight()```). Then the current thread in the block colors its set of points with its color ```color```.
-
 This function allows us to see the threads coloring different sections of the Canvas and thereby make it ***MUCH*** easier to visualize.
 
-How about we add some functionality to this drawing? We can add support for command-line arguments so that there can be more than ```4``` threads rendering and they can render in a loop:
+Next, let's add support for command-line arguments so that we can control the number of threads being used:
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -238,7 +238,7 @@ int main(int argc, char * argv[]) {
     threads = omp_get_num_procs();
   }
   omp_set_num_threads(threads); //Use the number of threads passed via command-line
-  Canvas c(100, 100, 500, 500, "Threading");
+  Canvas c(100, 100, width, height, "Threading");
   c.start();
   drawTutorial(c);
   c.wait();
@@ -250,12 +250,12 @@ We just added support for three command-line arguments: the width and height of 
 
 We are then passing the third argument, the number of threads to use, into ```omp_set_num_threads()``` so that we can use that number in rendering. 
 
-Before continuing, let us say a reason why we made our ```drawTutorial()``` function instead of a drawing loop. The reason was so that way we could have a function handle the static drawing for us. Remember, a drawing loop is used for animations. This function is only being used to render something onto the Canvas. It is not being used to animate things. 
+Before continuing, note that we did not use an animation loop because our ```drawTutorial()``` function is not animating anything — it is just creating an inanimate drawing on the Canvas.  We only need to use animation loops when we are animating something.
 
-Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 8 differently colored sections of the Canvas!
+Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 10 differently colored sections of the Canvas!
 
-In sum, threading plays a major role in rendering as well as creating and initializing a Canvas. You can pass command-line arguments so that you can change the number of threads to use in rendering as well as create a function that renders a specific drawing for you (with threads). 
+In sum, OpenMP makes it easy to add multithreading to speed up a sequential program, and TSGL can be used to visualize what each thread is doing. You can use command-line arguments to control the number of threads; you can also a function that draws a particular drawing (with or without multithreading).
 
 That concludes this tutorial!
 
-We hope that you learned much from these tutorial pages and make amazing creations with this library!
+We hope that these tutorial pages help you get started with TSGL, and that you make some amazing creations with this library!
