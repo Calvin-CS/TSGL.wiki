@@ -7,10 +7,14 @@
  * - [Library Version Info](docs-wiki/Library-Versions.md)
  * - [Tutorials](docs-wiki/Using-Canvas.md)
  *   - [Canvas](docs-wiki/Using-Canvas.md)
- *   - [Colors](docs-wiki/tutorials/Using-Colors.md)
  *   - [Shapes](docs-wiki/tutorials/Using-Shapes.md)
- *   - [Functions](docs-wiki/tutorials/Using-Functions.md)
+ *   - [Text and Images](docs-wiki/Using-Text-and-Images.md)
+ *   - [Colors](docs-wiki/tutorials/Using-Colors.md)
  *   - [Animation Loops](docs-wiki/Animation-Loops.md)
+ *   - [Functions](docs-wiki/tutorials/Using-Functions.md)
+ *   - [Keyboard and Mouse](docs-wiki/Using-Keyboard-&&-Mouse.md)
+ *   - [Command-line arguments](docs-wiki/Command-line-arguments.md)
+ *   - [Final Tutorial](docs-wiki/Bringing-It-All-Together.md)
  *   .
  * .
  */
