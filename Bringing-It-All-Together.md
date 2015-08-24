@@ -138,7 +138,6 @@ Let's take a look at the parallel block:
      #pragma omp for
      for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-           can.sleep();
            can.drawPoint(i, j, color);
         }
      }
@@ -213,7 +212,6 @@ void drawTutorial(Canvas & can) {
     #pragma omp for
     for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
-            can.sleep();
             can.drawPoint(i, j, color);
           }
     }
