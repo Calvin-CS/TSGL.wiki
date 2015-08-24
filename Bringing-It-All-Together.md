@@ -45,13 +45,17 @@ void drawTutorial(Canvas & can) {
 int main() {
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
+  
+  double startTime = omp_get_wtime();
   drawTutorial(c);
+  
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
 
 ~~~
 
-Let us explain what we did differently. We added a function stub ( ```drawTutorial()``` ) that takes in a reference to a Canvas object. 
+Let us explain what we did differently. We added a function stub ( ```drawTutorial()``` ) that takes in a reference to a Canvas object. We also added timing statements: ```double startTime = omp_get_wtime();```, ```printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);```. These statements will keep track of how long our drawing took when we call our ```drawTutorial()``` function. 
 
 Next, let's define the function so that it actually draws something onto the passed Canvas:
 
@@ -71,15 +75,19 @@ void drawTutorial(Canvas & can) {
 int main() {
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
+
+  double startTime = omp_get_wtime();
   drawTutorial(c);
+
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
 
 ~~~
 
-Re-compile and run. The screen should now be red.
+Re-compile and run. The screen should now be red. It took 0.007797 seconds to color all of the pixels.
 
-The main function passes our created Canvas, ```c```, and passes it to the ```drawTutorial()``` function. That function colors each pixel of its ```can``` parameter red, and since ```can``` is a reference parameter for our argument ```c```, this colors each pixel of ```c``` red.
+The main function passes our created Canvas, ```c```, and passes it to the ```drawTutorial()``` function. That function colors each pixel of its ```can``` parameter red, and since ```can``` is a reference parameter for our argument ```c```, this colors each pixel of ```c``` red. 
 
 So where do threads come in?  
 
@@ -106,13 +114,17 @@ int main() {
   omp_set_num_threads(4);  //Set the number of threads to use
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
+
+  double startTime = omp_get_wtime();
   drawTutorial(c);
+ 
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
 
 ~~~
 
-Re-compile and run. The screen should still be red. 
+Re-compile and run. The screen should still be red. It took 0.027261 seconds to color all of the pixels with four threads (about 1/4 of the original time) on our machine. 
 
 Let's take a look at the parallel block: 
 
@@ -132,6 +144,8 @@ Let's take a look at the parallel block:
 ```color``` is set to ```RED```, and a parallel block is made with ```4``` threads (see the ```omp_set_num_threads()``` function in the main method before we create a Canvas). 
 
 Because of the ```omp_set_num_threads(4);``` statement in the ```main()``` function, the ```#pragma omp parallel``` directive causes the main thread to fork 3 new threads.  Each of the four threads will then perform the statements in the block that follows the ```pragma```. The ```#pragma omp for``` directive then divides up the iterations of the ```for``` loop that follows it among those four threads.  Since the inner loop colors the pixels ```RED```, all of the threads end up coloring their pixels the same color.
+
+It also speeds up the coloring of the pixels in proportion to the number of threads being used; in this case, four threads were used, so the time to color all of the pixels red was 1/4 of the original time. 
 
 This is nice and all....but we can't really visualize the four threads coloring different pixels. We know they are coloring them ```RED```, but which ones?
 
@@ -165,12 +179,16 @@ int main() {
   omp_set_num_threads(4);  //Set the number of threads to use
   Canvas c(100, 100, 500, 500, "Threading");
   c.start();
+
+  double startTime = omp_get_wtime();
   drawTutorial(c);
+
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
 
 ~~~
-Recompile and run. There should now be four differently colored sections!
+Recompile and run. There should now be four differently colored sections! (It took 0.044397 seconds to color the the screen four different colors on our machine!)
 
 Since the changes were made only to ```drawTutorial()```, let's take a closer look at that function:
 
@@ -240,7 +258,11 @@ int main(int argc, char * argv[]) {
   omp_set_num_threads(threads); //Use the number of threads passed via command-line
   Canvas c(100, 100, width, height, "Threading");
   c.start();
+
+  double startTime = omp_get_wtime();
   drawTutorial(c);
+  
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
 
@@ -252,7 +274,9 @@ We are then passing the third argument, the number of threads to use, into ```om
 
 Before continuing, note that we did not use an animation loop because our ```drawTutorial()``` function is not animating anything — it is just creating an inanimate drawing on the Canvas.  We only need to use animation loops when we are animating something.
 
-Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 10 differently colored sections of the Canvas!
+Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 10 differently colored sections of the Canvas! (It took  0.116421 seconds to color the 10 different sections on our machine!)
+
+Since we passed 10 threads, the time should be 1/10 of the original time. Passing n threads, it should take about 1/n seconds of the original time (with one thread) to draw!
 
 In sum, OpenMP makes it easy to add multithreading to speed up a sequential program, and TSGL can be used to visualize what each thread is doing. You can use command-line arguments to control the number of threads; you can also a function that draws a particular drawing (with or without multithreading).
 
