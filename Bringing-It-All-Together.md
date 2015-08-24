@@ -88,7 +88,7 @@ int main() {
 
 Re-compile and run. The screen should now be red. It took 8.319619 seconds to color all of the pixels on our machine. (Note that we are using the ```can.sleep()``` call to slow the computation down, so that you can see the main thread coloring the pixels.)
 
-The main function passes our created Canvas, ```c```, and passes it to the ```drawTutorial()``` function. That function colors each pixel of its ```can``` parameter red, and since ```can``` is a reference parameter for our argument ```c```, this colors each pixel of ```c``` red. 
+The main function passes our created Canvas, ```c```, to the ```drawTutorial()``` function. That function colors each pixel of its ```can``` parameter red, and since ```can``` is a reference parameter for our argument ```c```, this colors each pixel of ```c``` red. 
 
 So where do threads come in?  
 
@@ -282,7 +282,7 @@ Before continuing, note that we did not use an animation loop because our ```dra
 
 Compile and run the program, passing these command-line arguments: 700, 700, 10. There should now be 10 differently colored sections of the Canvas! (It took 0.830523 seconds to color the 10 different sections on our machine!)
 
-Since we passed 10 threads, the time should be about 1/10 of the original time. Passing n threads, it should take about 1/n seconds of the original time (with one thread) to draw!
+Since we used 10 threads, the time should be about 1/10 of the original time. Using n threads, it should take about 1/n seconds of the original time (with one thread) to draw, provided (a) we have enough work for the threads to do, (b) the work of each thread is independent of the others, and (c) there are enough cores available for them to run independently.
 
 In sum, OpenMP makes it easy to add multithreading to speed up a sequential program, and TSGL can be used to visualize what each thread is doing. You can use command-line arguments to control the number of threads; you can also a function that draws a particular drawing (with or without multithreading).
 
