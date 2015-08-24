@@ -21,7 +21,7 @@ Simple. Let's first write some skeleton code:
 using namespace tsgl;
 
 int main() {
-  Canvas c(100, 100, 500, 500, "Threading");
+  Canvas c(100, 100, 500, 500, "Threading", FRAME);
   c.start();
   c.wait();
 }
@@ -43,7 +43,7 @@ void drawTutorial(Canvas & can) {
 }
 
 int main() {
-  Canvas c(100, 100, 500, 500, "Threading");
+  Canvas c(100, 100, 500, 500, "Threading", FRAME);
   c.start();
   
   double startTime = omp_get_wtime();
@@ -64,6 +64,7 @@ Next, let's define the function so that it actually draws something onto the pas
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
+   can.sleep();
    ColorFloat color = RED;
    for(unsigned i = 0; i < can.getWindowWidth(); i++) {
       for(unsigned j = 0; j < can.getWindowHeight(); j++) {
@@ -73,7 +74,7 @@ void drawTutorial(Canvas & can) {
 }
 
 int main() {
-  Canvas c(100, 100, 500, 500, "Threading");
+  Canvas c(100, 100, 500, 500, "Threading", FRAME);
   c.start();
 
   double startTime = omp_get_wtime();
@@ -98,6 +99,7 @@ As it stands, we just have the main thread creating and initializing a Canvas ob
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
+   can.sleep();
    ColorFloat color = RED;
    #pragma omp parallel
    {
@@ -112,7 +114,7 @@ void drawTutorial(Canvas & can) {
 
 int main() {
   omp_set_num_threads(4);  //Set the number of threads to use
-  Canvas c(100, 100, 500, 500, "Threading");
+  Canvas c(100, 100, 500, 500, "Threading", FRAME);
   c.start();
 
   double startTime = omp_get_wtime();
@@ -129,12 +131,14 @@ Re-compile and run. The screen should still be red. It took 0.027261 seconds to 
 Let's take a look at the parallel block: 
 
 ~~~{.cpp}
+   can.sleep();
    ColorFloat color = RED;
    #pragma omp parallel
    {
      #pragma omp for
      for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+           can.sleep();
            can.drawPoint(i, j, color);
         }
      }
@@ -156,6 +160,7 @@ Let's add some more code to better visualize this:
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
+  can.sleep();
   //Parallel block
   #pragma omp parallel
   {
@@ -177,7 +182,7 @@ void drawTutorial(Canvas & can) {
 
 int main() {
   omp_set_num_threads(4);  //Set the number of threads to use
-  Canvas c(100, 100, 500, 500, "Threading");
+  Canvas c(100, 100, 500, 500, "Threading", FRAME);
   c.start();
 
   double startTime = omp_get_wtime();
@@ -194,6 +199,7 @@ Since the changes were made only to ```drawTutorial()```, let's take a closer lo
 
 ~~~{.cpp}
 void drawTutorial(Canvas & can) {
+  can.sleep();
   //Parallel block
   #pragma omp parallel
   {
@@ -207,6 +213,7 @@ void drawTutorial(Canvas & can) {
     #pragma omp for
     for(unsigned i = 0; i < can.getWindowWidth(); i++) {
         for(unsigned j = 0; j < can.getWindowHeight(); j++) {
+            can.sleep();
             can.drawPoint(i, j, color);
           }
     }
@@ -223,6 +230,7 @@ Next, let's add support for command-line arguments so that we can control the nu
 using namespace tsgl;
 
 void drawTutorial(Canvas & can) {
+  can.sleep();
   //Parallel block
   #pragma omp parallel
   {
@@ -256,7 +264,7 @@ int main(int argc, char * argv[]) {
     threads = omp_get_num_procs();
   }
   omp_set_num_threads(threads); //Use the number of threads passed via command-line
-  Canvas c(100, 100, width, height, "Threading");
+  Canvas c(100, 100, width, height, "Threading", FRAME);
   c.start();
 
   double startTime = omp_get_wtime();
