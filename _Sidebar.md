@@ -12,7 +12,7 @@
 * [[Using Colors]]
 * [[Animation Loops]]
 * [[Using Functions]]
-* [[Using Keyboard && Mouse]]
+* [[Using Keyboard And Mouse]]
 * [[Command-line arguments]]
 * [[Bringing It All Together]]
 
