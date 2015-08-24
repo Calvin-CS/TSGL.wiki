@@ -63,4 +63,5 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 14). Type "git push origin master". 
 
 ***NOTE:*** This process is for people who have cloned the repository.
+
 ***BIG NOTE:*** You need doxygen 1.8.6 in order to update the documentation correctly. Previous versions will cause a ***LOT*** of problems.  
