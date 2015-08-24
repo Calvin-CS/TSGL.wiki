@@ -34,6 +34,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 ***Q:*** How do I update the Doxygen?
 
 ***A:*** I'm glad you asked! Follow this process (via terminal or command-line):
+
 1). Navigate into the TSGL root directory (where the Makefile is). 
 
 2). Type "make cleandocs".
