@@ -1,10 +1,10 @@
+End of the line, folks!
+
 ***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial9" and the file "thread.cpp". Replace "program" in the "TARGET" line of the Makefile with "thread".
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial9" and the Visual Studio project "Threads". After adding the Property sheet, name the .cpp file "thread.cpp".
 
 ***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
-
-End of the line, folks!
 
 We've seen how TSGL draws shapes, handles colors, text, I/O events, and command-line arguments.
 
@@ -86,7 +86,7 @@ int main() {
 
 ~~~
 
-Re-compile and run. The screen should now be red. It took 8.319619 seconds to color all of the pixels on our machine.
+Re-compile and run. The screen should now be red. It took 8.319619 seconds to color all of the pixels on our machine. (Note that we are using the ```can.sleep()``` call to slow the computation down, so that you can see the main thread coloring the pixels.)
 
 The main function passes our created Canvas, ```c```, and passes it to the ```drawTutorial()``` function. That function colors each pixel of its ```can``` parameter red, and since ```can``` is a reference parameter for our argument ```c```, this colors each pixel of ```c``` red. 
 
