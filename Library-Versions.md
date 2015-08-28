@@ -27,6 +27,8 @@ glfw3 - We tested against version 3.1.1.
 
 [FreeType](http://www.freetype.org/download.html) - We tested against 2.5.3
 
+(The libraries are installed automatically when you run the install-linux installation script).
+
 ## All platforms:
 [stb](https://github.com/nothings/stb/archive/master.zip) - Downloads it manually from GitHub, most recent version.
 
