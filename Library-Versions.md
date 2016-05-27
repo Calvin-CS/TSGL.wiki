@@ -27,7 +27,7 @@ glfw3 - We tested against version 3.1.1.
 
 [FreeType](http://www.freetype.org/download.html) - We tested against 2.5.3
 
-(GLFW and GLEW are installed automatically when you run the install-linux installation script).
+(GLFW(http://www.glfw.org/download.html) and GLEW(http://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip) are installed automatically when you run the install-linux installation script).
 
 ## All platforms:
 [stb](https://github.com/nothings/stb/archive/master.zip) - Downloads it manually from GitHub, most recent version.
