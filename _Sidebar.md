@@ -16,6 +16,10 @@
 * [[Command-line arguments]]
 * [[Bringing It All Together]]
 
+##Packages##
+* [[Aptitude/Debian]]
+* [[RPM]]
+
 ## Notes ##
 * [[Library Versions]]
 * [GCC & OMP](GCC and OMP)
