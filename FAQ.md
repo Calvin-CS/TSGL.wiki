@@ -29,7 +29,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***Q:*** With which operating systems does TSGL work?
 
-***A:*** Good question! TSGL has been sucessfully tested on: Ubuntu 14.0.4 and Arch Linux, MacOS 10.9.5 (Wrangler) and Mac 10.10.x (Yosemite), using g++ 4.9 and 5.1. It has also been sucessfully tested on Windows 7 & Windows 10, using Visual Studio 2012 & Visual Studio 2013. 
+***A:*** Good question! TSGL has been sucessfully tested on: Ubuntu 14.04 (Trusty Tahr), Ubuntu 16.04 (Xenial Xerus), Arch Linux, MacOS 10.9.5 (Wrangler) and Mac 10.10.x (Yosemite), using g++-4.8, g++-4.9 and g++-5.1. It has also been sucessfully tested on Windows 7 & Windows 10, using Visual Studio 2012, Visual Studio 2013, & Visual Studio 2015. As for Red Hat distributions, CentOS 7 and Fedora 24. 
 
 ***Q:*** How do I update the Doxygen?
 
