@@ -9,6 +9,7 @@ This means that you can use yum/dnf to install TSGL on your machine.
 Follow these steps in order to do so:
 
 1). Add the openSUSE repo.
+    
      * cd into the /etc/yum.repos.d/ directory.
      * sudo su.
      * Create this file: home_TSGL_Maker.repo.
