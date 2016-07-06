@@ -1,4 +1,4 @@
-***NOTE*** This page is for Ubuntu/Debian users. If you are a Fedora/RedHat user, please see the [[RPM]] section!
+***NOTE:*** This page is for Ubuntu/Debian users. If you are a Fedora/RedHat user, please see the [[RPM]] section!
 
 As of Summer 2016, an aptitude/debian package has been made for TSGL for ease of installation. Packages have been made for the following Ubuntu distros:
 * Ubuntu 14.04 (Trusty Tahr)
@@ -10,7 +10,9 @@ Follow these steps in order to get TSGL on your machine:
 
 1). Type 'sudo add-apt-repository ppa:threadsafegraphics/tsgl-dev'.
     * When prompted, hit ENTER.
+
 2). Type 'sudo apt-get update'. 
+
 3). Type 'sudo apt-get install tsgl'. 
 
 TSGL will be installed along with a packaged version of the GLFW library.
