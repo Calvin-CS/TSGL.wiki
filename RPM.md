@@ -14,7 +14,6 @@ Follow these steps in order to do so:
      * sudo su.
      * Create this file: home_TSGL_Maker.repo.
      * Using your favorite text editor, add these changes to the .repo file:
-	
         [home_TSGL_Maker]
 	name=home:TSGL_Maker (Fedora_24)
 	type=rpm-md
