@@ -17,7 +17,7 @@
 * [[Bringing It All Together]]
 
 ##Packages##
-* [[Aptitude/Debian]]
+* [[Debian (Aptitude)]]
 * [[RPM]]
 
 ## Notes ##
