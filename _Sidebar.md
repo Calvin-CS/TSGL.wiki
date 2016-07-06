@@ -19,7 +19,7 @@
 ##Packages##
 * [[Debian (Aptitude)]]
 * [[RPM]]
-* [[Creating New Debian Packages]]
+* [[Creating New Deb Packages]]
 * [[Creating New RPM Packages]]
 
 ## Notes ##
