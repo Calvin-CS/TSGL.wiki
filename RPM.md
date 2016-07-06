@@ -28,3 +28,9 @@ Follow these steps in order to do so:
 	* sudo dnf update (or sudo yum update).
 3). Install tsgl.
 	* sudo dnf install tsgl (or sudo yum install tsgl). 
+
+The TSGL package will be installed on your machine along with a packaged version of GLFW. 
+
+As a result of installing the TSGL package, the generic Makefile for building programs will be located in /home/GENERIC_MAKEFILE/. Copy the Makefile over to your project directory in order to create applications that utilize the TSGL library.
+
+***NOTE:*** In order to receive updated TSGL packages from the openSUSE build service repo, you will have to repeat step 2. This ensures that the openSUSE repo appears as updated on your machine. 
