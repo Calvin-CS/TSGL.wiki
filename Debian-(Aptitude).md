@@ -1,1 +1,1 @@
-***NOTE*** This page is for Ubuntu/Debian users. If you are a Fedora/CentOS/RedHat user, please see the [[RPM]] section!
+***NOTE*** This page is for Ubuntu/Debian users. If you are a Fedora/RedHat user, please see the [[RPM]] section!
