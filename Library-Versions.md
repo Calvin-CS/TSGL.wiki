@@ -26,6 +26,7 @@ glfw3 - We tested against version 3.1.1.
 [GLEW](http://glew.sourceforge.net/) - We tested against version 1.12.0.
 
 [FreeType](http://www.freetype.org/download.html) - We tested against 2.5.3, 2.6.3.
+
 ([GLFW](http://www.glfw.org/download.html) and [GLEW](http://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip) are installed automatically when you run the install-ubuntu, install-fedora, or install-centos installation script).
 
 ## All platforms:
