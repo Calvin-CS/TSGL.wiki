@@ -1,1 +1,1 @@
-***NOTE*** This page is for Fedora/RedHat users. If you are an Ubuntu/Debian user, please see the [[Aptitude (Debian)]] section!
+***NOTE*** This page is for Fedora/RedHat users. If you are an Ubuntu/Debian user, please see the [[Debian (Aptitude)]] section!
