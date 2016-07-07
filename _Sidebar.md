@@ -1,5 +1,4 @@
-[[Home]]
-
+[[Home]]                                      
 [[Installing TSGL]]
 
 ## Basics ##
