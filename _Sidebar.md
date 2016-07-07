@@ -1,4 +1,5 @@
 [[Home]]
+[[Installing TSGL]]
 
 ## Basics ##
 * [[Building Programs]]
@@ -26,6 +27,5 @@
 * [[Library Versions]]
 * [GCC & OMP](GCC and OMP)
 * [[Issues and Reviews]]
-* [[Installing TSGL]]
 * [[New Visual Studio Versions]]
 * [[Feedback]]
