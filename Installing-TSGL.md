@@ -1,5 +1,5 @@
-#Introduction
+##Introduction
 
-#Install TSGL From Binary Package
+##Install TSGL From Binary Package
 
-#Install TSGL From Source
+##Install TSGL From Source
