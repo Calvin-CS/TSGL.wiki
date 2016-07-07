@@ -19,9 +19,15 @@ When installing TSGL using a binary package, the following is true:
     * The Debian packages install libfreetype6 and libfreetype6-dev. This resolves the FreeType dependency.
 
     * The Debian package for Ubuntu 14.04 installs libglew1.10 and libglew-dev, while the Debian package for Ubuntu 16.04 installs libglew-dev. This resolves the GLEW dependency.
+    
+    * A packaged version of the GLFW library is installed along with the TSGL Debian packages. This resolves the GLFW dependency. 
+    
+    * An OpenGL version check occurs before the packages are installed in order to see if the version is sufficient (>= 3.2). If the version is not sufficient, the packages will not be installed. Should this happen, you can update your graphics drivers by typing the following command: 'sudo ubuntu-drivers autoinstall'. If that does not work, there are plenty of online tutorials which should help you. 
 
-    * Due to the old version of OpenGL for Fedora users (2.0 with the Mesa package and without updating drivers),
-
+* Fedora/RPM:
+    *
+    
+    *
       
 When installing TSGL from source, the following is true:
 
