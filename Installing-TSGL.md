@@ -2,7 +2,9 @@
 
 There are two main ways that you can install TSGL: via a binary package (recommended), or directly from source. 
 
-In essence, the binary packages depend on a laundry list of libraries (which are installed along with the package itself). The same is true when you install from source. However, the three main library dependencies are:
+In essence, the binary packages depend on a laundry list of libraries (which are installed along with the package itself). The same is true when you install from source. 
+
+However, the three main library dependencies are:
 
 * [FreeType](https://www.freetype.org/download.html)
 
