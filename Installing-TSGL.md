@@ -13,11 +13,15 @@ However, the three main library dependencies are:
 * [GLEW](https://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip)
 
 When installing TSGL using a binary package, the following is true:
-* The Debian package installs libfreetype6 and libfreetype6-dev.
 
-* 
+* Debian/Ubuntu:
 
-* Due to the old version of OpenGL for Fedora users (2.0 with the Mesa package and without updating drivers),
+    * The Debian packages install libfreetype6 and libfreetype6-dev. This resolves the FreeType dependency.
+
+    * The Debian package for Ubuntu 14.04 installs libglew1.10 and libglew-dev, while the Debian package for Ubuntu 16.04 installs libglew-dev. This resolves the GLEW dependency.
+
+    * Due to the old version of OpenGL for Fedora users (2.0 with the Mesa package and without updating drivers),
+
       
 When installing TSGL from source, the following is true:
 
