@@ -4,11 +4,11 @@ There are two main ways that you can install TSGL: via a binary package (recomme
 
 In essence, the binary packages depend on a laundry list of libraries (which are installed along with the package itself). The same is true when you install from source. However, the three main library dependencies are:
 
-    * [FreeType](https://www.freetype.org/download.html)
+* [FreeType](https://www.freetype.org/download.html)
 
-    * [GLFW](https://www.glfw.org/download.html)
+* [GLFW](https://www.glfw.org/download.html)
 
-    * [GLEW](https://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip)
+* [GLEW](https://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip)
 
 When installing TSGL using a binary package, the following is true:
     * The Debian package installs libfreetype6 and libfreetype6-dev. 
