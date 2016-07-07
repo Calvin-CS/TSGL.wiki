@@ -25,10 +25,25 @@ When installing TSGL using a binary package, the following is true:
     * An OpenGL version check occurs before the packages are installed in order to see if the version is sufficient (>= 3.2). If the version is not sufficient, the packages will not be installed. Should this happen, you can update your graphics drivers by typing the following command: 'sudo ubuntu-drivers autoinstall'. If that does not work, there are plenty of online tutorials which should help you. 
 
 * Fedora/RPM:
-    *
     
-    *
-      
+    * The RPM package installs freetype and freetype-devel. This resolves the FreeType dependency.
+    
+    * The RPM package installs glew and glew-devel. This resolves the GLEW dependency.
+    
+    * A packaged version of the GLFW library (named glfwTSGL) is also installed along with TSGL. This resolves the GLFW dependency. 
+
+    * As with the Debian packages, an OpenGL version check occurs before the RPM packages are installed. If the version is less than 3.2, the packages are not installed. Should this happen, there are many online tutorials which will help you to update your graphics drivers (and the OpenGL version). 
+
+As for installing from source, the following is true:
+
+* Debian/Ubuntu:
+
+    * 
+
+* Fedora/RPM:
+
+    * 
+
 When installing TSGL from source, the following is true:
 
 ###Install TSGL From Binary Package
