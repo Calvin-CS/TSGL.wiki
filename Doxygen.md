@@ -1,5 +1,7 @@
 ***NOTE:*** This process is for people who have cloned the repository on Linux/Mac. Windows users may use [Git Bash](https://git-scm.com/download/win), though that has not been tested. 
 
+***NOTE:*** Before updating the Doxygen, please see the [READMEMISC.txt](https://github.com/Calvin-CS/TSGL/blob/master/READMEMISC.txt) file.
+
 ***BIG NOTE:*** You ***NEED*** doxygen 1.8.6 in order to update the documentation correctly. Previous versions will cause a ***LOT*** of problems.  
 
 In order to provide an API and extensive documentation for the TSGL library, we rely on a tool known as [Doxygen](http://www.stack.nl/~dimitri/doxygen/).
