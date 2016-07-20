@@ -1,4 +1,4 @@
-***NOTE:*** This process is for people who have cloned the repository on Linux/Mac. Windows users may use gitbash, though that has not been tested. 
+***NOTE:*** This process is for people who have cloned the repository on Linux/Mac. Windows users may use [Git Bash](https://git-scm.com/download/win), though that has not been tested. 
 
 ***BIG NOTE:*** You ***NEED*** doxygen 1.8.6 in order to update the documentation correctly. Previous versions will cause a ***LOT*** of problems.  
 
