@@ -1,5 +1,14 @@
 ***WORK IN PROGRESS!!***
 
+***NOTE:*** This page contains information which has been acquired to the best of our abilities. There may be some things that the documentation fails to report, or things may have changed. If this is the case, PLEASE update this page so that others may benefit from your findings! (See ***Updating the Wiki*** for more information on how to updated the wiki pages). 
+
+Hello!
+
+A new Visual Studio version has come out, and the TSGL Solution must be updated.
+
+The process is long and tedious, but this page will guide you.
+
+
 Before you begin, make sure you have read "Creating a new Windows installer for TSGL".
 
 Get the zip file from GitHub.
