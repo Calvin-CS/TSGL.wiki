@@ -66,7 +66,15 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***BIG NOTE:*** You ***NEED*** doxygen 1.8.6 in order to update the documentation correctly. Previous versions will cause a ***LOT*** of problems.  
 
-***Q:*** TSGL has a Debian package, and an RPM package made. How do I create new ones?
+***Q:*** I'm an Ubuntu user. Is there a Debian package out there for TSGL?
+
+***A:*** Indeed there is! As of summer 2016, TSGL has a Debian package for easy installation. See the [[Debian/Aptitude]] page.
+
+***Q:*** What about Red Hat users? Is there an RPM package?
+
+***A:*** Of course! See the [[RPM]] page!
+
+***Q:*** So, if TSGL has a Debian package, and an RPM package made, how do I create new ones?
 
 ***A:*** Take a look at our [[Creating New Deb Packages]] and [[Creating New RPM Packages]] pages. However, it is not recommended, as the process for creating these packages has already been automated. 
 
