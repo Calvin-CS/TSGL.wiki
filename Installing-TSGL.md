@@ -51,7 +51,7 @@ Please see the respective page for you OS:
     + [Debian/Ubuntu](https://github.com/Calvin-CS/TSGL/wiki/Debian-%28Aptitude%29)
     + [Fedora/RPM](https://github.com/Calvin-CS/TSGL/wiki/RPM)
 
-* MacOS
-    + ***COMING SOON!***
+* MacOS X
+    + [[MacOS X]]
 
 ###Install TSGL From Source
