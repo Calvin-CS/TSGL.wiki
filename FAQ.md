@@ -49,6 +49,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 * Windows 7 
 * Windows 10 
+
 (With Visual Studio 2012, Visual Studio 2013, and Visual Studio 2015).
 
 #### Mac OS X
