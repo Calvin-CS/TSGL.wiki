@@ -72,4 +72,4 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***Q:*** A new version of Visual Studio has come out, but there's no TSGL Solution made! How do I create one?
 
-***A:*** Good question! Check out our [[New Visual Studio Version]] page for detailed instructions on how to make a new Visual Studio Solution.
+***A:*** Good question! Check out our [[New Visual Studio Versions]] page for detailed instructions on how to make a new Visual Studio Solution.
