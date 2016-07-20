@@ -50,6 +50,7 @@ Here is where the magic happens. We'll have to edit a few of these in order for 
 Here are the ones that *MUST* be edited (for tsgl):
 
 General:
+
 + Target Platform Version: 10.0.10586.0 (If that doesn't work, do 8.1. You'll have to install the Windows 10 SDK then).
 + Output Directory: $(SolutionDir)lib\
 + Intermediate Directory: $(Configuration)\$(TargetName)\
@@ -61,12 +62,14 @@ General:
 - Click Apply -
 
 Debugging:
+
 + Environment: PATH=$(TsglDllDir);%PATH%
 $(LocalDebuggerEnvironment)
 
 - Click Apply -
 
 VC++ Directories:
+
 + Include Directories: $(SolutionDir)\src\TSGL;$(SolutionDir)\include;$(IncludePath)
 + Library Directories: $(SolutionDir)lib;$(LibraryPath)
 
@@ -80,9 +83,11 @@ C/C++:
   + SDL checks: No (/sdl-)
 
 * Under Preprocessor:
+
   + Preprocessor Definitions: WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)
 
 * Under Language:
+
   + Open MP Support: Yes (/openmp)
 
 - Click Apply -
@@ -128,11 +133,9 @@ Go into the VS**** folder, and you'll see a folder named "testAlphaRectangle".
 
 Just like we did with the tsgl project, we'll have to take out the files from this folder. 
 
-Go into the testAlphaRectangle folder, copy the files over to the VS**** directory that's in the
-cloned TSGL workspace (one directory up), and delete the testAlphaRectangle folder.
+Go into the testAlphaRectangle folder, copy the files over to the VS**** directory that's in the cloned TSGL workspace (one directory up), and delete the testAlphaRectangle folder.
 
-Remove the testAlphaRectangle project from the tsgl solution, and add the copied testAlphaRectangle
-project that's in the VS**** folder.
+Remove the testAlphaRectangle project from the tsgl solution, and add the copied testAlphaRectangle project that's in the VS**** folder.
 
 Now, add the testAlphaRectangle.cpp file to the project.
 (Right-click -> Add -> Existing Item, then go to src/tests and add testAlphaRectangle.cpp).
@@ -141,14 +144,11 @@ Now, Click on View -> Other Windows -> Property Manager.
 
 This is the place where we'll be adding the testProperties sheet to the test projects.
 
-Right-click on testAlphaRectangle -> Add Existing Property Sheet, and choose the
-testProperties sheet that's in the cloned TSGL workspace.
+Right-click on testAlphaRectangle -> Add Existing Property Sheet, and choose the testProperties sheet that's in the cloned TSGL workspace.
 
-Click on the save icon (the one that looks like a floppy disk), and that saves the sheet for 
-testAlphaRectangle.
+Click on the save icon (the one that looks like a floppy disk), and that saves the sheet for testAlphaRectangle.
 
-Go back to the Solution Explorer (View -> Solution Explorer), and right-click on 
-testAlphaRectangle. Choose Properties.
+Go back to the Solution Explorer (View -> Solution Explorer), and right-click on testAlphaRectangle. Choose Properties.
 
 Like we did for the tsgl project, we'll have to edit the properties for each test.
 
@@ -157,28 +157,29 @@ Luckily, this applies to all tests. The properties are generally the same for al
 Here are the ones that you have to change:
 
 General: 
+
 + Target Platform: 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
 + Intermediate Directory: $(Configuration)\$(TargetName)\
 + Platform Toolset: Whatever version of Visual Studio that you are currently working in.
 
 VC++ Directories:
+
 + Include Directories: $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
 + Library Directories: $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
 
 C/C++:
 
 * Under Language:
+
   + Open MP Support: Yes (/openmp)
 
 Linker:
 
 * Under Input:
+
   + Additional Dependencies: tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
 
-
-Once that is all done, Right-click -> Build Dependencies -> Project Depdendencies,
-and check the box for tsgl. This means that testAlphaRectangle depends on the tsgl project and won't
-build until after the tsgl project has been built.
+Once that is all done, Right-click -> Build Dependencies -> Project Depdendencies, and check the box for tsgl. This means that testAlphaRectangle depends on the tsgl project and won't build until after the tsgl project has been built.
 
 Before we get to another moment of truth, go into the lib folder inside of the cloned TSGL folder.
 Copy over the freetype6.dll and zlib1.dll files over to the Debug folder inside of the cloned TSGL workspace.
@@ -221,9 +222,12 @@ The general pattern for adding a new project is:
 	* View -> Solution Explorer.
 
 7). Make sure the Properties are correct.
+
 	* Right-click on the project -> Properties.
 	* Check these Properties:
+
 	General: 	
+
 	+ Target Platform: 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
 	+ Intermediate Directory: $(Configuration)\$(TargetName)\
 	+ Platform Toolset: Whatever version of Visual Studio that you are currently working in.
@@ -231,6 +235,7 @@ The general pattern for adding a new project is:
 	- Click Apply -
 
 	VC++ Directories:
+
 	+ Include Directories: $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
 	+ Library Directories: $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
 	
@@ -239,6 +244,7 @@ The general pattern for adding a new project is:
 	C/C++:
 	
 	* Under Language:
+
   		+ Open MP Support: Yes (/openmp)
 	
 	- Click Apply -
@@ -246,22 +252,26 @@ The general pattern for adding a new project is:
 	Linker:
 	
 	* Under Input:
+
   		+ Additional Dependencies: tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
 
 	- Click Apply, then Ok -
 
 8). Add tsgl as a Project Dependency.
+
 	* Right-click on the project -> Build Dependencies -> Project Dependencies
 	* Check the tsgl box and click Ok.
 
 9). Rebuild the solution. 
 
 10). Run the new project!
+
 	* Right-click on the project -> Debug -> Start new instance
 
 11). Repeat until no more projects need to be added.
 
 List of projects that have to be added (at the time of this writing):
+
 testAlphaRectangle
 testAura
 testBallroom
@@ -315,11 +325,15 @@ As mentioned, some project require extra files. These are:
 + testSeaUrchin -> SeaUrchin.h, SeaUrchin.cpp
 + testVoronoi -> ShadedVoronoi.h, Voronoi.h, ShadedVoronoi.cpp, Voronoi.cpp
 
-They are located within the tests folder, inside of the directory that has the name
-of the test. (Example: testMandelbrot -> *.h && *.cpp are inside of Mandelbrot).
+They are located within the tests folder, inside of the directory that has the name of the test. 
+(Example: testMandelbrot -> *.h && *.cpp are inside of Mandelbrot).
 
-When you get to those tests, just add those .h and .cpp files as you would add the
-test*.cpp file. (Right-click on the project -> Add -> Existing Item, then add the files.)
+When you get to those tests, just add those .h and .cpp files as you would add the test*.cpp file. 
+(Right-click on the project -> Add -> Existing Item, then add the files.)
+
+
+
+
 
 
 Create a new winVS**** folder inside of the cloned TSGL workspace folder.
@@ -339,6 +353,7 @@ Move the readmetests.txt and runtests.bat files out of the windows folder and in
 Read "Creating a new Windows installer for TSGL".
 
 Do a dry-run install of TSGL BEFORE pushing your changes:
+
 	1). Unzip a fresh TSGL-master folder (the one downloaded from GitHub).
 
 	2). Copy over the winVS**** folder and installer from your cloned TSGL workspace folder over to the freshly unzipped TSGL-master folder.
