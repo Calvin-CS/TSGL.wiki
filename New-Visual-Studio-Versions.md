@@ -1,4 +1,6 @@
-***WORK IN PROGRESS!!**
+***WORK IN PROGRESS!!***
+
+
 
 Before you begin, make sure you have read "Creating a new Windows installer for TSGL".
 
