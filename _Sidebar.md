@@ -29,5 +29,6 @@
 * [[Library Versions]]
 * [GCC & OMP](GCC and OMP)
 * [[Issues and Reviews]]
+* [[Doxygen]]
 * [[New Visual Studio Versions]]
 * [[Feedback]]
