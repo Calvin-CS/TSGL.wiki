@@ -69,3 +69,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 ***Q:*** TSGL has a Debian package, and an RPM package made. How do I create new ones?
 
 ***A:*** Take a look at our [[Creating New Deb Packages]] and [[Creating New RPM Packages]] pages. However, it is not recommended, as the process for creating these packages has already been automated. 
+
+***Q:*** A new version of Visual Studio has come out, but there's no TSGL Solution made! How do I create one?
+
+***A:*** Good question! Check out our [[New Visual Studio Version]] page for detailed instructions on how to make a new Visual Studio Solution.
