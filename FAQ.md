@@ -68,7 +68,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***Q:*** I'm an Ubuntu user. Is there a Debian package out there for TSGL?
 
-***A:*** Indeed there is! As of summer 2016, TSGL has a Debian package for easy installation. See the [[Debian/Aptitude]] page.
+***A:*** Indeed there is! As of summer 2016, TSGL has a Debian package for easy installation. See the [[Debian (Aptitude)]] page.
 
 ***Q:*** What about Red Hat users? Is there an RPM package?
 
