@@ -2,7 +2,7 @@ Welcome to the TSGL wiki!
 
 In here, you'll find a plethora of information about TSGL. 
 
-Confused on how to install TSGL? Take a look at the [[Installing TSGL]]] page!
+Confused on how to install TSGL? Take a look at the [[Installing TSGL]] page!
 
 Need help on how to get started? Check out the [[Using Canvas]] page!
 
