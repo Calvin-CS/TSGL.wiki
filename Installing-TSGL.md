@@ -44,8 +44,6 @@ As for installing from source, the following is true:
 
     * 
 
-When installing TSGL from source, the following is true:
-
 ###Install TSGL From Binary Package
 Please see the respective page for you OS:
 
