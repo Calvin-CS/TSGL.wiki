@@ -30,41 +30,9 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***A:*** Good question! TSGL has been successfully tested on: Ubuntu 14.04 (Trusty Tahr), Ubuntu 16.04 (Xenial Xerus), Arch Linux, MacOS 10.9.5 (Wrangler), MacOS 10.10.x (Yosemite), and MacOS 10.11.x (El Capitan) using g++-4.8, g++-4.9 and g++-5.1. It has also been successfully tested on Windows 7 & Windows 10, using Visual Studio 2012, Visual Studio 2013, & Visual Studio 2015. As for Red Hat distributions, CentOS 7 and Fedora 24. 
 
-***Q:*** How do I update the Doxygen?
+***Q:*** How do I update the Doxygen pages?
 
-***A:*** I'm glad you asked! Follow this process (via terminal or command-line):
-
-1). Navigate into the TSGL root directory (where the Makefile is). 
-
-2). Type "make cleandocs".
-
-3). cd into the "docs" folder.
-
-4). Type "git rm -r html".
-
-5). cd back out of the "docs" folder (cd ..).
-
-6). Type "make docs".
-
-7). cd into the "docs" folder again.
-
-8). Type "git add html".
-
-9). Do a "git commit" inside of the docs folder.
-
-10). Type "git push origin gh-pages".
-
-11). cd back out of the "docs" folder.
-
-12). Do a "git add docs".
-
-13). Do a "git commit".
-
-14). Type "git push origin master". 
-
-***NOTE:*** This process is for people who have cloned the repository on Linux/Mac. Windows users may use gitbash, though that has not been tested. 
-
-***BIG NOTE:*** You ***NEED*** doxygen 1.8.6 in order to update the documentation correctly. Previous versions will cause a ***LOT*** of problems.  
+***A:*** I'm glad you asked! 
 
 ***Q:*** I'm an Ubuntu user. Is there a Debian package out there for TSGL?
 
