@@ -1,7 +1,6 @@
-Welcome to the FAQ page! In here, you can ask whatever burning question you have in regards to the library.
+Welcome to the FAQ page! In here, we try to answer the most common questions that users may have in regards to TSGL.
 
-***Q:*** A test keeps crashing with the error "the font file could not be opened and read
-"! What do I do?
+***Q:*** A test keeps crashing with the error "the font file could not be opened and read"! What do I do?
 
 ***A:*** Are you in the bin folder of the tsgl folder? Some tests won't work unless you are in the bin folder. Specifically:
 
@@ -29,7 +28,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***Q:*** With which operating systems does TSGL work?
 
-***A:*** Good question! TSGL has been sucessfully tested on: Ubuntu 14.04 (Trusty Tahr), Ubuntu 16.04 (Xenial Xerus), Arch Linux, MacOS 10.9.5 (Wrangler) and Mac 10.10.x (Yosemite), using g++-4.8, g++-4.9 and g++-5.1. It has also been sucessfully tested on Windows 7 & Windows 10, using Visual Studio 2012, Visual Studio 2013, & Visual Studio 2015. As for Red Hat distributions, CentOS 7 and Fedora 24. 
+***A:*** Good question! TSGL has been successfully tested on: Ubuntu 14.04 (Trusty Tahr), Ubuntu 16.04 (Xenial Xerus), Arch Linux, MacOS 10.9.5 (Wrangler), MacOS 10.10.x (Yosemite), and MacOS 10.11.x (El Capitan) using g++-4.8, g++-4.9 and g++-5.1. It has also been successfully tested on Windows 7 & Windows 10, using Visual Studio 2012, Visual Studio 2013, & Visual Studio 2015. As for Red Hat distributions, CentOS 7 and Fedora 24. 
 
 ***Q:*** How do I update the Doxygen?
 
@@ -66,3 +65,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 ***NOTE:*** This process is for people who have cloned the repository on Linux/Mac. Windows users may use gitbash, though that has not been tested. 
 
 ***BIG NOTE:*** You ***NEED*** doxygen 1.8.6 in order to update the documentation correctly. Previous versions will cause a ***LOT*** of problems.  
+
+***Q:*** TSGL has a Debian package, and an RPM package made. How do I create new ones?
+
+***A:*** Take a look at our [[Creating new Deb Packages]] and [[Creating new RPM Packages]] pages. However, it is not recommended, as the process for creating these packages has already been automated. 
