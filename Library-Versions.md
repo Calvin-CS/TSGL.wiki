@@ -8,7 +8,7 @@ We tested against version 2.3.5.
 
 [FreeGLUT](http://downloads.sourceforge.net/project/freeglut/freeglut/3.0.0/freeglut-3.0.0.tar.gz) - We tested against 3.0.0.
 
-(The libraries are installed automatically when you run the install-windows.exe && install-windowsVS****.exe).
+(The libraries are installed automatically when you run the install-windows.exe or the install-windowsVS****.exe).
 
 ## Mac OS X:
 
