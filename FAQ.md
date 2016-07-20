@@ -81,3 +81,11 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 ***Q:*** A new version of Visual Studio has come out, but there's no TSGL Solution made! How do I create one?
 
 ***A:*** Good question! Check out our [[New Visual Studio Versions]] page for detailed instructions on how to make a new Visual Studio Solution.
+
+***Q:*** What about a binary installer for MacOS X? If I recall correctly, it was especially difficult to install TSGL on a Mac...
+
+***A:*** Yes, the process was a tad bit difficult for MacOS X users. Luckily, we have made a new MacOS X .pkg Installer which automates the entire installation process. Take a look at the [[MacOS X]] page. 
+
+***Q:*** What about creating new MacOS X .pkg Installers?
+
+***A:*** Excellent question! See the [[Creating New MacOS X Packages]] page.
