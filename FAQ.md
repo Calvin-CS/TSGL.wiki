@@ -76,13 +76,13 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***A:*** Of course! See the [[RPM]] page!
 
-***Q:*** So, if TSGL has a Debian package, and an RPM package made, how do I create new ones?
+***Q:*** So, if TSGL has a Debian package, and an RPM package, how do I create new ones?
 
 ***A:*** Take a look at our [[Creating New Deb Packages]] and [[Creating New RPM Packages]] pages. However, it is not recommended, as the process for creating these packages has already been automated. 
 
 ***Q:*** A new version of Visual Studio has come out, but there's no TSGL Solution made! How do I create one?
 
-***A:*** Good question! Check out our [[New Visual Studio Versions]] page for detailed instructions on how to make a new Visual Studio Solution.
+***A:*** Check out our [[New Visual Studio Versions]] page for detailed instructions on how to make a new Visual Studio Solution.
 
 ***Q:*** What about a binary installer for MacOS X? If I recall correctly, it was especially difficult to install TSGL on a Mac...
 
