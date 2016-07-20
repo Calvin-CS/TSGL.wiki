@@ -201,19 +201,25 @@ The general pattern for adding a new project is:
 	* Right-click -> Add -> New Project.
 	* Make it a Visual C++ Empty Project.
 	* Call it test*, and place it in the VS**** folder inside of the cloned TSGL workspace.
+
 2). Go to the VS**** folder, and into the newly added project folder.
+
 3). Copy all files to the VS**** directory in the cloned TSGL workspace, and delete the project folder from the VS**** folder.
+
 4). Remove the deleted project from the tsgl solution, and add the copied one that's in the VS**** folder.
 	* Right-click -> Add -> Existing Project.
 	* Choose the project that's in the VS**** folder inside of the cloned TSGL folder.
+
 5). Add the necessary .cpp and .h files to the project.
 	* Right-click -> Add -> Existing Item.
 	* The files should be in the src/tests/ folder inside of the cloned TSGL workspace.
+
 6). Add the testProperties sheet to the project.
 	* View -> Other Windows -> Property Manager.
 	* Right-click on the project -> Add Existing Property Sheet, and add testProperties 
 	  (which should be inside of the cloned TSGL workspace folder).
 	* View -> Solution Explorer.
+
 7). Make sure the Properties are correct.
 	* Right-click on the project -> Properties.
 	* Check these Properties:
@@ -243,12 +249,16 @@ The general pattern for adding a new project is:
   		+ Additional Dependencies: tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
 
 	- Click Apply, then Ok -
+
 8). Add tsgl as a Project Dependency.
 	* Right-click on the project -> Build Dependencies -> Project Dependencies
 	* Check the tsgl box and click Ok.
+
 9). Rebuild the solution. 
+
 10). Run the new project!
 	* Right-click on the project -> Debug -> Start new instance
+
 11). Repeat until no more projects need to be added.
 
 List of projects that have to be added (at the time of this writing):
@@ -313,21 +323,30 @@ test*.cpp file. (Right-click on the project -> Add -> Existing Item, then add th
 
 
 Create a new winVS**** folder inside of the cloned TSGL workspace folder.
+
 Move the vs2015 folder into that folder.
+
 Delete the include and lib folders.
+
 Move the Debug folder into the winVS**** folder (the one inside of the cloned TSGL workspace folder).
+
 Move the tsgl solution and tsgl project files into the winVS**** folder.
+
 Move the testProperties sheet into the winVS**** folder.
+
 Move the readmetests.txt and runtests.bat files out of the windows folder and into the winVS**** folder.
+
 Read "Creating a new Windows installer for TSGL".
+
 Do a dry-run install of TSGL BEFORE pushing your changes:
 	1). Unzip a fresh TSGL-master folder (the one downloaded from GitHub).
+
 	2). Copy over the winVS**** folder and installer from your cloned TSGL workspace folder over to the freshly unzipped TSGL-master folder.
-	3). As you would normally do, run the new installer from the freshly unzipped TSGL-master folder.
-Hopefully, the new VS**** components will be in the correct places. 
+
+	3). As you would normally do, run the new installer from the freshly unzipped TSGL-master folder. Hopefully, the new VS**** components will be in the correct places. 
+
 Fire up the VS**** solution, make sure that Debug is x86, and Rebuild the solution.
 Run a test, any test. They ALL should work.
-
 
 
 Wait until VS says "Ready" at the bottom left corner. 
