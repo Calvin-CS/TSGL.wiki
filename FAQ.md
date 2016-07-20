@@ -68,4 +68,4 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***Q:*** TSGL has a Debian package, and an RPM package made. How do I create new ones?
 
-***A:*** Take a look at our [[Creating new Deb Packages]] and [[Creating new RPM Packages]] pages. However, it is not recommended, as the process for creating these packages has already been automated. 
+***A:*** Take a look at our [[Creating New Deb Packages]] and [[Creating New RPM Packages]] pages. However, it is not recommended, as the process for creating these packages has already been automated. 
