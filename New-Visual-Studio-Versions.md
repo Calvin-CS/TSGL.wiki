@@ -1,34 +1,50 @@
 ***WORK IN PROGRESS!!***
 
-
-
 Before you begin, make sure you have read "Creating a new Windows installer for TSGL".
 
 Get the zip file from GitHub.
+
 Install TSGL.
+
 Make a clone of TSGL in a different place using Git Bash.
+
 Copy over the lib and include directories from the zip file location to the cloned TSGL directory.
+
 Create a new VS**** folder inside of the cloned TSGL directory (replacing **** with the Visual Studio version).
-Open up Visual Studio ****, and create a new tsgl project inside of the cloned TSGL folder. (File -> New -> Project, then change the 
-name to tsgl and the Location to wherever you put the cloned TSGL folder).
+
+Open up Visual Studio ****, and create a new tsgl project inside of the cloned TSGL folder. (File -> New -> Project, 
+then change the name to tsgl and the Location to wherever you put the cloned TSGL folder).
+
 You should now have a tsgl folder inside of the cloned TSGL folder. 
+
 Go into that folder, and into the tsgl folder inside of it, and copy all files into the cloned TSGL folder.
+
 Now, go up one folder, and copy over all files (EXCEPT the tsgl folder) into the cloned TSGL folder.
+
 You should have the solution file, and the project files for tsgl in the cloned TSGL workspace. (Plus a few extra).
+
 Close VS****, and delete the tsgl folder from the cloned TSGL workspace.
-Reopen VS****, and open up the TSGL solution file that's in the cloned TSGL workspace. (File -> Open -> Project/Solution,
-then choose the solution file that is in the tsgl workspace).
+
+Reopen VS****, and open up the TSGL solution file that's in the cloned TSGL workspace. (File -> Open -> Project/Solution, then choose the solution file that is in the tsgl workspace).
+
 It will say that it can't find the tsgl project (or that it can't load it). 
+
 You'll have to re-add it back into the solution.
+
 Remove the failed tsgl project (right click on tsgl -> Remove).
+
 Now, right click on "Solution 'tsgl'", Add, then Existing Project. 
+
 Get the tsgl project that's in the cloned TSGL workspace.
-Now, before we move onto the next step, 
-MAKE SURE THAT YOU HAVE DEBUG SET TO x86 OR WIN32!
+
+Now, before we move onto the next step, MAKE SURE THAT YOU HAVE DEBUG SET TO x86 OR WIN32!
+
 Now, add the .cpp and .h files to the tsgl project. 
 (Right-click -> Add -> Existing Item, then go to the src/TSGL folder inside of the
  cloned TSGL workspace folder, and add ALL of the files to the project).
+
 Once that is done, and now that tsgl is added back into the appropriate solution file, right-click on it. Choose "Properties".
+
 Here is where the magic happens. We'll have to edit a few of these in order for tsgl to build correctly.
 
 Here are the ones that *MUST* be edited (for tsgl):
@@ -72,7 +88,9 @@ C/C++:
 - Click Apply -
 
 Now, Click "Ok". 
+
 Moment of truth. Right click on tsgl, and click "Build".
+
 If it builds successively, then congrats! You have the new VS**** tsgl project inside of the main TSGL repo!
 
 Now, let's move onto the tests....
