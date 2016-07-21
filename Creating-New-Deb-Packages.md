@@ -142,39 +142,51 @@ You'll be asked to pick an editor. Pick whichever one is the easiest one to use.
 
 Now, you should see something like this: 
 
+```
+
 tsgl (<version-number-debnumber>) UNRELEASED; urgency=medium
 
   * Initial release. (Closes: #XXXXXX)
 
  -- kodemonkey <kodemonkey@kodemonkey-desktop>  Mon, 06 Jun 2016 15:56:57 -0400
 
+```
+
 Let's break it down:
 
-+ tsgl (<version-number>) specifies the name of the package and the current version-number. The debnumber tells us what version is the DEBIAN package. 
-  In this case, since we are creating it, set this number to 1. 
-  If this were an already created package, we would have to bump up the debnumber by 1. 
++ ```tsgl (<version-number-debnumber>)``` specifies the name of the package and the current version number. The ```debnumber``` tells us what version is the DEBIAN package. You can create multiple versions of the same package, without changing the source code of the package software. Usually this is when a new dependency needs to be added, or a new file needs to be added to the ```debian``` folder. In this case, since we are creating it, set this number to 1. 
 
-+ UNRELEASED specifies the Linux distro that we developed the library for. trusty is Ubuntu 14.04, xenial is for Ubuntu 16.04.
-  If you are creating a new TSGL package for either one of those distros, replace UNRELEASED with the distro name. 
-  (If you are creating a new TSGL package for a new distro, please close this file and look at the "HowToNewDistros.txt" file).
+If this were an already created package, and we didn't make any changes to the TSGL source code, but made changes to the ```debian``` files, we would have to add 1 to the ```debnumber``` 
 
-+ urgency=medium specifies the priority level for this package. You can leave it as is. 
++ ```UNRELEASED``` specifies the Linux distro that we developed the library for. 
 
-+ * Initial release. specifies what has been changed in the library. You can leave it as is. 
+```trusty``` is for ```Ubuntu 14.04```, ```xenial``` is for ```Ubuntu 16.04```.
 
-+ Remove the (Closes: #XXXXXX) as that is for bug fixes.
+If you are creating a new TSGL package for either one of those distros, replace ```UNRELEASED``` with the distro name. 
 
-+ -- kodemonkey <kodemonkey@kodemonkey-desktop>  Mon, 06 Jun 2016 15:56:57 -0400 specifies the person who made the changes (kodemonkey), 
-  an email that you can contact them by (kodemonkey@kodemonkey-desktop), and the time and date that the changes were made. 
-  You'll want to replace the name and email with the ones associated with your ppa. 
+If you are creating a new TSGL package for a new distro, ***NEW PAGE COMING SOON***
+
++ ```urgency=medium``` specifies the priority level for this package. You can leave it as is. 
+
++ ```* Initial release.``` specifies what has been changed in the library. You can leave it as is. 
+
++ Remove the ```(Closes: #XXXXXX)``` as that is for bug fixes.
+
++ ```-- kodemonkey <kodemonkey@kodemonkey-desktop>  Mon, 06 Jun 2016 15:56:57 -0400``` specifies the person who made the changes (```kodemonkey```), an email that you can contact them by (```kodemonkey@kodemonkey-desktop```), and the time and date that the changes were made. 
+  
+You'll want to replace the name and email with your name and email.
 
 You should end up with a file like this after changes have been made:
+
+```
 
 tsgl (1.0-1) trusty; urgency=medium
 
   * Initial release.
 
  -- Chris Dilley <codemonkey941@gmail.com>  Mon, 06 Jun 2016 15:56:57 -0400
+
+```
 
 Save the changes and close the file.
 
@@ -187,6 +199,8 @@ This file tells apt-get how to manage the package.
 It's also a real workhorse of a file. 
 
 Here's the general format:
+
+```
 
 1 Source: tsgl
 2 Maintainer: Chris Dilley <codemonkey941@gmail.com>
@@ -203,52 +217,41 @@ Here's the general format:
 
 (Line numbers added)
 
+```
+
 As you can see, there are two sections. Lines 1-7 specify information for the source package, while lines 9-12 specify information for the binary package.
 
 Let's break them down:
 
 ----SOURCE----
-+ Source specifies the name of the source package. 
 
-+ Maintainer specifies the person who is keeping track of the package in terms of updates, tweaks, etc.
++ ```Source``` specifies the name of the source package. 
 
-+ Section species the section of the distribution that the source package goes into (in this case, libs). 
++ ```Maintainer``` specifies the person who is keeping track of the package in terms of updates, tweaks, etc.
 
-+ Priority specifies the importance of this package. 
++ ```Section``` species the section of the distribution that the source package goes into (in this case, libs). 
 
-+ Standards-Version specifies the Debian standards for packaging that we are following. 
++ ```Priority``` specifies the importance of this package. 
 
-+ Build-Depends specifies what libraries need to be present in order to build our library.
++ ```Standards-Version``` specifies the Debian standards for packaging that we are following. 
+
++ ```Build-Depends``` specifies what libraries need to be present in order to build our library.
 
 ----BINARY----
-+ Package specifies the name of the package. Note that the Source and Package name fields do NOT have to be the same.
 
-+ Architecture specifies the architectures that the binary package can be compiled for.
++ ```Package``` specifies the name of the package. Note that the Source and Package name fields do NOT have to be the same.
 
-+ Depends specifies what libraries need to be present in order for our binary package to behave correctly.
++ ```Architecture``` specifies the architectures that the binary package can be compiled for.
 
-+ Description specifies a short summary of what the package is. 
++ ```Depends``` specifies what libraries need to be present in order for our binary package to behave correctly.
 
-At the time of this writing, this was the control file for the trusty TSGL debian package. 
++ ```Description``` specifies a short summary of what the package is. 
 
-This is the one for the xenial TSGL package:
+At the time of this writing, this was the control file for the ```trusty``` TSGL debian package. 
 
-Source: tsgl
-Maintainer: Chris Dilley <codemonkey941@gmail.com>
-Section: libs
-Priority: optional
-Standards-Version: 3.9.5
-Build-Depends: debhelper (>= 9), glfw, doxygen, libglew-dev, libfreetype6-dev, libfreetype6, libxrandr-dev, libxi-dev, 
-	x11proto-xf86vidmode-dev, libglu1-mesa-dev
+The one for the ```xenial``` package is the same.
 
-Package: tsgl
-Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, glfw, libfreetype6, libfreetype6-dev, libglew-dev, libxrandr-dev, doxygen, devscripts, build-essential 
-Description: A Thread-Safe Graphics Library.
-
-The one for the trusty TSGL package is essentially the same, but with libGLEW1.10 added to Build-Depends and Depends. 
-
-If nothing has changed (no new dependencies have been added...), simply copy and paste it into the new control file. Change the Maintainer field to your name and email associated with the ppa. 
+If nothing has changed (no new dependencies have been added...), simply copy and paste it into the new control file. Change the ```Maintainer``` field to your name and email.  
 
 Save the changes and close the file.
 
