@@ -338,7 +338,7 @@ You can do all sorts of things with this file, ranging from checking library ver
 
 In the case of TSGL, we use this file to check the OpenGL version. 
 
-It *MUST* be 3.2 or greater, because TSGL relies on functions that were implemented in OpenGL 3.2 and greater. 
+It *MUST* be 3.0 or greater, because TSGL relies on functions that were implemented in OpenGL 3.0 and greater. 
 
 To check the OpenGL version, one method that we used was:
 
@@ -359,8 +359,8 @@ versString=$(echo "$versInfo" | grep "$check")
 versNum=$(echo "$versString" | sed 's/[^0-9.]*\([0-9.]*\).*/\1/')
 
 #http://tldp.org/LDP/abs/html/comparison-ops.html
-#Check if the OpenGL version number is 3.2 or greater.
-if [[ "$versNum" \< "3.2" ]]
+#Check if the OpenGL version number is 3.0 or greater.
+if [[ "$versNum" \< "3.0" ]]
 then
 	exit 1
 fi
