@@ -67,13 +67,17 @@ Okay, now we'll create the actual upstream tarball.
 
 ```
 	
-	tar czvf tsgl-***version-number***.tar.gz tsgl-***version-number***
+	tar czvf tsgl-<version-number>.tar.gz tsgl-<version-number>
 
 ```
 
-3). Type ls, and you should see files that look like this: 
+3). Type ```ls```, and you should see files that look like this: 
+
+```
 	
-	tsgl-***version-number***.tar.gz tsgl-***version-number*** 
+	tsgl-<version-number>.tar.gz tsgl-<version-number> 
+
+```
 
 Congrats! You created the upstream tarball, and have taken your first step in making a Debian package.  
 
