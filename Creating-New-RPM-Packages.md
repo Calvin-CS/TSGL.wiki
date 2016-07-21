@@ -1,7 +1,7 @@
 ***WORK IN PROGRESS***
 
 ---------------------------------------------------------------------------
-| CREATING NEW RPM PACKAGES FOR RED HAT (FEDORA) (Last updated: 07/18/16) |
+| CREATING NEW RPM PACKAGES FOR RED HAT (FEDORA) (Last updated: 07/20/16) |
 ---------------------------------------------------------------------------
 
 ***NOTE:*** This document guides you in the process of creating RPM packages by hand. The package creation process has already been automated, so you do not need to follow this document if the automation process is working fine. If, however, the automation process has failed and you need to make an RPM package by hand, please continue to read the document. DO NOT ATTEMPT TO CREATE AN RPM PACKAGE BY HAND IF THE AUTOMATION PROCESS IS STILL FUNCTIONAL!!!
