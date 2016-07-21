@@ -118,51 +118,84 @@ There are 9 different sections included within a SPEC file, 7 of which are shown
 
 1). The Preamble
 
+```
+
 Summary:
+
 Name: 
+
 Version:
+
 Release:
+
 Group: 
+
 License: 
+
 URL:
+
 Source:
+
 BuildRequires:
+
 Requires:
+
+```
 
 This puppy is a human-readable form for the specification of the RPM package being created. Each tag has a function:
 
-Summary - a one sentence summary of the application/library being packaged (do NOT end it with a period). 
-Name - the name of the package.
-Version - the version of the software being packaged.
-Release - how many times the software has been packaged up.
-Group - how the packaged software should be grouped with other packages (e.g. Development/Library/Other) (type less /usr/share/doc/rpm/GROUPS in a Terminal for more names)
-License - the open source license protecting the software. 
-URL - a website that gives more information for the software being packaged.
-Source - the source code being packaged. (Usually a URL, but not for our purposes).
-BuildRequires - what libraries need to be present in order to build the application/library.
-Requires - what libraries need to be present in order for the application/library to function correctly. (The libraries may or may not be the same as those in BuildRequires). 
+```Summary``` - a one sentence summary of the application/library being packaged (do NOT end it with a period). 
+
+```Name``` - the name of the package.
+
+```Version``` - the version of the software being packaged.
+
+```Release``` - how many times the software has been packaged up.
+
+```Group``` - how the packaged software should be grouped with other packages (e.g. Development/Library/Other) (type less /usr/share/doc/rpm/GROUPS in a Terminal for more names)
+
+```License``` - the open source license protecting the software. 
+
+```URL``` - a website that gives more information for the software being packaged.
+
+```Source``` - the source code being packaged. (Usually a URL, but not for our purposes).
+
+```BuildRequires``` - what libraries need to be present in order to build the application/library.
+
+```Requires``` - what libraries need to be present in order for the application/library to function correctly. (The libraries may or may not be the same as those in ```BuildRequires```). 
 
 There are many more tags, but these should suffice. 
 
-2). %description - a longer explanation of the software being packaged. 
-3). %prep - prepares the sources and gets stuff ready in order to build the application/software. This is similar to the configure step in a standard configure-make-make install process. You can just use the %setup macro here, which unpacks the sources and cd's into the source directory. 
-4). %build - the compilation and building of the application/library occurs here. Similar to the make part of the standard configure-make-make install. If you have a Makefile in your sources, you can simply put make in here. 
-5). %install - installs your application/library on a user's machine. Similar to the make install part of the standard configure-make-make install. If your Makefile already has a make install section, place make install here. 
-6). %files - lists the files that are included in the binary package. You *MUST* have this section in the SPEC file, and it must list *ALL* files that have been installed. 
-7). %changelog - this lists the changes that have been made to the RPM package. Format for a new entry in the change log is: 
+2). ```%description``` - a longer explanation of the software being packaged. 
 
+3). ```%prep``` - prepares the sources and gets stuff ready in order to build the application/software. This is similar to the configure step in a standard configure-make-make install process. You can just use the %setup macro here, which unpacks the sources and cd's into the source directory. 
+
+4). ```%build``` - the compilation and building of the application/library occurs here. Similar to the make part of the standard configure-make-make install. If you have a Makefile in your sources, you can simply put make in here. 
+
+5). ```%install``` - installs your application/library on a user's machine. Similar to the make install part of the standard configure-make-make install. If your Makefile already has a make install section, place make install here. 
+
+6). ```%files``` - lists the files that are included in the binary package. You *MUST* have this section in the SPEC file, and it must list *ALL* files that have been installed. 
+
+7). ```%changelog``` - this lists the changes that have been made to the RPM package. Format for a new entry in the change log is: 
+
+```
 	* <date> <packager's Name> <packager's-email> <version-revision>
 
+```
 Then, under that line, you create a list of changes made:
+
+```
 	- Change #1.
 	- Change #2.
 	.
 	.
 	.
 
-The other two sections are %clean, which cleans up after the installation of an RPM, and scriptlet sections which peform various tasks before the installation of an RPM, after the installation, before the removal of an RPM, and after the removal of an RPM.
+```
 
-We will not worry about the %clean section for the TSGL SPEC file.
+The other two sections are ```%clean```, which cleans up after the installation of an RPM, and scriptlet sections which peform various tasks before the installation of an RPM, after the installation, before the removal of an RPM, and after the removal of an RPM.
+
+We will not worry about the ```%clean``` section for the TSGL SPEC file.
 
 Unfortunately, the simplified SPEC file above will *NOT* suffice for our TSGL SPEC file. 
 
@@ -173,14 +206,24 @@ You can see why by looking at an old TSGL SPEC file below:
 # specfile for package TSGL
 
 Summary: A Thread-Safe Graphics Library
+
 Name: tsgl
+
 Version: 1.0
+
 Release: 1%{?dist}
+
 Group: Development/Libraries/Other
+
 License: GPLv3
+
 URL:https://github.com/Calvin-CS/TSGL
+
 Source: tsgl-1.1.tar.gz
-BuildRequires: glfwTSGL, libX11-devel libXrandr-devel libXinerama-devel libXcursor-devel mesa-libGLU-devel libXmu-devel libXi-devel libGL-devel glew-devel freetype-devel doxygen
+
+BuildRequires: glfwTSGL, libX11-devel libXrandr-devel libXinerama-devel libXcursor-devel mesa-libGLU-devel 
+libXmu-devel libXi-devel libGL-devel glew-devel freetype-devel doxygen
+
 Requires: glfwTSGL, freetype, glew
 
 #https://fedoraproject.org/wiki/Packaging:Debuginfo#Useless_or_incomplete_debuginfo_packages_due_to_other_reasons
@@ -263,19 +306,19 @@ As you can see, we have the 7 sections, but we also have a lot more than that.
 
 Here's the extra stuff that we have:
 
-* %pre, %post, %postun.
-	+ These are scriplets which are run before and after installing the TSGL package, as well as after removing the TSGL package. The %pre scriptlet checks the OpenGL version, while the %post scriplet makes a symlink to the correct OpenGL library (if one doesn't already exist). The %postun scriplet removes the symlink and the generic Makefile directory. Each scriplet *MUST* exit with 0 (to show that it executed successfully).
+* ```%pre```, ```%post```, ```%postun```.
+	+ These are scriplets which are run before and after installing the TSGL package, as well as after removing the TSGL package. The ```%pre``` scriptlet checks the OpenGL version, while the ```%post``` scriplet makes a symlink to the correct OpenGL library (if one doesn't already exist). The ```%postun``` scriplet removes the symlink and the generic Makefile directory. Each scriplet *MUST* exit with 0 (to show that it executed successfully).
 
-* %install section.
+* ```%install``` section.
 	+ We have a make install section in our master Makefile for the TSGL library, but we ran into some problems when attempting to use it for the %install section. (In particular, "permission denied" problems). So, we decided to install each file manually. 
-	+ We had to create /usr/lib64, /usr/include, and home/GENERIC_MAKEFILE directories whenever we simulated a build of the package. This is because they are not there by default whenever you simulate a build. You must include $RPM_BUILD_ROOT in the directory path. See http://stackoverflow.com/questions/8084796/what-actually-is-rpm-build-root for reasons why.
+	+ We had to create ```/usr/lib64```, ```/usr/include```, and ```home/GENERIC_MAKEFILE``` directories whenever we simulated a build of the package. This is because they are not there by default whenever you simulate a build. You must include ```$RPM_BUILD_ROOT``` in the directory path. See http://stackoverflow.com/questions/8084796/what-actually-is-rpm-build-root for reasons why.
 
-* %global debug_package %{nil}
+* ```%global debug_package %{nil}```
 	+ Whenever an RPM package is created, debuginfo packages are also created (see https://fedoraproject.org/wiki/Packaging:Debuginfo#Useless_or_incomplete_debuginfo_packages_due_to_other_reasons). We do NOT need those for TSGL, and so as a result, they are not built. This causes errors in the build process, and so we needed to define a global macro which told our build repos to not make debuginfo packages.  
 
-* %files section
-	+ The %license macro specifies the license for the software and separates it from documentation files. See https://fedoraproject.org/wiki/Changes/Use_license_macro_in_RPMs_for_packages_in_Cloud_Image
-	+ The * after the directories says that whatever the binary package put into those directories belongs to it. This is an easy way to specify what files belong to the binary package without having to know what files are installed by it.
+* ```%files``` section
+	+ The ```%license``` macro specifies the license for the software and separates it from documentation files. See https://fedoraproject.org/wiki/Changes/Use_license_macro_in_RPMs_for_packages_in_Cloud_Image
+	+ The ```*``` after the directories says that whatever the binary package put into those directories belongs to it. This is an easy way to specify what files belong to the binary package without having to know what files are installed by it.
 
 This makes the TSGL SPEC file a bit more complicated than your run of the mill SPEC file. 
 
@@ -283,7 +326,7 @@ If anything needs changing, please make your changes to this version of the SPEC
 
 That includes new library dependencies that have not been added, new version number, etc.
 
-Save your changes in a file named "tsgl.spec", and place that file in the SPECS directory inside of the rpmbuild directory. 
+Save your changes in a file named "tsgl.spec", and place that file in the SPECS directory inside of the rpmbuild/ directory. 
 
 That concludes this section!
 
@@ -317,7 +360,11 @@ To create the upstream tarball, first make sure that you have the most recent ve
 
 You can get this either by downloading the zip file from our GitHub repo, or by cloning the repo with this command: 
 
+```
+
 	git clone https://www.github.com/Calvin-CS/TSGL.git
+
+```
 
 If you've already done this, and have an edited version of the code, use that. 
 
@@ -329,8 +376,11 @@ Copy all files from your TSGL source code directory over to th.
 
 After that, type:
 
+```
+
 	tar xczf tsgl-<version-number>.tar.gz tsgl-<version-number>
 
+```
 This will create your upstream tarball. 
 
 Usually, upstream tarballs go into the SOURCE directory that's in your rpmbuild directory. Place the newly created upstream tarball inside of that directory. 
@@ -338,8 +388,12 @@ Usually, upstream tarballs go into the SOURCE directory that's in your rpmbuild 
 Now, the moment of truth.
 
 Go into the SPECS folder, and type this command:
+
+```
 	
 	rpmbuild -ba tsgl.spec
+
+```
 
 
 
