@@ -342,6 +342,8 @@ It *MUST* be 3.2 or greater, because TSGL relies on functions that were implemen
 
 To check the OpenGL version, one method that we used was:
 
+```
+
 #!/bin/sh
 
 versInfo=$(glxinfo | grep OpenGL)
@@ -358,10 +360,12 @@ versNum=$(echo "$versString" | sed 's/[^0-9.]*\([0-9.]*\).*/\1/')
 
 #http://tldp.org/LDP/abs/html/comparison-ops.html
 #Check if the OpenGL version number is 3.2 or greater.
-if [[ "$versNum" < "3.2" ]]
+if [[ "$versNum" \< "3.2" ]]
 then
 	exit 1
 fi
+
+```
 
 Simply copy and paste the code above into the preinst file, save and then close it.
 
