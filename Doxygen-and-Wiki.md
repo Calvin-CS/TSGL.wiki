@@ -6,32 +6,52 @@
 
 In order to provide an API and extensive documentation for the TSGL library, we rely on a tool known as [Doxygen](http://www.stack.nl/~dimitri/doxygen/).
 
-If you need to update our Doxygen pages for whatever reason (you've added a new class, found a typo and fixed it, etc...), follow this process (via terminal or command-line):
+We also use the [Wiki] pages to provide important information about the TSGL library (Debian and RPM packages, FAQs, etc...).
+
+If you need to update our [Doxygen] pages (you've added a new class, found a typo and fixed it, etc...), or need to update the [Wiki], follow this process (via terminal or command-line):
 
 1). Navigate into the TSGL root directory (where the Makefile is). 
+ 
+2). ***IF*** you are updating the Wiki pages, make sure any changes are saved and made ***BEFORE*** continuing. 
 
-2). Type "make cleandocs".
+3). Type "git submodule update --remote". This should cause the docs-wiki/ submodule to update (and docs/ if it has been updated recently).
 
-3). cd into the "docs" folder.
+4). Type "git add ." . This should add the docs-wiki/ submodule (and possibly the docs/ submodule if it has been updated recently).
 
-4). Type "git rm -r html".
+5). Do a "git commit -m "" ". 
 
-5). cd back out of the "docs" folder (cd ..).
+6). Type "git push origin master" . This should push the changes to the main GitHub branch. 
 
-6). Type "make docs".
+------
+***IF*** you are only updating the Wiki pages, and not the Doxygen pages, you should stop here.
+ 
+Otherwise, please continue on to the next steps.
+------
 
-7). cd into the "docs" folder again.
+7). Type "make cleandocs". 
 
-8). Type "git add html".
+8). cd into the docs/ directory.
 
-9). Do a "git commit" inside of the docs folder.
+9). Type "rm -r html".
 
-10). Type "git push origin gh-pages".
+10). cd back out of the docs/ directory (cd ../).
 
-11). cd back out of the "docs" folder.
+11). Type "make docs".
 
-12). Do a "git add docs".
+12). cd into the docs/ directory again.
 
-13). Do a "git commit".
+13). Type "git add --all" .
 
-14). Type "git push origin master". 
+14). Do a "git commit -m "" " inside of the docs/ directory.
+
+15). Type "git push origin gh-pages" . This should push the new Doxygen pages to our gh-pages branch (where our documentation ***SHOULD*** reside).  
+
+16). cd back out of the docs/ directory (cd ../).
+
+17). Type "git add ." .
+
+18). Do a "git commit -m "" ".
+
+19). Type "git push origin master". This should update the docs/ submodule inside of our main GitHub branch.
+
+That's it! 
