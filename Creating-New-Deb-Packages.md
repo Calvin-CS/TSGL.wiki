@@ -18,6 +18,8 @@ Package creation isn't trivial, and has a steep learning curve.
 
 What's more, we think that creating a Debian package is a ***LOT*** more complex than creating an RPM package. 
 
+The reason? Instead of having to keep track of one file (SPEC file), you have to keep track of multiple. 
+
 Luckily, this document will attempt to guide you through the process. 
 
 Let's get started with a brief intro to Debian packages. 
@@ -25,17 +27,18 @@ Let's get started with a brief intro to Debian packages.
 -----------------------------------
 | Creating Debian packages: intro |
 -----------------------------------
-Alright! The PPA is all set up, the library has been updated, coffee has been made, you're ready to go!
+Before we can even begin to talk about how to build a Debian package, we need to know what's inside one.
 
-Now, what's in a debian package? 
+So, what exactly is inside of a Debian package?
 
 Magic? Close.
 
 There are three components to a Debian package:  
 
 1). Upstream tarball - the original source code for the library/application. This comes from developers "upstream", which means that they are the original authors of the code.
-2). Source package - has all of the necessary files needed to compile/build the software. Includes: the upstream tarball with .tar.gz ending, a description file (.dsc), and 
-			a tarball with any changes made to the upstream source code and all files created for the debian package. 
+
+2). Source package - has all of the necessary files needed to compile/build the software. Includes: the upstream tarball with .tar.gz ending, a description file (.dsc), and a tarball with any changes made to the upstream source code and all files created for the debian package. 
+
 3). Binary packages - what actually get installed on a user's system. 
 
 You usually have to get the upstream tarball from some developers who are working on a piece of software. 
