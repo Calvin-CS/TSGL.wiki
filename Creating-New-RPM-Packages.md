@@ -38,8 +38,10 @@ sudo dnf install fedora-packager rpmdevtools
 
 This should set you up with the necessary tools. Once they are all installed, make sure that you are in your home/ directory. Then, type:
 
-rpmdev-setuptree
+```
+    rpmdev-setuptree
 
+```
 (If you get a permission denied error, use sudo).
 
 What this command does is setup all of the directories that will be used as we create RPM packages. If you do a quick 'ls', you will see that a new directory named "rpmbuild" has been created. cd into it, and do a quick 'ls'. You should see the following directories:
