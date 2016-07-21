@@ -8,6 +8,8 @@ In order to provide an API and extensive documentation for the TSGL library, we 
 
 We also use the [Wiki](https://github.com/Calvin-CS/TSGL/wiki) pages to provide important information about the TSGL library (Debian and RPM packages, FAQs, etc...).
 
+If you take a look at our [Doxygen](http://calvin-cs.github.io/TSGL/html/annotated.html) pages, 
+
 If you need to update our [Doxygen](http://calvin-cs.github.io/TSGL/html/annotated.html) pages (you've added a new class, found a typo and fixed it, etc...), or need to update the [Wiki](https://github.com/Calvin-CS/TSGL/wiki), follow this process (via terminal or command-line):
 
 1). Navigate into the TSGL root directory (where the Makefile is). 
