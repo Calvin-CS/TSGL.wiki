@@ -37,7 +37,7 @@ There are three components to a Debian package:
 
 1). Upstream tarball - the original source code for the library/application. This comes from developers "upstream", which means that they are the original authors of the code.
 
-2). Source package - has all of the necessary files needed to compile/build the software. Includes: the upstream tarball with .tar.gz ending, a description file (.dsc), and a tarball with any changes made to the upstream source code and all files created for the debian package. 
+2). Source package - has all of the necessary files needed to compile/build the software. Includes: the upstream tarball with .tar.gz ending, a description file (.dsc), and a tarball with any changes made to the upstream source code and all files created for the debian package (usually has a .debian.tar.gz or .diff.gz ending). 
 
 3). Binary packages - what actually get installed on a user's system. 
 
@@ -45,7 +45,7 @@ You usually have to get the upstream tarball from some developers who are workin
 (You type "sudo apt-get source <package-name>" in order to fetch it).  
 
 In this case, however, the upstream tarball will be created by you. 
-You, and everyone else who has worked on this library, are considered as the original authors of the code inside of it. 
+
 Therefore, there is no need to get an upstream tarball. You'll create one yourself!
 
 Follow these steps:
@@ -399,4 +399,3 @@ https://www.debian.org/doc/manuals/maint-guide/dreq.en.html#control
 https://wiki.debian.org/Packaging/SourcePackage?action=show&redirect=SourcePackage#Working_with_a_source_package
 
 ***PLEASE*** update this document if you come across new links, or if there's missing/false information.
-
