@@ -1,3 +1,5 @@
+***WORK IN PROGRESS!!!***
+
 ***NOTE:*** This page is for Ubuntu/Debian users. If you are a Fedora/RedHat user, please see the [[RPM]] section!
 
 As of Summer 2016, an aptitude/debian package has been made for TSGL for ease of installation. Packages have been made for the following Ubuntu distros:
