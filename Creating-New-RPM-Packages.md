@@ -76,7 +76,7 @@ SPEC files are not hard to make, though they can get complicated.
 
 Let's start out with a simple one: 
 
-#A simple SPEC file
+### A simple SPEC file
 
 Summary:
 Name: 
@@ -99,7 +99,6 @@ Requires:
 
 %files
 
-# * date Packager's Name <packager's-email> version-revision
 %changelog
 
 There are 9 different sections included within a SPEC file, 7 of which are shown. Let's go through each one:
@@ -155,6 +154,8 @@ We will not worry about the %clean section for the TSGL SPEC file.
 Unfortunately, the simplified SPEC file above will *NOT* suffice for our TSGL SPEC file. 
 
 You can see why by looking at an old TSGL SPEC file below:
+
+```
 
 # specfile for package TSGL
 
@@ -242,6 +243,8 @@ exit 0
 - Created the first TSGL rpm package.
 - Uploaded to openSUSE build server, tested installation on Fedora 24. 
 - Added post, postun, and pre sections to SPEC file.
+
+```
 
 As you can see, we have the 7 sections, but we also have a lot more than that. 
 
