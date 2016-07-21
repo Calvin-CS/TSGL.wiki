@@ -332,7 +332,7 @@ Simply open that file up, copy the contents, and paste them into the copyright f
 | preinst |
 -----------
 
-This file is usually a shell/bash script that is executed before the installation of the package.
+This file is usually a shell/bash script that is executed ***before*** the installation of the package.
 
 You can do all sorts of things with this file, ranging from checking library versions, to making sure that everything is in place for installing your package.
 
@@ -373,7 +373,7 @@ Simply copy and paste the code above into the preinst file, save and then close 
 | postinst |
 ------------
 
-This file is usually a shell/bash script that is executed after the installation of the package.
+This file is usually a shell/bash script that is executed ***after*** the installation of the package.
 
 
 
