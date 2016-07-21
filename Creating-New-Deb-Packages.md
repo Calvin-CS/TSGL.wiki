@@ -42,7 +42,7 @@ There are three components to a Debian package:
 3). Binary packages - what actually get installed on a user's system. 
 
 You usually have to get the upstream tarball from some developers who are working on a piece of software. 
-(You type "sudo apt-get source ***package-name***" in order to fetch it).  
+(You type ```sudo apt-get source <package-name>``` in order to fetch it).  
 
 In this case, however, the upstream tarball will be created by you. 
 
@@ -85,17 +85,17 @@ Congrats! You created the upstream tarball, and have taken your first step in ma
 | Creating Debian packages: files, files, and more files |
 ----------------------------------------------------------
 
-Now that you have the upstream tarball created, it's time to get into the nitty gritty of packaging.
+Now that you have the upstream tarball created, it's time to get into the nitty gritty details of Debian packaging.
 
-We'll go next into setting up the library to be made into a package.
+We'll go into preparing the library so that it can be packaged up.
 
 You know how you have to prepare a turkey before actually cooking it?
 
 The process is somewhat similar when creating a Debian package.  
 
-Go into the tsgl-<version-number> folder after creating the upstream tarball. Create a folder named "debian".
+Go into the tsgl-***version-number*** folder after creating the upstream tarball. Create a folder named ```debian```.
 
-This one folder, debian, will store all of the necessary files needed in order to create a debian package. 
+This one folder, ```debian```, will store all of the necessary files needed in order to create a ```debian``` package. 
 
 And quite a lot of files we need....
 
@@ -106,28 +106,37 @@ And quite a lot of files we need....
 + tsgl.install
 + copyright
 + source/format
++ preinst
++ postinst
 
-There are MANY more, but these will suffice. 
+There are more, but these will suffice. 
 
-You're going to have to create each and every one of these files. Let's get started with the changelog.
+You're going to have to create each and every one of these files.
+
+Like we said, a bit more complicated than RPM package creation. 
+
+Let's get started with the ```changelog``` file.
 
 ------------------
 | changelog file |
 ------------------
-This file essentially explains what has been changed in the Debian package. Ranging from a minor change to the control file (explained shortly), or a full scale
-rework of the entire package, you have to explain what you changed in this file. Don't worry, you don't have to explain EVERY little detail. You only have to summarize your changes. 
 
-This file is also EXTREMELY picky in regards to format. There is a specific format for this file that *MUST* be followed. 
+This file essentially explains what has been changed in the Debian package. Ranging from a minor change to the control file (explained shortly), or a full scale rework of the entire package, you have to explain what you changed in this file. 
 
-Since you're creating a brand new package, nothing's really been changed! 
-So, you'll have to create the file. Luckily, there's a way to autogenerate this file. 
+Don't worry, you don't have to explain ***EVERY*** little detail. You only have to summarize your changes. 
 
+This file is also ***EXTREMELY*** picky in regards to format. There is a specific format for this file that *MUST* be followed. 
 
-To create the changelog file, be in the tsgl-<version-number> directory, and type this command:
+Since you're creating a brand new package, we assume that the only thing that has been changed is the TSGL source code.   
 
-dch --create -v <version-number> --package tsgl
+To create the ```changelog``` file, be in the tsgl-***version-number*** directory, and type this command:
 
-(If dch isn't installed, sudo apt-get install devscripts).
+```
+
+    dch --create -v <version-number> --package tsgl
+
+```
+(If dch isn't installed, type ```sudo apt-get install devscripts``` and repeat this step).
 
 You'll be asked to pick an editor. Pick whichever one is the easiest one to use. 
 
