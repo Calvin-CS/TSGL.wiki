@@ -6,9 +6,9 @@
 
 In order to provide an API and extensive documentation for the TSGL library, we rely on a tool known as [Doxygen](http://www.stack.nl/~dimitri/doxygen/).
 
-We also use the [Wiki] pages to provide important information about the TSGL library (Debian and RPM packages, FAQs, etc...).
+We also use the [Wiki](https://github.com/Calvin-CS/TSGL/wiki) pages to provide important information about the TSGL library (Debian and RPM packages, FAQs, etc...).
 
-If you need to update our [Doxygen] pages (you've added a new class, found a typo and fixed it, etc...), or need to update the [Wiki], follow this process (via terminal or command-line):
+If you need to update our [Doxygen] pages (you've added a new class, found a typo and fixed it, etc...), or need to update the [Wiki](https://github.com/Calvin-CS/TSGL/wiki), follow this process (via terminal or command-line):
 
 1). Navigate into the TSGL root directory (where the Makefile is). 
  
