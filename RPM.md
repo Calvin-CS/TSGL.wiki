@@ -1,3 +1,5 @@
+***WORK IN PROGRESS!!!***
+
 ***NOTE:*** This page is for Fedora/RedHat users. If you are an Ubuntu/Debian user, please see the [[Debian (Aptitude)]] section!
 
 ***NOTE:*** These steps are for Fedora users only. CentOS users can use the install-centos script. Steps to install tsgl using yum/dnf on CentOS will be provided soon. 
