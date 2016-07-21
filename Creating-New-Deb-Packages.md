@@ -4,6 +4,8 @@
 | HOW TO CREATE NEW TSGL DEBIAN PACKAGES FOR UBUNTU (Last updated: 07/21/16) |
 ------------------------------------------------------------------------------
 
+(Example of making the same package for a different distro:  tsgl (1.1-1~<distro-name>) <distro-name>
+
 ***NOTE:*** This document guides you in the process of creating Debian packages by hand. The package creation process has already been automated, so you do not need to follow this document if the automation process is working fine. If, however, the automation process has failed and you need to make an RPM package by hand, please continue to read the document. DO NOT ATTEMPT TO CREATE A DEBIAN PACKAGE BY HAND IF THE AUTOMATION PROCESS IS STILL FUNCTIONAL!!!
 
 ***NOTE:*** This document attempts to guide you in the process of Debian package creation. Given that, package creation can be a long and complex process. If there's something that we missed, or perhaps have misleading information, please edit this page accordingly!
@@ -13,6 +15,8 @@ Hello!
 So, you need to make a new Debian package for TSGL. 
 
 Package creation isn't trivial, and has a steep learning curve.
+
+What's more, we think that creating a Debian package is a ***LOT*** more complex than creating an RPM package. 
 
 Luckily, this document will attempt to guide you through the process. 
 
@@ -393,4 +397,3 @@ https://wiki.debian.org/Packaging/SourcePackage?action=show&redirect=SourcePacka
 
 ***PLEASE*** update this document if you come across new links, or if there's missing/false information.
 
-(Example of making the same package for a different distro:  tsgl (1.1-1~<distro-name>) <distro-name>
