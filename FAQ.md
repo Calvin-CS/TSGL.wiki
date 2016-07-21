@@ -60,13 +60,9 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 (With g++-4.8, g++4.9).
 
-***Q:*** How do I update the Doxygen pages?
+***Q:*** How do I update the Doxygen pages? Or the Wiki pages? I found that a change needs to be made.
 
-***A:*** I'm glad you asked! See the [[Doxygen]] page. 
-
-***Q:*** What about the Wiki? I found that a change needs to be made to one of the pages.
-
-***A:*** Take a look at our [[Updating the Wiki]] page!
+***A:*** I'm glad you asked! See the [[Doxygen and Wiki]] page. 
 
 ***Q:*** I'm an Ubuntu user. Is there a Debian package out there for TSGL?
 
