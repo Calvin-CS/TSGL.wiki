@@ -1,7 +1,8 @@
 ***WORK IN PROGRESS!!!***
 
 -----------------------------------------------------------------------------------------
-| HOW TO CREATE NEW TSGL APTITUDE (DEBIAN) PACKAGES FOR UBUNTU (Last updated: 07/21/16) |
+| HOW TO CREATE NEW TSGL APTITUDE (DEBIAN) PACKAGES FOR UBUNTU                          |
+| (Last updated: 07/21/16)                                                              |
 -----------------------------------------------------------------------------------------
 
 ***NOTE:*** This document guides you in the process of creating Debian packages by hand. The package creation process has already been automated, so you do not need to follow this document if the automation process is working fine. If, however, the automation process has failed and you need to make an RPM package by hand, please continue to read the document. DO NOT ATTEMPT TO CREATE A DEBIAN PACKAGE BY HAND IF THE AUTOMATION PROCESS IS STILL FUNCTIONAL!!!
