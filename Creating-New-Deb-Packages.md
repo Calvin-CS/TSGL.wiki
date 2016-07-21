@@ -50,18 +50,19 @@ Therefore, there is no need to get an upstream tarball. You'll create one yourse
 
 Follow these steps:
 
-1). Create a new folder and call it "tsgl-<version-number>", replacing <version-number> with whatever version TSGL is currently. 
+1). Create a new folder and call it "tsgl-version-number", replacing version-number with whatever version TSGL is currently. 
 	(If you've made changes to the library recently, bump up the middle number of the version number by one. i.e. 1.1.1 -> 1.2.1).
 	(If not, make no changes to the version number).
 2). Go to wherever you have the TSGL folder (which you can get using git if you don't have it: git clone https://www.github.com/Calvin-CS/TSGL.git).
-3). Take ALL of the files in the TSGL folder, and copy them over to the tsgl-<version-number> folder.
+3). Take ALL of the files in the TSGL folder, and copy them over to the tsgl-version-number folder.
 
 Okay, now we'll create the actual upstream tarball.
 
-1). Open up a terminal, and go to the place where the tsgl-<version-number> folder is located.
+1). Open up a terminal, and go to the place where the tsgl-version-number folder is located.
 2). Type
 	
-	tar czvf tsgl-<version-number>.tar.gz tsgl-<version-number>
+	tar czvf tsgl-version-number.tar.gz tsgl-version-number
+
 3). Type ls, and you should see files that look like this: 
 	
 	tsgl-<version-number>.tar.gz tsgl-<version-number> 
