@@ -78,15 +78,26 @@ Let's start out with a simple one:
 
 ### A simple SPEC file
 
+```
+
 Summary:
+
 Name: 
+
 Version:
+
 Release:
+
 Group: 
+
 License: 
+
 URL:
+
 Source:
+
 BuildRequires:
+
 Requires:
 
 %description
@@ -100,6 +111,8 @@ Requires:
 %files
 
 %changelog
+
+```
 
 There are 9 different sections included within a SPEC file, 7 of which are shown. Let's go through each one:
 
