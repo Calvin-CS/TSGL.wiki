@@ -8,13 +8,49 @@ In order to provide an API and extensive documentation for the TSGL library, we 
 
 We also use the [Wiki](https://github.com/Calvin-CS/TSGL/wiki) pages to provide important information about the TSGL library (Debian and RPM packages, FAQs, etc...).
 
-If you take a look at our [Doxygen](http://calvin-cs.github.io/TSGL/html/annotated.html) pages, 
+If you take a look at our [Doxygen](http://calvin-cs.github.io/TSGL/html/pages.html) pages, you'll notice that our Wiki pages also show up as well as the documentation for the TSGL code. 
 
-If you need to update our [Doxygen](http://calvin-cs.github.io/TSGL/html/annotated.html) pages (you've added a new class, found a typo and fixed it, etc...), or need to update the [Wiki](https://github.com/Calvin-CS/TSGL/wiki), follow this process (via terminal or command-line):
+Which means, in order to keep these two up-to-date, whenever you make a change to the Wiki pages, you'll have to also update the Doxygen pages.  
+
+If you only added new documentation to the TSGL source code, then you do ***NOT*** have to update the Wiki pages. 
+
+We provide two different processes for each situation. Follow the one that matches closely to your situation. 
+
+##Updating the Doxygen pages only
 
 1). Navigate into the TSGL root directory (where the Makefile is). 
- 
-2). ***IF*** you are updating the Wiki pages, make sure any changes are saved and made ***BEFORE*** continuing. 
+
+2). Type "make cleandocs". 
+
+3). cd into the docs/ directory.
+
+4). Type "rm -r html".
+
+5). cd back out of the docs/ directory (cd ../).
+
+6). Type "make docs".
+
+7). cd into the docs/ directory again.
+
+8). Type "git add --all" .
+
+9). Do a "git commit -m "" " inside of the docs/ directory.
+
+10). Type "git push origin gh-pages" . This should push the new Doxygen pages to our gh-pages branch (where our documentation ***SHOULD*** reside).  
+
+11). cd back out of the docs/ directory (cd ../).
+
+12). Type "git add ." .
+
+13). Do a "git commit -m "" ".
+
+14). Type "git push origin master". This should update the docs/ submodule inside of our main GitHub branch.
+
+##Updating the Wiki and Doxygen pages
+
+1). Make any changes to the Wiki pages and save them. 
+
+2). Navigate into the TSGL root directory (where the Makefile is).
 
 3). Type "git submodule update --remote". This should cause the docs-wiki/ submodule to update (and docs/ if it has been updated recently).
 
@@ -23,12 +59,6 @@ If you need to update our [Doxygen](http://calvin-cs.github.io/TSGL/html/annotat
 5). Do a "git commit -m "" ". 
 
 6). Type "git push origin master" . This should push the changes to the main GitHub branch. 
-
-------
-***IF*** you are only updating the Wiki pages, and not the Doxygen pages, you should stop here.
- 
-Otherwise, please continue on to the next steps.
-------
 
 7). Type "make cleandocs". 
 
@@ -55,5 +85,3 @@ Otherwise, please continue on to the next steps.
 18). Do a "git commit -m "" ".
 
 19). Type "git push origin master". This should update the docs/ submodule inside of our main GitHub branch.
-
-That's it! 
