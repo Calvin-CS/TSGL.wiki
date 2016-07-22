@@ -2,10 +2,11 @@
 | CREATING A NEW MAC OS X INSTALLER PACKAGE (Last updated: 07/22/16) |
 ----------------------------------------------------------------------
 
-***WORK IN PROGRESS!!!"
+***WORK IN PROGRESS!!!"***
 
 * Need to put .dmg file into GitHub repo. 
-* Needs 
+* Need to finalize this page. 
+
 You do have to be on a Mac, however. 
 
 If you cannot procure a Mac with OS X 10.5 or greater (or a VM with OS X 10.5 or greater on it), ***please stop reading and go get a Mac***.
