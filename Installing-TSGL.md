@@ -14,7 +14,7 @@ However, the three main dependencies are:
 
 * [GLEW](https://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip)
 
-These, along with the other dependencies (doxygen, development header files, ...) are installed along with TSGL, regardless of which method you choose. 
+These, along with the other dependencies (doxygen, development header files, ...), are installed along with TSGL regardless of which method you choose. 
  
 When installing TSGL using a binary package, the following is true:
 
