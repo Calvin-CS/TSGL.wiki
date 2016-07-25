@@ -4,9 +4,9 @@
 
 There are two main ways that you can install TSGL: via a binary package (recommended), or directly from source. 
 
-In essence, the binary packages depend on a laundry list of dependencies (which are installed along with the package itself). The same is true when you install from source. 
+In essence, the binary packages depend on a laundry list of dependencies. The same is true when you install from source. 
 
-However, the three main library dependencies are:
+However, the three main dependencies are:
 
 * [FreeType](https://www.freetype.org/download.html)
 
@@ -14,17 +14,19 @@ However, the three main library dependencies are:
 
 * [GLEW](https://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip)
 
+These, along with the other dependencies (doxygen, development header files, ...) are installed along with TSGL, regardless of which method you choose. 
+ 
 When installing TSGL using a binary package, the following is true:
 
 * Debian/Ubuntu:
 
     * The Debian packages install libfreetype6 and libfreetype6-dev. This resolves the FreeType dependency.
 
-    * The Debian package for Ubuntu 14.04 installs libglew1.10 and libglew-dev, while the Debian package for Ubuntu 16.04 installs libglew-dev. This resolves the GLEW dependency.
+    * The Debian packages install libglew-dev. This resolves the GLEW dependency.
     
     * A packaged version of the GLFW library is installed along with the TSGL Debian packages. This resolves the GLFW dependency. 
     
-    * An OpenGL version check occurs before the packages are installed in order to see if the version is sufficient (>= 3.2). If the version is not sufficient, the packages will not be installed. Should this happen, you can update your graphics drivers by typing the following command: 'sudo ubuntu-drivers autoinstall'. If that does not work, there are plenty of online tutorials which should help you. 
+    * An OpenGL version check occurs before the packages are installed in order to see if the version is sufficient (>= 3.0). If the version is not sufficient, the packages will not be installed. Should this happen, you can update your graphics drivers by typing the following command: ```sudo ubuntu-drivers autoinstall```. If that does not work, there are plenty of online tutorials which should help you. 
 
 * Fedora/RPM:
     
@@ -34,7 +36,7 @@ When installing TSGL using a binary package, the following is true:
     
     * A packaged version of the GLFW library (named glfwTSGL) is also installed along with TSGL. This resolves the GLFW dependency. 
 
-    * As with the Debian packages, an OpenGL version check occurs before the RPM packages are installed. If the version is less than 3.2, the packages are not installed. Should this happen, there are many online tutorials which will help you to update your graphics drivers (and the OpenGL version). 
+    * As with the Debian packages, an OpenGL version check occurs before the RPM package is installed. If the version is less than 3.0, the package is not installed. Should this happen, there are many online tutorials which will help you to update your graphics drivers (and the OpenGL version). 
 
 As for installing from source, the following is true:
 
@@ -54,6 +56,6 @@ Please see the respective page for you OS:
     + [Fedora/RPM](https://github.com/Calvin-CS/TSGL/wiki/RPM)
 
 * MacOS X
-    + [[MacOS X]]
+    + [MacOS X](https://github.com/Calvin-CS/TSGL/wiki/MacOS-X)
 
 ###Install TSGL From Source
