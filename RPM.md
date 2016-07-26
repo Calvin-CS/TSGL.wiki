@@ -43,6 +43,6 @@ Follow these steps in order to do so:
 
 The TSGL package will be installed on your machine along with a packaged version of GLFW. 
 
-As a result of installing the TSGL package, the generic Makefile for building programs will be located in /home/GENERIC_MAKEFILE/. Copy the Makefile over to your project directory in order to create applications that utilize the TSGL library.
+As a result of installing the TSGL package, the generic Makefile for building programs will be located in ```/home/GENERIC_MAKEFILE/```. Copy the Makefile over to your project directory in order to create applications that utilize the TSGL library.
 
 ***NOTE:*** In order to receive updated TSGL packages from the OBS repo, you will have to repeat step 2. This ensures that the OBS repo appears as updated on your machine. 
