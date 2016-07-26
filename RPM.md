@@ -12,9 +12,11 @@ Follow these steps in order to do so:
 
 1). Add the OBS repo.
 
-    * ```cd``` into the ```/etc/yum.repos.d/``` directory.
-    + Type ```sudo su```.+ Create this file: ```home_TSGL_Maker.repo```.
-    + Using your favorite text editor, add these changes to the ```.repo``` file:
+* ```cd``` into the ```/etc/yum.repos.d/``` directory.
+
+* Type ```sudo su```.+ Create this file: ```home_TSGL_Maker.repo```.
+
+* Using your favorite text editor, add these changes to the ```.repo``` file:
 
 ```
         [home_TSGL_Maker]
@@ -28,11 +30,14 @@ Follow these steps in order to do so:
 ```
 
 2). Clean yum/dnf. 
-	* Type ```sudo dnf clean all``` (or ```sudo yum clean all``` for Fedora versions earlier than 24).
-	* Type ```sudo dnf update``` (or ```sudo yum update``` for Fedora versions earlier than 24).
+
+* Type ```sudo dnf clean all``` (or ```sudo yum clean all``` for Fedora versions earlier than 24).
+
+* Type ```sudo dnf update``` (or ```sudo yum update``` for Fedora versions earlier than 24).
 
 3). Install tsgl.
-	* Type ```sudo dnf install tsgl``` (or ```sudo yum install tsgl``` for Fedora versions earlier than 24). 
+
+* Type ```sudo dnf install tsgl``` (or ```sudo yum install tsgl``` for Fedora versions earlier than 24). 
 
 The TSGL package will be installed on your machine along with a packaged version of GLFW. 
 
