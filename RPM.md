@@ -14,7 +14,9 @@ Follow these steps in order to do so:
 
 * ```cd``` into the ```/etc/yum.repos.d/``` directory.
 
-* Type ```sudo su```.+ Create this file: ```home_TSGL_Maker.repo```.
+* Type ```sudo su```.
+
+* Create this file: ```home_TSGL_Maker.repo```.
 
 * Using your favorite text editor, add these changes to the ```.repo``` file:
 
