@@ -216,24 +216,16 @@ You can see why by looking at an old TSGL SPEC file below:
 # specfile for package TSGL
 
 Summary: A Thread-Safe Graphics Library
-
 Name: tsgl
-
-Version: 1.0
-
+Version: 1.1
 Release: 1%{?dist}
-
 Group: Development/Libraries/Other
-
 License: GPLv3
-
 URL:https://github.com/Calvin-CS/TSGL
-
 Source: tsgl-1.1.tar.gz
-
-BuildRequires: glfwTSGL, libX11-devel libXrandr-devel libXinerama-devel libXcursor-devel mesa-libGLU-devel 
-libXmu-devel libXi-devel libGL-devel glew-devel freetype-devel doxygen
-
+#This tag tells rpm which packages need to be on the system to build TSGL (like Build-Depends)
+BuildRequires: glfwTSGL, libX11-devel libXrandr-devel libXinerama-devel libXcursor-devel mesa-libGLU-devel libXmu-devel libXi-devel libGL-devel glew-devel freetype-devel doxygen
+#This tag tells rpm which packages need to be on the system (like Depends)
 Requires: glfwTSGL, freetype, glew
 
 #https://fedoraproject.org/wiki/Packaging:Debuginfo#Useless_or_incomplete_debuginfo_packages_due_to_other_reasons
@@ -242,19 +234,6 @@ Requires: glfwTSGL, freetype, glew
 
 %description
 A Thread-Safe Graphics Library which draws 2D graphics in parallel.
-
-#This is the preinstall step.
-#Check the OpenGL version.
-%pre
-if [ $1 -gt 1 ] ; then
-	GLVersInfo=$(glxinfo | grep OpenGL)
-	GLVersString=$(echo "$GLVersInfo" | grep "Open GL version string: ")
-	GLVersNum=$(echo "GLVersString" | sed 's/[^0-9.]*\([0-9.]*\).*/\1/')
-	if [ "$GLVersNum" \< "3.2" ] ; then
-		exit 1
-	fi
-	exit 0
-fi
 
 #This is the preparation step.
 #Simply use the setup macro. 
@@ -274,11 +253,11 @@ make
 %install
 mkdir -p $RPM_BUILD_ROOT/usr/lib64
 mkdir -p $RPM_BUILD_ROOT/usr/include/TSGL
-mkdir -p $RPM_BUILD_ROOT/home/GENERIC_MAKEFILE
+mkdir -p $RPM_BUILD_ROOT/usr/include/TSGL_GENERIC_MAKEFILE
 
 install -m 0644 lib/libtsgl.a $RPM_BUILD_ROOT/usr/lib64/ 
 install -m 0755 lib/libtsgl.so $RPM_BUILD_ROOT/usr/lib64/
-install -m 0777 genericMakefile/Makefile $RPM_BUILD_ROOT/home/GENERIC_MAKEFILE/
+install -m 0777 genericMakefile/Makefile $RPM_BUILD_ROOT/usr/include/TSGL_GENERIC_MAKEFILE/
 install -t $RPM_BUILD_ROOT/usr/include/TSGL src/TSGL/*.h
 
 #This is the postinstall step.
@@ -289,10 +268,8 @@ exit 0
 
 #This is the postuninstall step. 
 #Remove the symlink created in the postinstall step.
-#Also, remove the GENERIC_MAKEFILE directory.
 %postun
 unlink /usr/lib64/libGL.so
-rm -rf /home/GENERIC_MAKEFILE
 exit 0
 
 #These files belong to the tsgl package.
@@ -301,8 +278,9 @@ exit 0
 %license license
 /usr/lib64/*
 /usr/include/*
-/home/GENERIC_MAKEFILE/*
 
+#https://docs.fedoraproject.org/en-US/Fedora_Draft_Documentation/0.1/html/Packagers_Guide/sect-Packagers_Guide-Creating_a_Basic_Spec_File.html
+# * date Packager's Name <packager's-email> version-revision
 # - Summary of changes
 %changelog
 * Wed Jul 6 2016 Chris Dilley <codemonkey941@gmail.com> 1.0-1
@@ -316,9 +294,9 @@ As you can see, we have the 7 sections, but we also have a lot more than that.
 
 Here's the extra stuff that we have:
 
-* ```%pre```, ```%post```, ```%postun```.
+* ```%post```, ```%postun```.
 
-	+ These are scriplets which are run before and after installing the TSGL package, as well as after removing the TSGL package. The ```%pre``` scriptlet checks the OpenGL version, while the ```%post``` scriplet makes a symlink to the correct OpenGL library (if one doesn't already exist). The ```%postun``` scriplet removes the symlink and the generic Makefile directory. Each scriplet *MUST* exit with 0 (to show that it executed successfully).
+	+ These are scriplets which are run before and after installing the TSGL package, as well as after removing the TSGL package. The ```%post``` scriplet makes a symlink to the correct OpenGL library (if one doesn't already exist). The ```%postun``` scriplet removes the symlink and the generic Makefile directory. Each scriplet *MUST* exit with 0 (to show that it executed successfully).
 
 * ```%install``` section.
 
