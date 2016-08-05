@@ -4,7 +4,7 @@ As of Summer 2016, we now have a Mac OS X Installer which greatly simplifies the
 
 We wrapped it up in a ```.dmg``` file, which is located in the GitHub repo. 
 
-You can download that file [ 
+You can download that file here[https://github.com/Calvin-CS/TSGL/blob/master/MacBinInstaller/TSGL.dmg].
 
 Once you have downloaded that file, follow these instructions:
 
