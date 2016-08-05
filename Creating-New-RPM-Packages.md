@@ -1,7 +1,7 @@
 ***WORK IN PROGRESS!!!***
 
 ---------------------------------------------------------------------------
-| CREATING NEW RPM PACKAGES FOR RED HAT (FEDORA) (Last updated: 07/20/16) |
+| CREATING NEW RPM PACKAGES FOR RED HAT (FEDORA) (Last updated: 08/05/16) |
 ---------------------------------------------------------------------------
 
 ***NOTE:*** This document guides you in the process of creating RPM packages by hand. The package creation process has already been automated, so you do not need to follow this document if the automation process is working fine. If, however, the automation process has failed and you need to make an RPM package by hand, please continue to read the document. ***DO NOT ATTEMPT TO CREATE AN RPM PACKAGE BY HAND IF THE AUTOMATION PROCESS IS STILL FUNCTIONAL!!!***
@@ -324,7 +324,7 @@ Here's the extra stuff that we have:
 
 	+ We have a make install section in our master Makefile for the TSGL library, but we ran into some problems when attempting to use it for the %install section. (In particular, "permission denied" problems). So, we decided to install each file manually. 
 
-	+ We had to create ```/usr/lib64```, ```/usr/include```, and ```home/GENERIC_MAKEFILE``` directories whenever we simulated a build of the package. This is because they are not there by default whenever you simulate a build. You must include ```$RPM_BUILD_ROOT``` in the directory path. See http://stackoverflow.com/questions/8084796/what-actually-is-rpm-build-root for reasons why.
+	+ We had to create ```/usr/lib64```, ```/usr/include```, and ```/usr/include/TSGL_GENERIC_MAKEFILE``` directories whenever we simulated a build of the package. This is because they are not there by default whenever you simulate a build. You must include ```$RPM_BUILD_ROOT``` in the directory path. See http://stackoverflow.com/questions/8084796/what-actually-is-rpm-build-root for reasons why.
 
 * ```%global debug_package %{nil}```
 
@@ -342,7 +342,7 @@ If anything needs changing, please make your changes to this version of the SPEC
 
 That includes new library dependencies that have not been added, new version number, etc.
 
-Save your changes in a file named ```tsgl.spec```, and place that file in the SPECS directory inside of the ```rpmbuild``` directory. 
+Save your changes in a file named ```tsgl.spec```, and place that file in the ```SPECS directory``` inside of the ```rpmbuild``` directory. 
 
 That concludes this section!
 
