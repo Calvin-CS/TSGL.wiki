@@ -4,7 +4,7 @@
 | CREATING NEW RPM PACKAGES FOR RED HAT (FEDORA) (Last updated: 07/20/16) |
 ---------------------------------------------------------------------------
 
-***NOTE:*** This document guides you in the process of creating RPM packages by hand. The package creation process has already been automated, so you do not need to follow this document if the automation process is working fine. If, however, the automation process has failed and you need to make an RPM package by hand, please continue to read the document. DO NOT ATTEMPT TO CREATE AN RPM PACKAGE BY HAND IF THE AUTOMATION PROCESS IS STILL FUNCTIONAL!!!
+***NOTE:*** This document guides you in the process of creating RPM packages by hand. The package creation process has already been automated, so you do not need to follow this document if the automation process is working fine. If, however, the automation process has failed and you need to make an RPM package by hand, please continue to read the document. ***DO NOT ATTEMPT TO CREATE AN RPM PACKAGE BY HAND IF THE AUTOMATION PROCESS IS STILL FUNCTIONAL!!!***
 
 ***NOTE:*** This document attempts to guide you in the process of RPM package creation. Given that, package creation can be a long and complex process. If there's something that we missed, or perhaps have misleading information, please edit this page accordingly!
 
@@ -32,25 +32,33 @@ Okay, first we need to set you up so that you can build and test RPM packages.
 
 Open up a terminal, and type the following:
 
+```
+
 sudo dnf install fedora-packager rpmdevtools
 
-(For Fedora 23 and lower, use yum instead of dnf). 
+```
 
-This should set you up with the necessary tools. Once they are all installed, make sure that you are in your home/ directory. Then, type:
+(For Fedora 23 and lower, use ```yum``` instead of ```dnf```). 
+
+This should set you up with the necessary tools. Once they are all installed, make sure that you are in your home directory. Then, type:
 
 ```
     rpmdev-setuptree
 
 ```
-(If you get a permission denied error, use sudo).
+(If you get a permission denied error, use ```sudo```).
 
-What this command does is setup all of the directories that will be used as we create RPM packages. If you do a quick 'ls', you will see that a new directory named "rpmbuild" has been created. cd into it, and do a quick 'ls'. You should see the following directories:
+What this command does is setup all of the directories that will be used as we create RPM packages. If you do a quick ```ls```, you will see that a new directory named ```rpmbuild``` has been created. ```cd``` into it, and do a quick ```ls```. You should see the following directories:
 
-BUILD - where your application/library is unpacked and compiled. 
-RPMS - where the binary RPMS are located (what gets installed on a user's machine).
-SOURCES - where the source code for the application/library should be when you create an RPM (e.g. the upstream tarball, patch files, etc).
-SPECS - where SPEC files should go (more on those later).
-SRPMS - where the source RPMS are located (sRPMs are files that contain the upstream tarball and patch files for your application/library). 
+```BUILD``` - where your application/library is unpacked and compiled. 
+
+```RPMS``` - where the binary RPMS are located (what gets installed on a user's machine).
+
+```SOURCES``` - where the source code for the application/library should be when you create an RPM (e.g. the upstream tarball, patch files, etc).
+
+```SPECS``` - where SPEC files should go (more on those later).
+
+```SRPMS``` - where the source RPMS are located (sRPMs are files that contain the upstream tarball and patch files for your application/library). 
 
 Each one of these directories will be utilized in the creation of RPM packages. 
 
@@ -309,17 +317,23 @@ As you can see, we have the 7 sections, but we also have a lot more than that.
 Here's the extra stuff that we have:
 
 * ```%pre```, ```%post```, ```%postun```.
+
 	+ These are scriplets which are run before and after installing the TSGL package, as well as after removing the TSGL package. The ```%pre``` scriptlet checks the OpenGL version, while the ```%post``` scriplet makes a symlink to the correct OpenGL library (if one doesn't already exist). The ```%postun``` scriplet removes the symlink and the generic Makefile directory. Each scriplet *MUST* exit with 0 (to show that it executed successfully).
 
 * ```%install``` section.
+
 	+ We have a make install section in our master Makefile for the TSGL library, but we ran into some problems when attempting to use it for the %install section. (In particular, "permission denied" problems). So, we decided to install each file manually. 
+
 	+ We had to create ```/usr/lib64```, ```/usr/include```, and ```home/GENERIC_MAKEFILE``` directories whenever we simulated a build of the package. This is because they are not there by default whenever you simulate a build. You must include ```$RPM_BUILD_ROOT``` in the directory path. See http://stackoverflow.com/questions/8084796/what-actually-is-rpm-build-root for reasons why.
 
 * ```%global debug_package %{nil}```
+
 	+ Whenever an RPM package is created, debuginfo packages are also created (see https://fedoraproject.org/wiki/Packaging:Debuginfo#Useless_or_incomplete_debuginfo_packages_due_to_other_reasons). We do NOT need those for TSGL, and so as a result, they are not built. This causes errors in the build process, and so we needed to define a global macro which told our build repos to not make debuginfo packages.  
 
 * ```%files``` section
+
 	+ The ```%license``` macro specifies the license for the software and separates it from documentation files. See https://fedoraproject.org/wiki/Changes/Use_license_macro_in_RPMs_for_packages_in_Cloud_Image
+
 	+ The ```*``` after the directories says that whatever the binary package put into those directories belongs to it. This is an easy way to specify what files belong to the binary package without having to know what files are installed by it.
 
 This makes the TSGL SPEC file a bit more complicated than your run of the mill SPEC file. 
@@ -328,7 +342,7 @@ If anything needs changing, please make your changes to this version of the SPEC
 
 That includes new library dependencies that have not been added, new version number, etc.
 
-Save your changes in a file named "tsgl.spec", and place that file in the SPECS directory inside of the rpmbuild/ directory. 
+Save your changes in a file named ```tsgl.spec```, and place that file in the SPECS directory inside of the ```rpmbuild``` directory. 
 
 That concludes this section!
 
@@ -372,7 +386,7 @@ If you've already done this, and have an edited version of the code, use that.
 
 Make sure that you know the version number associated with it. This is usually found in the SPEC file, so whatever version you put in the SPEC file, make sure that that's the version you use!
 
-Now, create a directory named "tsgl-<version-number>", replacing <version-number> with the version number that TSGL is currently. 
+Now, create a directory named ```tsgl-<version-number>```, replacing ```<version-number>``` with the version number that TSGL is currently. 
 
 Copy all files from your TSGL source code directory over to th. 
 
@@ -385,11 +399,11 @@ After that, type:
 ```
 This will create your upstream tarball. 
 
-Usually, upstream tarballs go into the SOURCE directory that's in your rpmbuild directory. Place the newly created upstream tarball inside of that directory. 
+Usually, upstream tarballs go into the ```SOURCE``` directory that's in your ```rpmbuild``` directory. Place the newly created upstream tarball inside of that directory. 
 
 Now, the moment of truth.
 
-Go into the SPECS folder, and type this command:
+Go into the ```SPECS``` folder, and type this command:
 
 ```
 	
