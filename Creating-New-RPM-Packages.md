@@ -389,10 +389,9 @@ Go into the ```SPECS``` folder, and type this command:
 
 ```
 
+You should see a bunch of output text. If you see ```exit 0``` at the end of all of that, then the build was successful!
 
-
-
-
+The RPM package should be located in ```RPMS``` and the source RPM should be located in ```SRPMS```.
 
 That concludes the building of RPM packages!
 
@@ -400,7 +399,7 @@ That concludes the building of RPM packages!
 | MISC |
 --------
 
-If you need anymore help, or something is unclear, please see these links: 
+If you need anymore help, or something is unclear, or you have run across an error, please see these links: 
 
 https://fedoraproject.org/wiki/How_to_create_an_RPM_package#Getting_ready_to_package_a_particular_program
 
