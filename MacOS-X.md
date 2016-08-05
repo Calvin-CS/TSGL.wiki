@@ -15,4 +15,4 @@ Once you have downloaded that file, follow these instructions:
 3). Open up the volume, and you should see a ```.pkg``` file named ```InstallTSGL```. 
     Double-click on that file.
 
-4). Read the README.txt file, follow the installation process, and TSGL should be installed on your Mac!
+4). Read the ```README.txt``` file, follow the installation process, and TSGL should be installed on your Mac!
