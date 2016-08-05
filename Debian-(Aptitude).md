@@ -10,9 +10,7 @@ If you have one of those distros, you can use apt-get to install the TSGL librar
 
 Follow these steps in order to get TSGL on your machine:
 
-1). Type ```sudo add-apt-repository ppa:tsgl-test/tsgl-dev```.
-
-    * When prompted, hit ```ENTER```.
+1). Type ```sudo add-apt-repository ppa:tsgl-test/tsgl-dev```. When prompted, hit ```ENTER```.
 
 2). Type ```sudo apt-get update```. 
 
