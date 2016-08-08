@@ -15,8 +15,8 @@ However, the three main dependencies are:
 * [GLEW](https://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip)
 
 These, along with the other dependencies (doxygen, development header files, ...), are installed along with TSGL regardless of which method you choose. 
- 
-When installing TSGL using a binary package, the following is true:
+
+When installing TSGL using a binary package on Linux & Fedora, the following is true:
 
 * Debian/Ubuntu:
 
@@ -26,7 +26,7 @@ When installing TSGL using a binary package, the following is true:
     
     * A packaged version of the GLFW library is installed along with the TSGL Debian packages. This resolves the GLFW dependency. 
     
-    * An OpenGL version check occurs before the packages are installed in order to see if the version is sufficient (>= 3.0). If the version is not sufficient, the packages will not be installed. Should this happen, you can update your graphics drivers by typing the following command: ```sudo ubuntu-drivers autoinstall```. If that does not work, there are plenty of online tutorials which should help you. 
+    * Please be sure to have at least OpenGL 3.0 or greater on your machine. You can update your graphics drivers by typing the following command: ```sudo ubuntu-drivers autoinstall```. If that does not work, there are plenty of online tutorials which should help you. 
 
 * Fedora/RPM:
     
@@ -36,27 +36,21 @@ When installing TSGL using a binary package, the following is true:
     
     * A packaged version of the GLFW library (named glfwTSGL) is also installed along with TSGL. This resolves the GLFW dependency. 
 
-    * As with the Debian packages, an OpenGL version check occurs before the RPM package is installed. If the version is less than 3.0, the package is not installed. Should this happen, there are many online tutorials which will help you to update your graphics drivers (and the OpenGL version). 
-
-As for installing from source, the following is true:
-
-* Debian/Ubuntu:
-
-    * 
-
-* Fedora/RPM:
-
-    * 
+    * As with the Debian packages, please be sure to have at least OpenGL 3.0 or greater on your machine!
 
 ###Install TSGL From Binary Package
 Please see the respective page for you OS:
 
 * Linux 
     + [Debian/Ubuntu](https://github.com/Calvin-CS/TSGL/wiki/Debian-%28Aptitude%29)
+
     + [Fedora/RPM](https://github.com/Calvin-CS/TSGL/wiki/RPM)
 
 * MacOS X
     + [MacOS X](https://github.com/Calvin-CS/TSGL/wiki/MacOS-X)
+
+* [Windows](
+
 
 ###Install TSGL From Source
 
