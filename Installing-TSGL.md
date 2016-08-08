@@ -65,8 +65,8 @@ Use the appropriate script for your OS:
 * Linux
     + Ubuntu: [install-ubuntu.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-ubuntu.sh)
 
-    + Fedora:
+    + Fedora: [install-fedora.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-fedora.sh)
 
-    + CentOS:
+    + CentOS: [install-centos.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-centos.sh)
 
 * MacOS:
