@@ -63,7 +63,7 @@ Please see the respective page for you OS:
 Use the appropriate script for your OS:
 
 * Linux
-    + Ubuntu:
+    + Ubuntu: [install-ubuntu.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-ubuntu.sh)
 
     + Fedora:
 
