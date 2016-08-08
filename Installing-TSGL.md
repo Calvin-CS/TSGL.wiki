@@ -59,3 +59,14 @@ Please see the respective page for you OS:
     + [MacOS X](https://github.com/Calvin-CS/TSGL/wiki/MacOS-X)
 
 ###Install TSGL From Source
+
+Use the appropriate script for your OS:
+
+* Linux
+    + Ubuntu:
+
+    + Fedora:
+
+    + CentOS:
+
+* MacOS:
