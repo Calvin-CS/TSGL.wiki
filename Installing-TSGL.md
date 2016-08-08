@@ -21,7 +21,7 @@ However, the three main dependencies are:
 
 These, along with the other dependencies (doxygen, development header files, ...), are installed along with TSGL regardless of which method you choose. 
 
-When installing TSGL using a binary package on Linux & Fedora, the following is true:
+When installing TSGL using a binary package on Ubuntu & Fedora, the following is true:
 
 * Debian/Ubuntu:
 
