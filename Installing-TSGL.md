@@ -19,29 +19,29 @@ However, the three main dependencies are:
 
 * [GLEW](https://downloads.sourceforge.net/project/glew/glew/1.12.0/glew-1.12.0.zip)
 
-These, along with the other dependencies (doxygen, development header files, ...), are installed along with TSGL regardless of which method you choose. 
+These, along with the other dependencies (```doxygen```, development header files, ...), are installed along with TSGL regardless of which method you choose. 
 
 When installing TSGL using a binary package on Ubuntu & Fedora, the following is true:
 
 * Debian/Ubuntu:
 
-    * The Debian packages install libfreetype6 and libfreetype6-dev. This resolves the FreeType dependency.
+    * The Debian packages install ```libfreetype6``` and ```libfreetype6-dev```. This resolves the FreeType dependency.
 
-    * The Debian packages install libglew-dev. This resolves the GLEW dependency.
+    * The Debian packages install ```libglew-dev```. This resolves the GLEW dependency.
     
-    * A packaged version of the GLFW library is installed along with the TSGL Debian packages. This resolves the GLFW dependency. 
+    * A packaged version of the ```GLFW``` library is installed along with the TSGL Debian packages. This resolves the GLFW dependency. 
     
-    * Please be sure to have at least OpenGL 3.0 or greater on your machine. You can update your graphics drivers by typing the following command: ```sudo ubuntu-drivers autoinstall```. If that does not work, there are plenty of online tutorials which should help you. 
+    * Please be sure to have ***at least OpenGL 3.0 or greater*** on your machine. You can update your graphics drivers by typing the following command: ```sudo ubuntu-drivers autoinstall```. If that does not work, there are plenty of online tutorials which should help you. 
 
 * Fedora/RPM:
     
-    * The RPM package installs freetype and freetype-devel. This resolves the FreeType dependency.
+    * The RPM package installs ```freetype``` and ```freetype-devel```. This resolves the FreeType dependency.
     
-    * The RPM package installs glew and glew-devel. This resolves the GLEW dependency.
+    * The RPM package installs ```glew``` and ```glew-devel```. This resolves the GLEW dependency.
     
-    * A packaged version of the GLFW library (named glfwTSGL) is also installed along with TSGL. This resolves the GLFW dependency. 
+    * A packaged version of the ```GLFW``` library (named ```glfwTSGL```) is also installed along with TSGL. This resolves the GLFW dependency. 
 
-    * As with the Debian packages, please be sure to have at least OpenGL 3.0 or greater on your machine!
+    * As with the Debian packages, please be sure to have ***at least OpenGL 3.0 or greater*** on your machine!
 
 ###Install TSGL From Binary Package
 Please see the respective page for you OS:
