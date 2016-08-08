@@ -69,4 +69,4 @@ Use the appropriate script for your OS:
 
     + CentOS: [install-centos.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-centos.sh)
 
-* MacOS:
+* MacOS: [install-mac](https://github.com/Calvin-CS/TSGL/blob/master/install-mac)
