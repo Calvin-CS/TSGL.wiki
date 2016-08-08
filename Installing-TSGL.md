@@ -49,8 +49,7 @@ Please see the respective page for you OS:
 * MacOS X
     + [MacOS X](https://github.com/Calvin-CS/TSGL/wiki/MacOS-X)
 
-* [Windows](
-
+* [Windows](https://github.com/Calvin-CS/TSGL/blob/master/readMeWindows.txt)
 
 ###Install TSGL From Source
 
@@ -64,3 +63,5 @@ Use the appropriate script for your OS:
     + CentOS: [install-centos.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-centos.sh)
 
 * MacOS: [install-mac](https://github.com/Calvin-CS/TSGL/blob/master/install-mac)
+
+(There are currently ***NO*** source install scripts for Windows).
