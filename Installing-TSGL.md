@@ -1,5 +1,3 @@
-***WORK IN PROGRESS!!!***
-
 ###Introduction
 
 As of summer 2016, there are two main ways that you can install TSGL: 
@@ -42,6 +40,8 @@ When installing TSGL using a binary package on Ubuntu & Fedora, the following is
     * A packaged version of the ```GLFW``` library (named ```glfwTSGL```) is also installed along with TSGL. This resolves the GLFW dependency. 
 
     * As with the Debian packages, please be sure to have ***at least OpenGL 3.0 or greater*** on your machine!
+
+Given this, let's take a closer look at the ways you can install TSGL.
 
 ###Install TSGL From Binary Package
 Please see the respective page for you OS:
