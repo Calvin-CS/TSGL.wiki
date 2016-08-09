@@ -34,5 +34,6 @@
 * [[Doxygen and Wiki]]
 * [[New Visual Studio Versions]]
 * [[GPG Keys and You]]
+* [[Saving GPG keys]]
 * [[PPA and our TSGL team]]
 * [[Feedback]]
