@@ -64,15 +64,54 @@ Type ```1```, then hit ```ENTER```.
 
 Type ```2048```, and hit ```ENTER```.
     
-4). Type ```0``` for the next prompt, and hit ```ENTER```.
+4). Next prompt:
 
-5). Type ```yes``` for the next prompt, and hit ```ENTER```.
+```
 
-6). Use your name and email for the ```Real Name``` and ```Email``` portion.
+    Please specify how long the key should be valid.
+             0 = key does not expire
+          <n>  = key expires in n days
+          <n>w = key expires in n weeks
+          <n>m = key expires in n months
+          <n>y = key expires in n years
+    Key is valid for? (0) 
+
+```
+
+Type```0```, and hit ```ENTER```.
+Type ```y``` afterwards and hit ```ENTER```.
+
+5). Next prompt:
+
+```
+    You need a user ID to identify your key; the software constructs the user ID
+    from the Real Name, Comment and Email Address in this form:
+        "Heinrich Heine (Der Dichter) <heinrichh@duesseldorf.de>"
     
-7). You will now be asked for a passphrase. Make this something easy for you to remember, but hard for others to guess. Keep this passphrase in mind, because you'll need it whenever you sign Debian packages with this new key.
+    Real name: 
 
-8). Your key will now be generated. 
+```
+
+Use your name and email for the ```Real name:``` and ```Email address:``` portion.
+For the ```Comment:```` part, you can just press ```ENTER```.
+
+Once you have done that, you should be shown this:
+
+```
+
+You selected this USER-ID:
+    "Real name (Comment) <Email address>"
+
+Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? 
+
+```
+
+Make any changes, then type ```O``` to move on.
+
+
+6). You will now be asked for a passphrase. Make this something easy for you to remember, but hard for others to guess. Keep this passphrase in mind, because you'll need it whenever you sign Debian packages with this new key.
+
+7). Your key will now be generated. 
 
 Now that your key is generated, it's time to send it to the Ubuntu keyserver.  
 
@@ -97,7 +136,7 @@ Once you have the ```<key-id>``` copied, type:
 
 (Replacing ```<key-id>``` with the key id that you copied).
 
-After waiting for 10 minutes or so, type:
+Now, type:
 
 ```
 
