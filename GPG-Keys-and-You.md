@@ -17,13 +17,13 @@ Open up a terminal, and let's get started.
 
 	```sudo apt-get install haveged```
 
-    This daemon will help generate random bytes, used in the process of making a GPG key. 
+This daemon will help generate random bytes, used in the process of making a GPG key. 
 
 2). Type:
     
     ```gpg --gen-key```
     
-    You should now have the ```gpg``` program up and running. Something like this will show up:
+You should now have the ```gpg``` program up and running. Something like this will show up:
     
 ```
 
@@ -36,7 +36,7 @@ Open up a terminal, and let's get started.
 
 ```
        
-    Type ```1```, then hit ```ENTER```.
+Type ```1```, then hit ```ENTER```.
 
 3). Next prompt:
     
@@ -47,7 +47,8 @@ Open up a terminal, and let's get started.
     What keysize do you want? (2048)
 
 ```    
-    Type ```2048```, and hit ```ENTER```.
+
+Type ```2048```, and hit ```ENTER```.
     
 4). Type ```0``` for the next prompt, and hit ```ENTER```.
 
