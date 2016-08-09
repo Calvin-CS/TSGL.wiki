@@ -114,7 +114,8 @@ You should see something like this:
 
 ```
 
-The ```*********``` in the ```sub``` line is what you will use as your ```<key-id>``` when signing packages. 
+The ```*********``` in the ```sub``` line is what you will use as your ```<key-id>``` when signing packages.
+You can also use the ```*********``` in the ```pub``` line, but *PLEASE* be consistent!
 
 You should now be ready to sign Debian packages!
 
