@@ -128,3 +128,4 @@ Otherwise, feel free to continue with the [[Creating New Deb Packages]] page.
 
 For more information, please see this [website](http://ubuntuforums.org/showthread.php?t=680292).
 
+***PLEASE*** update this document if you come across new links, or if there's missing/false information.
