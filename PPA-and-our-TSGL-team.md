@@ -36,6 +36,8 @@ In order to sign packages, upload them to PPAs, create your own PPAs, etcetera y
 
 [Follow this process in order to sign the Ubuntu Code of Conduct](https://launchpad.net/codeofconduct).
 
+***NOTE:*** See [[GPG keys and You]] on how to create a GPG key and get its fingerprint for step 1. 
+
 -------------------------------------------
 | Contributing to the TSGL Debian package |
 -------------------------------------------
