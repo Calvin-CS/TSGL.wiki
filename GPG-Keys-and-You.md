@@ -1,5 +1,3 @@
-***WORK IN PROGRESS***
-
 -----------------------------------------------------------------
 | GPG KEYS FOR SIGNING DEBIAN PACKAGES (Last updated: 08/09/16) |
 -----------------------------------------------------------------
@@ -24,7 +22,11 @@ Open up a terminal, and let's get started.
 
 1). Type:
 
-	```sudo apt-get install haveged```
+```
+
+    sudo apt-get install haveged
+
+```
 
 This daemon will help generate random bytes, used in the process of making a GPG key. 
 
