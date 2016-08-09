@@ -121,7 +121,9 @@ You can also use the ```*********``` in the ```pub``` line, but *PLEASE* be cons
 
 You should now be ready to sign Debian packages!
 
-If you haven't already, please see the [[PPA and our TSGL team]] page. 
+If you haven't already, please see the [[PPA and our TSGL team]] page.
+
+You may also want to take a look at the [[Saving GPG keys]] page, if you haven't already.  
 
 Otherwise, feel free to continue with the [[Creating New Deb Packages]] page.
 
