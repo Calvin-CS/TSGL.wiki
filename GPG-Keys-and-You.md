@@ -4,7 +4,9 @@
 | GPG KEYS FOR SIGNING DEBIAN PACKAGES (Last updated: 08/09/16) |
 -----------------------------------------------------------------
 
-As a security measure, Launchpad has you sign Debian packages with a GPG key. 
+After a Debian packages has been created, it must be signed with a GPG key. 
+
+This is a security measure; Launchpad has you sign Debian packages with a GPG key. 
 
 Think of this as a stamp of approval that says, "this package does not contain malware". 
 
@@ -24,9 +26,13 @@ Open up a terminal, and let's get started.
 This daemon will help generate random bytes, used in the process of making a GPG key. 
 
 2). Type:
-    
-    ```gpg --gen-key```
-    
+
+```
+
+   gpg --gen-key
+  
+```
+  
 You should now have the ```gpg``` program up and running. Something like this will show up:
     
 ```
@@ -58,7 +64,7 @@ Type ```2048```, and hit ```ENTER```.
 
 5). Type ```yes``` for the next prompt, and hit ```ENTER```.
 
-6). Use your name and email for the Real Name and Email portion.
+6). Use your name and email for the ```Real Name``` and ```Email``` portion.
     
 7). You will now be asked for a passphrase. Make this something easy for you to remember, but hard for others to guess. Keep this passphrase in mind, because you'll need it whenever you sign Debian packages with this new key.
 
@@ -70,10 +76,10 @@ First, copy the ```<key-id>``` part of the text that was generated after your ke
 
 ```
 
-gpg: key <key-id> marked as ultimately trusted.
-public and secret key created and signed. 
+    gpg: key <key-id> marked as ultimately trusted.
+    public and secret key created and signed. 
 
-(more stuff here...)
+    (more stuff here...)
 
 ```
 
@@ -81,13 +87,37 @@ Once you have the ```<key-id>``` copied, type:
 
 ```
 
-gpg --send-keys --keyserver keyserver.ubuntu.com <key-id>
+    gpg --send-keys --keyserver keyserver.ubuntu.com <key-id>
 
 ```
 
 (Replacing ```<key-id>``` with the key id that you copied).
 
-Wait 10 minutes or so, then go to the URL that's in the "InfoForPPA.txt" file. 
+After waiting for 10 minutes or so, type:
+
+```
+
+    gpg --list-keys
+
+```
+
+You should see something like this:
+
+```
+
+    pub   #####/******** 2016-06-20
+    uid                  Real Name <Email@Email.com>
+    sub   #####/******** 2016-06-20
+
+```
+
+The ```*********``` in the ```sub``` line is what you will use as your ```<key-id>``` when signing packages. 
+
+You should now be ready to sign Debian packages!
+
+If you haven't already, please see the [[PPA and our TSGL team]] page. 
+
+Otherwise, feel free to continue with the [[Creating New Deb Packages]] page.
 
 --------
 | MISC |
