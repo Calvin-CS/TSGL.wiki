@@ -1,5 +1,9 @@
 ***WORK IN PROGRESS***
 
+-----------------------------------------------------------------
+| GPG KEYS FOR SIGNING DEBIAN PACKAGES (Last updated: 08/09/16) |
+-----------------------------------------------------------------
+
 As a security measure, Launchpad has you sign Debian packages with a GPG key. 
 
 Think of this as a stamp of approval that says, "this package does not contain malware". 
