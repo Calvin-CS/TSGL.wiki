@@ -119,6 +119,26 @@ You should see something like this:
 The ```*********``` in the ```sub``` line is what you will use as your ```<key-id>``` when signing packages.
 You can also use the ```*********``` in the ```pub``` line, but *PLEASE* be consistent!
 
+To get the GPG key fingerprint (which is what you'll need if you haven't seen our [[PPA and our TSGL team]] page!), type:
+
+```
+
+    gpg --fingerprint
+
+```
+
+You should see something like this:
+
+```
+
+    pub   #####/******** 2016-06-02
+          Key fingerprint = **** **** **** **** ****  **** **** **** **** ****
+    uid                  Real Name <Email@Email.com>
+    sub   #####/******** 2016-06-02
+
+```
+The ```Key fingerprint = **** **** **** **** ****  **** **** **** **** **** ``` is your fingerprint. 
+
 You should now be ready to sign Debian packages!
 
 If you haven't already, please see the [[PPA and our TSGL team]] page.
