@@ -4,7 +4,10 @@
 | GPG KEYS FOR SIGNING DEBIAN PACKAGES (Last updated: 08/09/16) |
 -----------------------------------------------------------------
 
-After a Debian packages has been created, it must be signed with a GPG key. 
+***NOTE:***
+
+Before you can begin the process of creating a Debian package, you *NEED* to have a GPG key. 
+This is so that you can sign Debian packages and upload them to our PPA (see [[PPA and our TSGL team]]).
 
 This is a security measure; Launchpad has you sign Debian packages with a GPG key. 
 
