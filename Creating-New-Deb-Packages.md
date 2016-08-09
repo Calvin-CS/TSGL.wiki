@@ -6,8 +6,8 @@
 
 ***NOTE:*** *Before* reading this page, please make sure that you have read the following pages:
     
-    * GPG Keys and you
-    * PPA and our TSGL team
+* [[GPG Keys and You]]
+* [[PPA and our TSGL team]]
 
 (Example of making the same package for a different distro:  tsgl (1.1-1~<distro-name>) <distro-name>
 
