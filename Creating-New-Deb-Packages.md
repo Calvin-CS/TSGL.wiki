@@ -1,8 +1,13 @@
 ***WORK IN PROGRESS!!!***
 
 ------------------------------------------------------------------------------
-| HOW TO CREATE NEW TSGL DEBIAN PACKAGES FOR UBUNTU (Last updated: 07/21/16) |
+| HOW TO CREATE NEW TSGL DEBIAN PACKAGES FOR UBUNTU (Last updated: 08/09/16) |
 ------------------------------------------------------------------------------
+
+***NOTE:*** *Before* reading this page, please make sure that you have read the following pages:
+    
+    * GPG Keys and you
+    * PPA and our TSGL team
 
 (Example of making the same package for a different distro:  tsgl (1.1-1~<distro-name>) <distro-name>
 
@@ -37,7 +42,7 @@ There are three components to a Debian package:
 
 1). Upstream tarball - the original source code for the library/application. This comes from developers "upstream", which means that they are the original authors of the code.
 
-2). Source package - has all of the necessary files needed to compile/build the software. Includes: the upstream tarball with .tar.gz ending, a description file (.dsc), and a tarball with any changes made to the upstream source code and all files created for the debian package (usually has a .debian.tar.gz or .diff.gz ending). 
+2). Source package - has all of the necessary files needed to compile/build the software. Includes: the upstream tarball with ```.tar.gz``` ending, a description file (```.dsc```), and a tarball with any changes made to the upstream source code and all files created for the Debian package (usually has a ```.debian.tar.gz``` or ```.diff.gz``` ending). 
 
 3). Binary packages - what actually get installed on a user's system. 
 
@@ -70,7 +75,7 @@ Okay, now we'll create the actual upstream tarball.
 
 1). Open up a terminal, and go to the place where the ```tsgl-<version-number>``` folder is located.
 
-2). Type
+2). Type:
 
 ```
 	
@@ -334,13 +339,13 @@ In our case, we need to put the ```libtsgl.so``` and ```libtsgl.a``` files into 
 
 
 
------------------
-| source/format |
------------------
+----------------------------
+| ```source/format``` file |
+----------------------------
 
--------------
-| copyright |
--------------
+------------------------
+| ```copyright``` file |
+------------------------
 
 This file is used to store licensing information and legal stuff associated with your software.
 
@@ -354,11 +359,13 @@ In the case of TSGL, we use the GPL v3 license.
 
 This is located in the TSGL main folder, in a file called, "license".
 
-Simply open that file up, copy the contents, and paste them into the copyright file. 
+Simply open that file up, copy the contents, and paste them into the ```copyright``` file. 
 
-------------
-| postinst |
-------------
+Save the changes and close the file.
+
+-----------------------
+| ```postinst``` file |
+-----------------------
 
 This file is usually a shell/bash script that is executed ***after*** the installation of the package.
 
@@ -380,7 +387,8 @@ You'll also have to sign the package (so Debian knows that you made the package)
 
 How do we do all that? 
 
-```debuild```.
+```debuild```
+
 
 ```debuild``` creates our Debian package and files needed in order to upload said package. 
 
