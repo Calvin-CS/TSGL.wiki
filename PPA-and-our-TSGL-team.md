@@ -47,7 +47,7 @@ In order to sign packages, upload them to PPAs, create your own PPAs, etcetera y
 
 ```
 
-And you've followed the process as outlined in [[GPG key and You]], wait 10 minutes for your key to get into the Ubuntu keyserver. 
+And you've followed the process as outlined in [[GPG keys and You]], wait 10 minutes for your key to get into the Ubuntu keyserver. 
 
 -------------------------------------------
 | Contributing to the TSGL Debian package |
