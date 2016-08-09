@@ -49,6 +49,55 @@ In order to sign packages, upload them to PPAs, create your own PPAs, etcetera y
 
 And you've followed the process as outlined in [[GPG keys and You]], wait 10 minutes for your key to get into the Ubuntu keyserver. 
 
+***NOTE:*** After you import your GPG key, you will be sent an email in order to validate the key. 
+
+The contents will look something like:
+
+```
+
+-----BEGIN PGP MESSAGE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+<Encrypted message here>
+
+-----END PGP MESSAGE-----
+
+```
+
+You will have to decode that message in order to validate your key.
+
+To do so easily, copy the encrypted message (from ```-----BEGIN PGP MESSAGE-----``` to ```-----END PGP MESSAGE-----``` (***including those two lines***) ), open up a text editor, and paste the message into a text file. Save the file as ```encKey.txt```, and open up a terminal.
+
+Go to the spot where you have ```encKey.txt```, and type the following command:
+
+```
+
+    gpg -d encKey.txt
+
+```
+
+You will be prompted for the passphrase associated with your GPG key. 
+
+After you type your password in, you should see the decrypted message in your terminal. In particular, something like this at the end:
+
+```
+
+    Please go here to finish adding the key to your Launchpad account:
+
+    <URL-link>
+
+```
+
+Copy the <URL-link> and paste it into a web browser. You should be taken to a page which says that you'd like to confirm your GPG key. Click "Continue", and you should be taken back to your profile page with a notification that says:
+
+```
+
+    The key #####/******** was successfully validated.
+
+```
+
+Congrats! You validated your GPG key and completed step 1. 
+
 -------------------------------------------
 | Contributing to the TSGL Debian package |
 -------------------------------------------
