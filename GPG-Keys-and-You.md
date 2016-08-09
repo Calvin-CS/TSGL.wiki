@@ -4,7 +4,7 @@
 | GPG KEYS FOR SIGNING DEBIAN PACKAGES (Last updated: 08/09/16) |
 -----------------------------------------------------------------
 
-***NOTE:***
+***NOTE:*** This document attempts to guide you in the process of creating a GPG key. If there's something that we have missed, or perhaps have misleading information, please edit this page accordingly!
 
 Before you can begin the process of creating a Debian package, you *NEED* to have a GPG key. 
 This is so that you can sign Debian packages and upload them to our PPA (see [[PPA and our TSGL team]]).
@@ -127,3 +127,4 @@ Otherwise, feel free to continue with the [[Creating New Deb Packages]] page.
 --------
 
 For more information, please see this [website](http://ubuntuforums.org/showthread.php?t=680292).
+
