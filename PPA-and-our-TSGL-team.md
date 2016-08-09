@@ -41,5 +41,7 @@ In order to sign packages, upload them to PPAs, create your own PPAs, etcetera y
 -------------------------------------------
 | Contributing to the TSGL Debian package |
 -------------------------------------------
+Now that you've created a Launchpad account and have signed the Ubuntu Code of Conduct, it's time to be added to our team. 
+
 
  
