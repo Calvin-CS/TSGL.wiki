@@ -85,4 +85,8 @@ gpg --send-keys --keyserver keyserver.ubuntu.com <key-id>
 
 Wait 10 minutes or so, then go to the URL that's in the "InfoForPPA.txt" file. 
 
-http://ubuntuforums.org/showthread.php?t=680292
+--------
+| MISC |
+--------
+
+For more information, please see this [[website]](http://ubuntuforums.org/showthread.php?t=680292).
