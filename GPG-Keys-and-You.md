@@ -57,9 +57,8 @@ Type ```1```, then hit ```ENTER```.
     
 ```
 
-    DSA keypair will have 1024 bits.
-    ELG-E keys may be between 1024 and 4096 bits long.
-    What keysize do you want? (2048)
+    RSA keys may be between 1024 and 4096 bits long.
+    What keysize do you want? (2048) 
 
 ```    
 
