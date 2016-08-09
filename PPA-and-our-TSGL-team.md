@@ -37,6 +37,15 @@ In order to sign packages, upload them to PPAs, create your own PPAs, etcetera y
 [Follow this process in order to sign the Ubuntu Code of Conduct](https://launchpad.net/codeofconduct).
 
 ***NOTE:*** See [[GPG keys and You]] on how to create a GPG key and get its fingerprint for step 1. 
+***NOTE:*** If you see something like this when you try to import your GPG key using its fingerprint:
+
+```
+
+ Launchpad could not import your OpenPGP key
+ Did you enter your complete fingerprint correctly? (Help with fingerprints)
+ Is your key in the Ubuntu keyserver yet? You may have to wait between ten minutes (if you pushed directly to the Ubuntu key server) and one hour (if you pushed your key to another server). (Help with publishing keys)
+
+```
 
 -------------------------------------------
 | Contributing to the TSGL Debian package |
