@@ -16,7 +16,7 @@ You will, however, need a Launchpad account in order to be added to our team.
 | Launchpad account |
 ---------------------
 
-***NOTE:*** If you have already created a Launchpad account, feel free to skip this section.
+***NOTE:*** If you have already created a Launchpad account, feel free to skip this section and move onto the next.
 
 Follow the process as described [here](https://login.launchpad.net/+new_account) in order to create an account.
 
