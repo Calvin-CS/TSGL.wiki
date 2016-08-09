@@ -387,10 +387,9 @@ You'll also have to sign the package (so Debian knows that you made the package)
 
 How do we do all that? 
 
-```debuild```
+With the ```debuild``` command.
 
-
-```debuild``` creates our Debian package and files needed in order to upload said package. 
+The ```debuild``` command creates our Debian package and files needed in order to upload said package. 
 
 Simply type this command either inside of the ```debian``` directory or ```tsgl-<version-number>``` directory:
 
