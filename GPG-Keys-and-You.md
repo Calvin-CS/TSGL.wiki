@@ -89,4 +89,4 @@ Wait 10 minutes or so, then go to the URL that's in the "InfoForPPA.txt" file.
 | MISC |
 --------
 
-For more information, please see this [[website]](http://ubuntuforums.org/showthread.php?t=680292).
+For more information, please see this [website](http://ubuntuforums.org/showthread.php?t=680292).
