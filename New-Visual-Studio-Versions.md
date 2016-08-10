@@ -323,49 +323,64 @@ When you get to those tests, just add those ```.h``` and ```.cpp``` files as you
 (```Right-click on the project -> Add -> Existing Item```, then add the files.)
 
 
+Once you have all the tests added, then you are finished!
 
+----------------
+| Finishing up |
+----------------
 
+1). Create a new ```winVS****``` folder (replacing ```****``` with the VS version number) inside of the cloned TSGL workspace folder.
 
+2). Move the ```vs****``` folder into the ```winVS****``` folder.
 
-Create a new winVS**** folder inside of the cloned TSGL workspace folder.
+3). Delete the ```include``` and ```lib``` folders.
 
-Move the vs2015 folder into that folder.
+4). Move the ```Debug``` folder into the ```winVS****``` folder (the one inside of the cloned TSGL workspace folder).
 
-Delete the include and lib folders.
+5). Move the ```tsgl``` solution and ```tsgl``` project files into the ```winVS****``` folder.
 
-Move the Debug folder into the winVS**** folder (the one inside of the cloned TSGL workspace folder).
+6). Move the ```testProperties``` sheet into the ```winVS****``` folder.
 
-Move the tsgl solution and tsgl project files into the winVS**** folder.
+7). Move the ```readmetests.txt``` and ```runtests.bat``` files out of the ```windows``` folder and into the ```winVS****``` folder.
 
-Move the testProperties sheet into the winVS**** folder.
+Now, let's do a dry-run install of TSGL BEFORE pushing your changes.
 
-Move the readmetests.txt and runtests.bat files out of the windows folder and into the winVS**** folder.
+If you haven't already, please read [[Creating New Windows Installers]] *BEFORE* continuing.
 
-Read "Creating a new Windows installer for TSGL".
+------------
+| Test run |
+------------
+   
+1). Unzip a fresh ```TSGL-master``` folder (the one downloaded from GitHub).
 
-Do a dry-run install of TSGL BEFORE pushing your changes:
+2). Copy over the ```winVS****``` folder and installer from your cloned TSGL workspace folder over to the freshly unzipped ```TSGL-master``` folder.
 
-	1). Unzip a fresh TSGL-master folder (the one downloaded from GitHub).
+3). As you would normally do, run the new installer from the freshly unzipped ```TSGL-master``` folder. Hopefully, the new ```VS****``` components will be in the correct places. 
 
-	2). Copy over the winVS**** folder and installer from your cloned TSGL workspace folder over to the freshly unzipped TSGL-master folder.
+Fire up the ```VS****``` solution, make sure that ```Debug``` is ```x86```, and ```Rebuild``` the solution.
 
-	3). As you would normally do, run the new installer from the freshly unzipped TSGL-master folder. Hopefully, the new VS**** components will be in the correct places. 
+Run a test, any test. They *ALL* should work.
 
-Fire up the VS**** solution, make sure that Debug is x86, and Rebuild the solution.
-Run a test, any test. They ALL should work.
+If they do, then congrats! You have successfully created a new VS solution for TSGL.
 
+Be sure to update [readMeWindows.txt] afterwards to include the new VS version!
 
-Wait until VS says "Ready" at the bottom left corner. 
-Rename the installer to "install-windowsVS****" and move it to the cloned TSGL workspace folder.
-Delete the Debug folder from the VS**** folder.
-Delete all files EXCEPT for the freetype6.dll and zlib.dll files.
-Rebuild Solution.
-Delete the x64 folders from the Property Manager section for ALL projects.
-Delete .VC files.
-Move the hidden .suo file into VS**** file and call it "tsgl.v**", replacing ** with whatever
-toolset version you are using. (It'll be in a hidden folder called "vs", inside of the cloned TSGL workspace folder.)
-If you ever need to make an edit, take the include and lib folders from an unzipped TSGL-master folder (that's been installed), and 
-place them inside of the cloned TSGL workspace folder. 
-Then, move the VS**** folder, the tsgl solution and project folders, tsgl.v**.suo file, and testProperties sheet out of the winVS**** folder
-and into the cloned TSGL workspace.
-Make as many edits to your heart's content.
+--------
+| MISC |
+--------
+
+***NOTE***: Always wait until VS says "Ready" at the bottom left corner when adding projects, building, etc...
+
+***NOTE:*** Delete the ```x64``` folders from the ```Property Manager``` section for *ALL* projects. Delete ```.VC``` files (if you can).
+
+***NOTE:*** Delete the Debug folder from the VS**** folder. 
+
+***NOTE:*** If you ever want to make an edit to the solution:
+
+1). Move the hidden ```.suo``` file into ```VS****``` file and call it ```tsgl.v**```, replacing ```**``` with whatever toolset version you are using. (It'll be in a hidden folder called ```vs```, inside of the cloned TSGL workspace folder.)
+
+2). Take the ```include``` and ```lib``` folders from an unzipped ```TSGL-master``` folder (that's been installed), and place them inside of the cloned TSGL workspace folder. 
+
+3). Then, move the ```VS****``` folder, the ```tsgl``` solution and project folders, ```tsgl.v**.suo``` file, and ```testProperties``` sheet out of the ```winVS****``` folder and into the cloned TSGL workspace.
+
+4). Make as many edits to your heart's content.
