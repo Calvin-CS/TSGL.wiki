@@ -98,10 +98,24 @@ Copy the <URL-link> and paste it into a web browser. You should be taken to a pa
 
 Congrats! You validated your GPG key and completed step 1. 
 
+***NOTE:*** If you happen to have multiple GPG keys, use the following command in order to sign the Ubuntu Code of Conduct with *YOUR* key:
+
+```
+
+    gpg --clearsign -u<your-key-id> UbuntuCodeofConduct-2.0.txt 
+
+```
+
+Replacing <your-key-id> with the key id associated with your name and email. 
+
 -------------------------------------------
 | Contributing to the TSGL Debian package |
 -------------------------------------------
 Now that you've created a Launchpad account and have signed the Ubuntu Code of Conduct, it's time to be added to our team. 
 
 
- 
+--------
+| MISC |
+--------
+
+http://lists.gnupg.org/pipermail/gnupg-users/2004-May/022471.html
