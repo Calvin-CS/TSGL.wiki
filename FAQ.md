@@ -36,7 +36,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 * Ubuntu 16.04 (Xenial Xerus) 
 * Arch Linux
 
-(With g++-4.8, g++-4.9 and g++-5.1).
+(With g++-4.8, g++-4.9, g++-5.1).
 
 #### Red Hat 
 
@@ -58,7 +58,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 * MacOS 10.10.x (Yosemite)
 * MacOS 10.11.x (El Capitan)
 
-(With g++-4.8, g++4.9).
+(With g++-4.8, g++4.9, g++-5).
 
 ***Q:*** How do I update the Doxygen pages? Or the Wiki pages? I found that a change needs to be made.
 
