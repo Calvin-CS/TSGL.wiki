@@ -248,6 +248,7 @@ The general pattern for adding a new project is:
 	* ```View -> Solution Explorer```.
 
 7). Make sure the ```Properties``` are correct.
+       
        ###General: 	
 
 	+ ```Target Platform:``` 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
