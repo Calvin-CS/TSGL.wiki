@@ -1,7 +1,7 @@
 ***WORK IN PROGRESS***
 
 --------------------------------------------------------------------------------------------------
-| INFORMATION ABOUT OUR PPA AND CONTRIBUTING TO THE TSGL DEBIAN PACKAGE (Last updated: 08/09/16) |
+| INFORMATION ABOUT OUR PPA AND CONTRIBUTING TO THE TSGL DEBIAN PACKAGE (Last updated: 08/10/16) |
 --------------------------------------------------------------------------------------------------
 
 As of summer 2016, we currently have a PPA (Personal Package Archive) on [Launchpad](https://launchpad.net/) for our TSGL Debian packages.
@@ -113,9 +113,31 @@ Replacing <your-key-id> with the key id associated with your name and email.
 -------------------------------------------
 Now that you've created a Launchpad account and have signed the Ubuntu Code of Conduct, it's time to be added to our team. 
 
+Our team is known as ```tsgl-team``` on Launchpad, which you can view [here](https://launchpad.net/~tsgl-test).
+
+To join our team, you can click on the ```+ Join the team``` link, which is found on our profile page.
+
+Once you do this, you'll be given this message:
+
+```
+
+    Are you sure you want to join this team?
+
+    Since this is a moderated team, one of its administrators will have to approve your membership before you actually become a member. 
+
+```
+
+Click "Join", and you'll be taken back to our profile page. 
+
+We will be notified of your request to join, and will accept it when we can!
+
+Once you have been accepted, you will be able to contribute to our Debian package!
 
 --------
 | MISC |
 --------
 
+Found something misleading? Perhaps we made an error? Check out the links below in order to receive more help!
+
 http://lists.gnupg.org/pipermail/gnupg-users/2004-May/022471.html
+
