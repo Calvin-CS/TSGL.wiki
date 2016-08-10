@@ -225,27 +225,31 @@ Now, you have to repeat this process ***40*** (at the time of this writing) time
 The general pattern for adding a new project is:
 
 1). Add a new project to the ```tsgl``` solution.
-	* ```Right-click -> Add -> New Project```.
-	* Choose ```Visual C++```, then ```Empty Project```.
-	* Call it ```test*``` (replacing ```*``` with the name of the ```.cpp``` file associated with the TSGL test) and place it in the ```VS****``` folder inside of the cloned TSGL workspace.
+	
+   * ```Right-click -> Add -> New Project```.
+   * Choose ```Visual C++```, then ```Empty Project```.
+   * Call it ```test*``` (replacing ```*``` with the name of the ```.cpp``` file associated with the TSGL test) and place it in the ```VS****``` folder inside of the cloned TSGL workspace.
 
 2). Go to the ```VS****``` folder, and into the newly added project folder.
 
 3). Copy all files to the ```VS****``` directory in the cloned TSGL workspace, and delete the project folder from the ```VS****``` folder.
 
 4). Remove the deleted project from the ```tsgl``` solution, and add the copied one that's in the ```VS****``` folder.
-	* ```Right-click -> Add -> Existing Project```.
-	* Choose the project that's in the ```VS****``` folder inside of the cloned TSGL folder.
+	
+   * ```Right-click -> Add -> Existing Project```.
+   * Choose the project that's in the ```VS****``` folder inside of the cloned TSGL folder.
 
 5). Add the necessary ```.cpp``` and ```.h``` files to the project.
-	* ```Right-click -> Add -> Existing Item```.
-	* The files should be in the ```src/tests/``` folder inside of the cloned TSGL workspace.
+  
+   * ```Right-click -> Add -> Existing Item```.
+   * The files should be in the ```src/tests/``` folder inside of the cloned TSGL workspace.
 
 6). Add the ```testProperties``` sheet to the project.
-	* ```View -> Other Windows -> Property Manager```.
-	* ```Right-click on the project -> Add Existing Property Sheet```, and add ```testProperties``` 
-	  (which should be inside of the cloned TSGL workspace folder).
-	* ```View -> Solution Explorer```.
+   
+   * ```View -> Other Windows -> Property Manager```.
+   * ```Right-click on the project -> Add Existing Property Sheet```, and add ```testProperties``` 
+        (which should be inside of the cloned TSGL workspace folder).
+   * ```View -> Solution Explorer```.
 
 7). Make sure the ```Properties``` are correct.
   
@@ -280,8 +284,8 @@ The general pattern for adding a new project is:
 
 8). Add ```tsgl``` as a ```Project Dependency```.
 
-	* ```Right-click on the project -> Build Dependencies -> Project Dependencies```
-	* Check the ```tsgl``` box and click ```Ok```.
+   * ```Right-click on the project -> Build Dependencies -> Project Dependencies```
+   * Check the ```tsgl``` box and click ```Ok```.
 
 9). Rebuild the solution. 
 
