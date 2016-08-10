@@ -248,7 +248,8 @@ The general pattern for adding a new project is:
 	* ```View -> Solution Explorer```.
 
 7). Make sure the ```Properties``` are correct.
-	* ```Right-click on the project -> Properties```.
+	
+        * ```Right-click on the project -> Properties```.
 	* Check these ```Properties```:
 
 	###General: 	
