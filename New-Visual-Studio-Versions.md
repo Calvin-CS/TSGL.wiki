@@ -251,47 +251,47 @@ The general pattern for adding a new project is:
 	* ```Right-click on the project -> Properties```.
 	* Check these ```Properties```:
 
-	```General:``` 	
+	###General: 	
 
-	+ ```Target Platform```: 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
-	+ ```Intermediate Directory```: $(Configuration)\$(TargetName)\
-	+ ```Platform Toolset```: Whatever version of Visual Studio that you are currently working in.
+	+ ```Target Platform:``` 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
+	+ ```Intermediate Directory:``` $(Configuration)\$(TargetName)\
+	+ ```Platform Toolset:``` Whatever version of Visual Studio that you are currently working in.
 	
 	Click ```Apply```.
 
-  ```VC++ Directories```:
+       ###VC++ Directories:
 
-	+ Include Directories: $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
-	+ Library Directories: $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
+	+ ```Include Directories:``` $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
+	+ ```Library Directories:``` $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
 	
-	- Click Apply -
+	Click ```Apply```.
 	
-	C/C++:
+	###C/C++:
 	
-	* Under Language:
+	* Under ```Language:```
 
-  		+ Open MP Support: Yes (/openmp)
+  		+ ```Open MP Support:``` Yes (/openmp)
 	
-	- Click Apply -
+	Click ```Apply```.
 	
-	Linker:
+	###Linker:
 	
-	* Under Input:
+	* Under ```Input:```
 
-  		+ Additional Dependencies: tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
+  		+ ```Additional Dependencies:``` tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
 
-	- Click Apply, then Ok -
+	Click ```Apply```, then ```Ok```.
 
-8). Add tsgl as a Project Dependency.
+8). Add ```tsgl``` as a ```Project Dependency```.
 
-	* Right-click on the project -> Build Dependencies -> Project Dependencies
-	* Check the tsgl box and click Ok.
+	* ```Right-click on the project -> Build Dependencies -> Project Dependencies```
+	* Check the ```tsgl``` box and click ```Ok```.
 
 9). Rebuild the solution. 
 
 10). Run the new project!
 
-	* Right-click on the project -> Debug -> Start new instance
+	* ```Right-click on the project -> Debug -> Start new instance```
 
 11). Repeat until no more projects need to be added.
 
