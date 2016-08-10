@@ -10,7 +10,6 @@ The process is long and tedious, but this page will guide you.
 
 Let's begin: 
 
-
 1). Get the TSGL zip folder from GitHub.
 
 2). Install TSGL (using an earlier version of VS).
@@ -25,9 +24,7 @@ Let's begin:
 
 You should now have a ```tsgl``` folder inside of the cloned TSGL folder. 
 
-7). Via File Manager, go into the cloned TSGL folder, and into the ```tsgl``` VS project folder. Copy over all files from the project folder over to the cloned TSGL folder.
-
-Now, go up one folder, and copy over all files (EXCEPT the tsgl folder) into the cloned TSGL folder.
+7). Via File Manager, go into the cloned TSGL folder, and into the ```tsgl``` VS project folder. Copy over all files from the project folder (and the ```tsgl``` folder that is inside of the ```tsgl``` VS project folder) over to the cloned TSGL folder.
 
 You should have the solution file, and the project files for tsgl in the cloned TSGL workspace. (Plus a few extra).
 
