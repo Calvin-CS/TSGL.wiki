@@ -384,3 +384,5 @@ Be sure to update [readMeWindows.txt](https://github.com/Calvin-CS/TSGL/blob/mas
 3). Then, move the ```VS****``` folder, the ```tsgl``` solution and project folders, ```tsgl.v**.suo``` file, and ```testProperties``` sheet out of the ```winVS****``` folder and into the cloned TSGL workspace.
 
 4). Make as many edits to your heart's content.
+
+***PLEASE*** update this document if you come across new links, or if there's missing/false information.
