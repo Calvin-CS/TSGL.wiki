@@ -82,7 +82,7 @@ Uncommenting out this line will turn on Debug messages for the TSGL library in c
 
 ***Q:*** What about a binary installer for MacOS X? If I recall correctly, it was especially difficult to install TSGL on a Mac...
 
-***A:*** Yes, the process was a tad bit difficult for MacOS X users. Luckily, we have made a new MacOS X .pkg Installer which automates the entire installation process. Take a look at the [[MacOS X]] page. (There is also a refactored [install-mac] script, if you wish to install TSGL from source agan). 
+***A:*** Yes, the process was a tad bit difficult for MacOS X users. Luckily, we have made a new MacOS X .pkg Installer which automates the entire installation process. Take a look at the [[MacOS X]] page. (There is also a refactored [install-mac](https://github.com/Calvin-CS/TSGL/blob/master/install-mac) script, if you wish to install TSGL from source agan). 
 
 ***Q:*** What about creating new MacOS X .pkg Installers?
 
