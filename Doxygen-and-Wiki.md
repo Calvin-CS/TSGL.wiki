@@ -12,7 +12,7 @@ If you take a look at our [Doxygen](http://calvin-cs.github.io/TSGL/html/pages.h
 
 Which means, in order to keep these two up-to-date, whenever you make a change to the Wiki pages, you'll have to also update the Doxygen pages.  
 
-If you only added new documentation to the TSGL source code, then you do ***NOT*** have to update the Wiki pages. 
+If you only added new documentation to the TSGL source code, then you do ***NOT*** have to update the Wiki pages. You simply have to update the Doxygen pages.  
 
 We provide two different processes for each situation. Follow the one that matches closely to your situation. 
 
