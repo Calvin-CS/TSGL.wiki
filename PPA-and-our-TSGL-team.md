@@ -1,5 +1,3 @@
-***WORK IN PROGRESS***
-
 --------------------------------------------------------------------------------------------------
 | INFORMATION ABOUT OUR PPA AND CONTRIBUTING TO THE TSGL DEBIAN PACKAGE (Last updated: 08/10/16) |
 --------------------------------------------------------------------------------------------------
@@ -143,3 +141,4 @@ Found something misleading? Perhaps we made an error? Check out the links below 
 
 http://lists.gnupg.org/pipermail/gnupg-users/2004-May/022471.html
 
+***PLEASE*** update this document if you come across new links, or if there's missing/false information.
