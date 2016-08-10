@@ -371,7 +371,7 @@ Be sure to update [readMeWindows.txt](https://github.com/Calvin-CS/TSGL/blob/mas
 
 ***NOTE:*** Delete the ```x64``` folders from the ```Property Manager``` section for *ALL* projects. Delete ```.VC``` files (if you can).
 
-***NOTE:*** Delete the Debug folder from the VS**** folder. 
+***NOTE:*** Delete the ```Debug``` folder from the VS**** folder. 
 
 ***NOTE:*** If you ever want to make an edit to the solution:
 
