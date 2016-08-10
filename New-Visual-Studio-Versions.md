@@ -8,7 +8,11 @@ A new Visual Studio version has come out, and the TSGL Solution must be updated.
 
 The process is long and tedious, but this page will guide you.
 
-Let's begin: 
+Let's begin.
+
+---------------------------------
+| Starting out: tsgl VS project |
+--------------------------------- 
 
 1). Get the TSGL zip folder from GitHub.
 
@@ -20,171 +24,186 @@ Let's begin:
 
 5). Create a new ```VS****``` folder inside of the cloned TSGL directory (replacing ```****``` with the Visual Studio version number).
 
-6). Open up the new version of Visual Studio, and create a new ```tsgl``` project inside of the cloned TSGL folder. (File -> New -> Project, then change the name to ```tsgl``` and the ```Location``` to wherever you put the cloned TSGL folder).
+6). Open up the new version of Visual Studio, and create a new ```tsgl``` project inside of the cloned TSGL folder. (```File -> New -> Project```, ```Visual C++```, ```Empty Project```, then change the name to ```tsgl``` and the ```Location``` to wherever you put the cloned TSGL folder).
 
 You should now have a ```tsgl``` folder inside of the cloned TSGL folder. 
 
-7). Via File Manager, go into the cloned TSGL folder, and into the ```tsgl``` VS project folder. Copy over all files from the project folder (and the ```tsgl``` folder that is inside of the ```tsgl``` VS project folder) over to the cloned TSGL folder.
+7). Via File Manager, go into the cloned TSGL folder, and into the ```tsgl``` VS project folder. Copy over all files from the project folder (and from the ```tsgl``` folder that is inside of the ```tsgl``` VS project folder) over to the cloned TSGL folder.
 
-You should have the solution file, and the project files for tsgl in the cloned TSGL workspace. (Plus a few extra).
+You should have the solution file, and the project files for the ```tsgl``` VS project in the cloned TSGL workspace. (Plus a few extra).
 
-Close VS****, and delete the ```tsgl``` folder from the cloned TSGL workspace.
+8). Close VS****, and delete the ```tsgl``` folder from the cloned TSGL workspace.
 
-Reopen VS****, and open up the TSGL solution file that's in the cloned TSGL workspace. (File -> Open -> Project/Solution, then choose the solution file that is in the tsgl workspace).
+9). Reopen VS****, and open up the TSGL solution file that's in the cloned TSGL workspace. (```File -> Open -> Project/Solution```, then choose the solution file that is in the cloned TSGL folder).
 
-It will say that it can't find the tsgl project (or that it can't load it). 
+It will say that it can't find the ```tsgl``` project (or that it can't load it). 
 
 You'll have to re-add it back into the solution.
 
-Remove the failed tsgl project (right click on tsgl -> Remove).
+Remove the failed ```tsgl``` project (```right click on tsgl -> Remove```).
 
-Now, right click on "Solution 'tsgl'", Add, then Existing Project. 
+10). Right click on ```Solution 'tsgl'```, ```Add```, then ```Existing Project```. 
 
-Get the tsgl project that's in the cloned TSGL workspace.
+Get the ```tsgl``` project file that's in the cloned TSGL workspace (it should say ```tsgl``` and have a ```.vcxproj``` suffix).
 
-Now, before we move onto the next step, MAKE SURE THAT YOU HAVE DEBUG SET TO x86 OR WIN32!
+11). MAKE SURE THAT YOU HAVE DEBUG SET TO x86 OR WIN32!
 
-Now, add the .cpp and .h files to the tsgl project. 
-(Right-click -> Add -> Existing Item, then go to the src/TSGL folder inside of the
- cloned TSGL workspace folder, and add ALL of the files to the project).
+12). Add the ```.cpp``` and ```.h``` files to the ```tsgl``` project.
 
-Once that is done, and now that tsgl is added back into the appropriate solution file, right-click on it. Choose "Properties".
+```Right-click on tsgl -> Add -> Existing Item```, then go to the ```src/TSGL``` folder inside of the cloned TSGL workspace folder, and add ALL of the files to the project
 
-Here is where the magic happens. We'll have to edit a few of these in order for tsgl to build correctly.
+Once that is done, and now that ```tsgl``` is added back into the appropriate solution file, right-click on it. Choose ```Properties```.
 
-Here are the ones that *MUST* be edited (for tsgl):
+Here is where the magic happens. We'll have to edit a few of these in order for ```tsgl``` to build correctly.
 
-General:
+Here are the ones that *MUST* be edited (for ```tsgl```):
 
-+ Target Platform Version: 10.0.10586.0 (If that doesn't work, do 8.1. You'll have to install the Windows 10 SDK then).
-+ Output Directory: $(SolutionDir)lib\
-+ Intermediate Directory: $(Configuration)\$(TargetName)\
-+ Target Extension: .lib
-+ Build Log File: $(IntDir)\$(MSBuildProjectName).log
-+ Platform Toolset: Whatever version of Visual Studio that you are currently working in.
-+ Configuration Type: Static library (.lib)
+###General:
 
-- Click Apply -
++ ```Target Platform Version:``` 10.0.10586.0 (If that doesn't work, do 8.1. You'll have to install the Windows 10 SDK then).
++ ```Output Directory:``` $(SolutionDir)lib\
++ ```Intermediate Directory:``` $(Configuration)\$(TargetName)\
++ ```Target Extension:``` .lib
++ ```Build Log File:``` $(IntDir)\$(MSBuildProjectName).log
++ ```Platform Toolset:``` Whatever version of Visual Studio that you are currently working in.
++ ```Configuration Type:``` Static library (.lib)
 
-Debugging:
+Click ```Apply```.
 
-+ Environment: PATH=$(TsglDllDir);%PATH%
-$(LocalDebuggerEnvironment)
+###Debugging:
 
-- Click Apply -
++ ```Environment:``` PATH=$(TsglDllDir);%PATH%;$(LocalDebuggerEnvironment)
 
-VC++ Directories:
+Click ```Apply```.
 
-+ Include Directories: $(SolutionDir)\src\TSGL;$(SolutionDir)\include;$(IncludePath)
-+ Library Directories: $(SolutionDir)lib;$(LibraryPath)
+###VC++ Directories:
 
-- Click Apply -
++ ```Include Directories:``` $(SolutionDir)\src\TSGL;$(SolutionDir)\include;$(IncludePath)
++ ```Library Directories:``` $(SolutionDir)lib;$(LibraryPath)
 
-C/C++:
+Click ```Apply```.
 
-* Under General:
-  + Debug Information Format: Program Database (/Zi)
-  + Warning Level: Turn Off All Warnings (/W0)
-  + SDL checks: No (/sdl-)
+```C/C++:```
 
-* Under Preprocessor:
+* Under ```General```:
+  + ```Debug Information Format:``` Program Database (/Zi)
+  + ```Warning Level:``` Turn Off All Warnings (/W0)
+  + ```SDL checks:``` No (/sdl-)
 
-  + Preprocessor Definitions: WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)
+* Under ```Preprocessor```:
 
-* Under Language:
+  + ```Preprocessor Definitions:``` WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)
 
-  + Open MP Support: Yes (/openmp)
+* Under ```Language```:
 
-- Click Apply -
+  + ```Open MP Support:``` Yes (/openmp)
 
-Now, Click "Ok". 
+Click ```Apply```. 
 
-Moment of truth. Right click on tsgl, and click "Build".
+Now, click "Ok". 
 
-If it builds successively, then congrats! You have the new VS**** tsgl project inside of the main TSGL repo!
+Moment of truth. Right click on ```tsgl```, and click ```Build```.
+
+If it builds successively, then congrats! You have the new VS**** ```tsgl``` project inside of the main TSGL repo!
+
+Before we forget, we need to add a ```Property Sheet``` to the ```tsgl``` project.
+
+We have to get it from the zip folder, so go back to the downloaded TSGL zip file from earlier, copy the ```testProperties``` file, and stick that in the cloned TSGL workspace. 
+
+Now, add it to ```tsgl``` through VS****:
+
+* Click ```View -> Other Windows -> Property Manager```.
+* ```Right-click on the project -> Add Existing Property Sheet```, and add ```testProperties``` 
+	  (which should be inside of the cloned TSGL workspace folder).
+* Click the save icon (should look like a floppy disk, somewhere above in the ```Property Manager``` toolbar).
+* Click ```View -> Solution Explorer```.
+
+It should be added to the project. 
 
 Now, let's move onto the tests....
 
+--------------------------------------------------
+| VS TSGL Solution: tests, tests, and more tests |
+--------------------------------------------------
+ 
 These are a bit more tricky to add. 
 
-For starters, they have different properties than the tsgl project.
+For starters, they have different properties than the ```tsgl``` project.
 
-Also, they belong within the VS**** folder that we made earlier. 
+Also, they belong within the ```VS****``` folder that we made earlier. 
 
-Some also have extra files that need to be added, like testLangton and testPhilosophers.
+Some also have extra files that need to be added, like ```testLangton``` and ```testPhilosophers```.
 
-And to top it off, there are 41 of them. (At the time of this writing).
+And to top it off, there are ***41*** of them. (At the time of this writing).
 
-***(ADD THE testProperties SHEET TO tsgl!!!!)***
+Which means, you'll have to repeat this process ***41 times***. 
 
-Which means, you'll have to repeat this process 41 times. 
+Yes, ***41 times***. 
 
-Yes, 41 times. 
+On the bright side, we can use the ```testProperties``` sheet on them.
 
-On the bright side, there's a property sheet that you can use and apply to all of them
-which has macros that specify where TSGL header files are and such. 
+Let's get started with ```testAlphaRectangle```.
 
-Go back to the downloaded TSGL zip file from earlier, copy the testProperties sheet,
-and stick that in the cloned TSGL workspace. 
+-----------------------------------------
+| testAlphaRectangle: fancy rectangles! |
+-----------------------------------------
 
-We'll be applying that sheet to the test projects as we make them.
+Right-click on ```Solution 'tsgl'``` -> ```Add``` -> ```New Project```, choose ```Visual C++```, ```Empty Project```,
+and name it ```testAlphaRectangle```. Change the ```Location``` to point at the ```VS****``` folder inside of the cloned TSGL workspace.
 
-Let's get started with testAlphaRectangle.
+Go into the ```VS****``` folder, and you'll see a folder named ```testAlphaRectangle```.
 
-Right-click on "Solution 'tsgl'" -> Add -> New Project, make it a Visual C++ Empty Project,
-and name it "testAlphaRectangle". Change the Location to point at the VS**** folder inside of the cloned TSGL workspace.
+Just like we did with the ```tsgl``` project, we'll have to take out the files from this folder. 
 
-Go into the VS**** folder, and you'll see a folder named "testAlphaRectangle".
+Go into the ```testAlphaRectangle``` folder, copy the files over to the ```VS****``` directory that's in the cloned TSGL workspace (one directory up), and delete the ```testAlphaRectangle``` folder.
 
-Just like we did with the tsgl project, we'll have to take out the files from this folder. 
+Remove the ```testAlphaRectangle``` project from the ```tsgl``` solution, and add the copied ```testAlphaRectangle``` project that's in the ```VS****``` folder.
 
-Go into the testAlphaRectangle folder, copy the files over to the VS**** directory that's in the cloned TSGL workspace (one directory up), and delete the testAlphaRectangle folder.
+Now, add the ```testAlphaRectangle.cpp``` file to the project.
+(```Right-click -> Add -> Existing Item```, then go to ```src/tests``` inside of the cloned TSGL folder, and add ```testAlphaRectangle.cpp```).
 
-Remove the testAlphaRectangle project from the tsgl solution, and add the copied testAlphaRectangle project that's in the VS**** folder.
+Now, click on ```View``` -> ```Other Windows``` -> ```Property Manager```.
 
-Now, add the testAlphaRectangle.cpp file to the project.
-(Right-click -> Add -> Existing Item, then go to src/tests and add testAlphaRectangle.cpp).
+This is the place where we'll be adding the ```testProperties``` sheet to the test projects.
 
-Now, Click on View -> Other Windows -> Property Manager.
+Right-click on ```testAlphaRectangle``` -> ```Add Existing Property Sheet```, and choose the ```testProperties``` sheet that's in the cloned TSGL workspace.
 
-This is the place where we'll be adding the testProperties sheet to the test projects.
+Click on the save icon (the one that looks like a floppy disk), and that saves the sheet for ``testAlphaRectangle```.
 
-Right-click on testAlphaRectangle -> Add Existing Property Sheet, and choose the testProperties sheet that's in the cloned TSGL workspace.
+Go back to the ```Solution Explorer``` (```View``` -> ```Solution Explorer```), and right-click on ```testAlphaRectangle```. Choose ```Properties```.
 
-Click on the save icon (the one that looks like a floppy disk), and that saves the sheet for testAlphaRectangle.
-
-Go back to the Solution Explorer (View -> Solution Explorer), and right-click on testAlphaRectangle. Choose Properties.
-
-Like we did for the tsgl project, we'll have to edit the properties for each test.
+Like we did for the ```tsgl``` project, we'll have to edit the properties for each test.
 
 Luckily, this applies to all tests. The properties are generally the same for all tests.
 
 Here are the ones that you have to change:
 
-General: 
+###General:
 
-+ Target Platform: 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
-+ Intermediate Directory: $(Configuration)\$(TargetName)\
-+ Platform Toolset: Whatever version of Visual Studio that you are currently working in.
++ ```Target Platform:``` 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
++ ```Intermediate Directory:``` $(Configuration)\$(TargetName)\
++ ```Platform Toolset:``` Whatever version of Visual Studio that you are currently working in.
 
-VC++ Directories:
+###VC++ Directories:
 
-+ Include Directories: $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
-+ Library Directories: $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
++ ```Include Directories:``` $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
++ ```Library Directories:``` $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
 
-C/C++:
+###C/C++:
 
-* Under Language:
+* Under ```Language```:
 
-  + Open MP Support: Yes (/openmp)
+  + ```Open MP Support:``` Yes (/openmp)
 
-Linker:
+###Linker:
 
-* Under Input:
+* Under ```Input```:
 
-  + Additional Dependencies: tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
+  + ```Additional Dependencies:``` tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
 
-Once that is all done, Right-click -> Build Dependencies -> Project Depdendencies, and check the box for tsgl. This means that testAlphaRectangle depends on the tsgl project and won't build until after the tsgl project has been built.
+Once that is all done, ```Right-click -> Build Dependencies -> Project Dependencies```, and check the box for ```tsgl```. 
+
+This means that ```testAlphaRectangle``` depends on the ```tsgl``` project and won't build until after the ```tsgl``` project has been built.
 
 Before we get to another moment of truth, go into the lib folder inside of the cloned TSGL folder.
 Copy over the freetype6.dll and zlib1.dll files over to the Debug folder inside of the cloned TSGL workspace.
