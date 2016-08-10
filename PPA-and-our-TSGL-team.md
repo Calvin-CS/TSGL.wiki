@@ -102,7 +102,7 @@ Congrats! You validated your GPG key and completed step 1.
 
 ```
 
-    gpg --clearsign -u<your-key-id> UbuntuCodeofConduct-2.0.txt 
+    gpg --clearsign -u0x<your-key-id> UbuntuCodeofConduct-2.0.txt 
 
 ```
 
