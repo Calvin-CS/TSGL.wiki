@@ -85,16 +85,17 @@ Click ```Apply```.
 
 ```C/C++:```
 
-* Under ```General```:
+Under ```General```:
+
   + ```Debug Information Format:``` Program Database (/Zi)
   + ```Warning Level:``` Turn Off All Warnings (/W0)
   + ```SDL checks:``` No (/sdl-)
 
-* Under ```Preprocessor```:
+Under ```Preprocessor```:
 
   + ```Preprocessor Definitions:``` WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)
 
-* Under ```Language```:
+Under ```Language```:
 
   + ```Open MP Support:``` Yes (/openmp)
 
