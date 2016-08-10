@@ -345,7 +345,7 @@ Once you have all the tests added, then you are finished!
 
 Now, let's do a dry-run install of TSGL BEFORE pushing your changes.
 
-If you haven't already, please read [[Creating New Windows Installers]] *BEFORE* continuing.
+If you haven't already, please read [[Creating New Windows Installer]] *BEFORE* continuing.
 
 ------------
 | Test run |
