@@ -8,31 +8,30 @@ A new Visual Studio version has come out, and the TSGL Solution must be updated.
 
 The process is long and tedious, but this page will guide you.
 
+Let's begin: 
 
-Before you begin, make sure you have read "Creating a new Windows installer for TSGL".
 
-Get the zip file from GitHub.
+1). Get the TSGL zip folder from GitHub.
 
-Install TSGL.
+2). Install TSGL (using an earlier version of VS).
 
-Make a clone of TSGL in a different place using Git Bash.
+3). Make a clone of TSGL in a different place using Git Bash.
 
-Copy over the lib and include directories from the zip file location to the cloned TSGL directory.
+4). Copy over the ```lib``` and ```include``` directories from the zip file location to the cloned TSGL directory.
 
-Create a new VS**** folder inside of the cloned TSGL directory (replacing **** with the Visual Studio version).
+5). Create a new ```VS****``` folder inside of the cloned TSGL directory (replacing ```****``` with the Visual Studio version number).
 
-Open up Visual Studio ****, and create a new tsgl project inside of the cloned TSGL folder. (File -> New -> Project, 
-then change the name to tsgl and the Location to wherever you put the cloned TSGL folder).
+6). Open up the new version of Visual Studio, and create a new ```tsgl``` project inside of the cloned TSGL folder. (File -> New -> Project, then change the name to ```tsgl``` and the ```Location``` to wherever you put the cloned TSGL folder).
 
-You should now have a tsgl folder inside of the cloned TSGL folder. 
+You should now have a ```tsgl``` folder inside of the cloned TSGL folder. 
 
-Go into that folder, and into the tsgl folder inside of it, and copy all files into the cloned TSGL folder.
+7). Via File Manager, go into the cloned TSGL folder, and into the ```tsgl``` VS project folder. Copy over all files from the project folder over to the cloned TSGL folder.
 
 Now, go up one folder, and copy over all files (EXCEPT the tsgl folder) into the cloned TSGL folder.
 
 You should have the solution file, and the project files for tsgl in the cloned TSGL workspace. (Plus a few extra).
 
-Close VS****, and delete the tsgl folder from the cloned TSGL workspace.
+Close VS****, and delete the ```tsgl``` folder from the cloned TSGL workspace.
 
 Reopen VS****, and open up the TSGL solution file that's in the cloned TSGL workspace. (File -> Open -> Project/Solution, then choose the solution file that is in the tsgl workspace).
 
