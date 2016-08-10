@@ -291,110 +291,36 @@ The general pattern for adding a new project is:
 
 10). Run the new project!
 
-	* ```Right-click on the project -> Debug -> Start new instance```
+   * ```Right-click on the project -> Debug -> Start new instance```
 
 11). Repeat until no more projects need to be added.
 
 List of projects that have to be added (at the time of this writing):
 
-testAlphaRectangle
-
-testAura
-
-testBallroom
-
-testBlurImage
-
-testCalcPi
-
-testColorPoints
-
-testColorWheel
-
-testConcavePolygon
-
-testConway
-
-testCosineIntegral
-
-testDumbSort
-
-testFireworks
-
-testForestFire
-
-testFunction
-
-testGetPixels
-
-testGradientWheel
-
-testGraydient
-
-testGreyscale
-
-testHighData
-
-testImage
-
-testImageCart
-
-testInverter
-
-testLangton
-
-testLineChain
-
-testLineFan
-
-testMandelbrot
-
-testMouse
-
-testNewtonPendulum
-
-testPhilosophers
-
-testPong
-
-testProjectiles
-
-testScreenshot
-
-testSeaUrchin
-
-testSmartSort
-
-testSpectrogram
-
-testSpectrum
-
-testText
-
-testTextCart
-
-testTextTwo
-
-testUnits
-
-testVoronoi
+```testAlphaRectangle```, ```testAura```, ```testBallroom```, ```testBlurImage```, ```testCalcPi```, ```testColorPoints```, ```testColorWheel```, ```testConcavePolygon```, ```testConway```, ```testCosineIntegral```, ```testDumbSort```, ```testFireworks```, ```testForestFire```, ```testFunction```, ```testGetPixels```, ```testGradientWheel```, ```testGraydient```, ```testGreyscale```, ```testHighData```, ```testImage```, ```testImageCart```, ```testInverter```, ```testLangton```, ```testLineChain```, ```testLineFan```, ```testMandelbrot``` , ```testMouse```, ```testNewtonPendulum```, ```testPhilosophers```, ```testPong```, ```testProjectiles```, ```testScreenshot```, ```testSeaUrchin```, ```testSmartSort```, ```testSpectrogram```, ```testSpectrum```, ```testText```, ```testTextCart```, ```testTextTwo```, ```testUnits```, ```testVoronoi```.
 
 As mentioned, some project require extra files. These are:
 
-+ testConway -> LifeFarm.h, LifeFarm.cpp
-+ testInverter -> ImageInverter.h, ImageInverter.cpp
-+ testLangton -> AntFarm.h, LangtonAnt.h, AntFarm.cpp, LangtonAnt.cpp
-+ testMandelbrot -> Buddhabrot.h, GradientMandelbrot.h, Julia.h, Mandelbrot.h, Nova.h,
-		    Buddhabrot.cpp, GradientMandelbrot.cpp, Julia.cpp, Mandelbrot.cpp, Nova.cpp
-+ testPong -> Ball.h, Paddle.h, Pong.h, Ball.cpp, Paddle.cpp, Pong.cpp
-+ testSeaUrchin -> SeaUrchin.h, SeaUrchin.cpp
-+ testVoronoi -> ShadedVoronoi.h, Voronoi.h, ShadedVoronoi.cpp, Voronoi.cpp
++ ```testConway``` -> ```LifeFarm.h```, ```LifeFarm.cpp```
 
-They are located within the tests folder, inside of the directory that has the name of the test. 
-(Example: testMandelbrot -> *.h && *.cpp are inside of Mandelbrot).
++ ```testInverter``` -> ```ImageInverter.h```, ```ImageInverter.cpp```
 
-When you get to those tests, just add those .h and .cpp files as you would add the test*.cpp file. 
-(Right-click on the project -> Add -> Existing Item, then add the files.)
++ ```testLangton``` -> ```AntFarm.h```, ```LangtonAnt.h```, ```AntFarm.cpp```, ```LangtonAnt.cpp```
+
++ ```testMandelbrot -> ```Buddhabrot.h```, ```GradientMandelbrot.h```, ```Julia.h```, ```Mandelbrot.h```, ```Nova.h```, ```Buddhabrot.cpp```, ```GradientMandelbrot.cpp```, ```Julia.cpp```, ```Mandelbrot.cpp```, ```Nova.cpp```
+
++ ```testPong``` -> ```Ball.h```, ```Paddle.h```, ```Pong.h```, ```Ball.cpp```, ```Paddle.cpp```, ```Pong.cpp```
+
++ ```testSeaUrchin``` -> ```SeaUrchin.h```, ```SeaUrchin.cpp```
+
++ ```testVoronoi``` -> ```ShadedVoronoi.h```, ```Voronoi.h```, ```ShadedVoronoi.cpp```, ```Voronoi.cpp```
+
+They are located within the ```src/tests``` folder, inside of the directory that has the name of the test. 
+
+(Example: ```testMandelbrot``` -> ```*.h``` && ````*.cpp``` are inside of ```Mandelbrot```).
+
+When you get to those tests, just add those ```.h``` and ```.cpp``` files as you would add the ```test*.cpp``` file. 
+(```Right-click on the project -> Add -> Existing Item```, then add the files.)
 
 
 
