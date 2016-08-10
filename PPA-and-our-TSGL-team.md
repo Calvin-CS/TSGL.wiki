@@ -55,13 +55,13 @@ The contents will look something like:
 
 ```
 
------BEGIN PGP MESSAGE-----
-Version: GnuPG v1.4.11 (GNU/Linux)
-
-<Encrypted message here>
-
------END PGP MESSAGE-----
-
+    -----BEGIN PGP MESSAGE-----
+    Version: GnuPG v1.4.11 (GNU/Linux)
+    
+    <Encrypted message here>
+    
+    -----END PGP MESSAGE-----
+    
 ```
 
 You will have to decode that message in order to validate your key.
