@@ -307,7 +307,7 @@ As mentioned, some project require extra files. These are:
 
 + ```testLangton``` -> ```AntFarm.h```, ```LangtonAnt.h```, ```AntFarm.cpp```, ```LangtonAnt.cpp```
 
-+ ```testMandelbrot -> ```Buddhabrot.h```, ```GradientMandelbrot.h```, ```Julia.h```, ```Mandelbrot.h```, ```Nova.h```, ```Buddhabrot.cpp```, ```GradientMandelbrot.cpp```, ```Julia.cpp```, ```Mandelbrot.cpp```, ```Nova.cpp```
++ ```testMandelbrot``` -> ```Buddhabrot.h```, ```GradientMandelbrot.h```, ```Julia.h```, ```Mandelbrot.h```, ```Nova.h```, ```Buddhabrot.cpp```, ```GradientMandelbrot.cpp```, ```Julia.cpp```, ```Mandelbrot.cpp```, ```Nova.cpp```
 
 + ```testPong``` -> ```Ball.h```, ```Paddle.h```, ```Pong.h```, ```Ball.cpp```, ```Paddle.cpp```, ```Pong.cpp```
 
