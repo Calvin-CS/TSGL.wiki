@@ -3,13 +3,13 @@
 ----------------------------------------------------------------------
 
 ***WORK IN PROGRESS!!!"***
-
-* Need to put .dmg file into GitHub repo. 
 * Need to finalize this page. 
+
+Creating a new .pkg Installer for Mac OS X isn't as difficult as RPM or Debian package creation.
 
 You do have to be on a Mac, however. 
 
-If you cannot procure a Mac with OS X 10.5 or greater (or a VM with OS X 10.5 or greater on it), ***please stop reading and go get a Mac***.
+If you cannot procure a Mac with OS X 10.5 or greater (or a VM with OS X 10.5 or greater on it, *though this has not been tested*), ***please stop reading and go get a Mac***.
 
 Otherwise, please continue.
 
@@ -17,78 +17,77 @@ Otherwise, please continue.
 | Packages |
 ------------
 
-When we first started to create the Mac OS X Installer package, we used a tool called "Packages".
+When we first started to create the Mac OS X Installer package, we used a tool called ```Packages```.
 
 This made the process of creating a Mac OS X binary installer much easier and less tedious. 
 
 You have to download it from this [link](http://s.sudre.free.fr/Software/Packages/about.html).
 
-The download will be a .dmg file. Move it to your Desktop. 
+The download will be a ```.dmg``` file. Move it to your ```Desktop```. 
 
-Now, mount it. (Double-click on it). You should see a Volume appear on your Desktop with the name, "Packages #.#.#". Double-click on it. 
+Now, mount it. (Double-click on it). You should see a Volume appear on your ```Desktop``` with the name, ```Packages #.#.#```. Double-click on it. 
 
+Now, double-click on the ```Install Packages.pkg``` file. 
 
-Now, double-click on the "Install Packages.pkg" file. 
-
-Follow the installation process, and you should have the Packages tool installed.
+Follow the installation process, and you should have the ```Packages``` tool installed.
 
 -------------------------------
 | Creating the TSGL Installer |
 -------------------------------
 
-After installing Packages, open up the application. 
+After installing ```Packages```, open up the application. 
 
-A screen should pop-up with the title, "New Project". 
+A screen should pop-up with the title, ```New Project```. 
 
 This is where you choose what project you'd like to make. 
 
-We used the "Distribution" template, so go ahead and click on that option.
+We used the ```Distribution``` template, so go ahead and click on that option.
 
-Click "Next". 
+Click ```Next```. 
 
-The project name will be "InstallTSGL", and the project directory will be "~/Desktop". 
+The project name will be ```InstallTSGL```, and the project directory will be ```~/Desktop```. 
 
 A screen should appear showing you the project details. 
 
 In here, you can edit the settings for the project, how the Installer looks, and more.  
 
-On the left, you'll see a section named "PACKAGES". 
+On the left, you'll see a section named ```PACKAGES```. 
 
-At the moment, there's only one package in it: InstallTSGL. 
+At the moment, there's only one package in it: ```InstallTSGL```. 
 
-We're going to rename it to just "TSGL". 
+We're going to rename it to just ```TSGL```. 
 
-Double-click on it, and when the text appears highlighted, type "TSGL" and hit ENTER.
+Double-click on it, and when the text appears highlighted, type ```TSGL``` and hit ```ENTER```.
 
-Now, take a look at the "Settings" page. 
+Now, take a look at the ```Settings``` page. 
 
 This contains the settings that you can edit for this package. 
 
-If you take a look at the text box next to the "Identifier: " label, you can see that the Identifier for the package still has "InstallTSGL" at the end. 
+If you take a look at the text box next to the ```Identifier: ``` label, you can see that the Identifier for the package still has ```InstallTSGL``` at the end. 
 
-We're going to change the "InstallTSGL" part to say "TSGL". 
+We're going to change the ```InstallTSGL``` part to say ```TSGL```. 
 
-Click on the text box next to the "Identifier: " label, and delete the "InstallTSGL" part. Replace it with "TSGL" and hit ENTER.
+Click on the text box next to the ```Identifier: ``` label, and delete the ```InstallTSGL``` part. Replace it with ```TSGL``` and hit ```ENTER```.
 
-We can now leave the "Settings" page as it is. 
+We can now leave the ```Settings``` page as it is. 
 
-On the left, click on "Project". 
+On the left, click on ```Project```. 
 
-You'll be taken back to the "Settings" page for the Installer.
+You'll be taken back to the ```Settings``` page for the Installer.
 
-Leave the "Settings" page as is, and click on the "Presentation" tab. 
+Leave the ```Settings``` page as is, and click on the ```Presentation``` tab. 
 
-In here, you'll be able to customize the text for the Introduction, Read Me, and License screens. 
+In here, you'll be able to customize the text for the ```Introduction```, ```Read Me```, and ```License``` screens. 
 
 To do so, we must first create the text files that will hold the customized screen text.
 
-Create three new text files: intro.txt, README.txt, and license.txt.
+Create three new text files: ```intro.txt```, ```README.txt```, and ```license.txt```.
 
-We'll edit intro.txt first.
+We'll edit ```intro.txt``` first.
 
--------------
-| intro.txt |
--------------
+-------------------
+| ```intro.txt``` |
+-------------------
   
 This is the first thing that a user will see when they double-click on the Installer package. 
 
@@ -101,13 +100,13 @@ Here's the introduction that we used:
 
 ```
 
-Copy and paste this into your intro.txt file and make any changes. 
+Copy and paste this into your ```intro.txt``` file and make any changes. 
 
 Save and close it when you are satisfied.
 
---------------
-| README.txt |
---------------
+--------------------
+| ```README.txt``` |
+--------------------
 
 This is the next thing that a user will see when they continue with the installation process.
 
@@ -128,13 +127,13 @@ Essentially, we specified what dependencies would be installed and with which pa
 
 ```
 
-Copy the above text and paste it into your README.txt file.
+Copy the above text and paste it into your ```README.txt``` file.
 
 Make any changes as you see fit, then save and close the file.
 
----------------
-| license.txt |
----------------
+---------------------
+| ```license.txt``` |
+---------------------
 
 This is the last thing a user will see before selecting a destination, choosing installation type, and installing TSGL on their Mac.
 
@@ -142,7 +141,7 @@ We took the opportunity to use the license associated with TSGL (GPLv3).
 
 This file is actually inside of the TSGL source code folder. 
 
-Simply open up the TSGL source code folder (the clone or downloaded zip file), open up "license", and copy the text inside of it. Paste that text inside of "license.txt".
+Simply open up the TSGL source code folder (the clone or downloaded zip file), open up ```license```, and copy the text inside of it. Paste that text inside of ```license.txt```.
 
 Save and close the file. 
 
@@ -152,19 +151,19 @@ Save and close the file.
 
 Now that we have those three text files made, it's time to integrate them into the Installer.
 
-Back in Packages, make sure that you are in the Project details (click on "Project" on the left side of the window), and on the "Presentation" page (click on the "Presentation" tab). 
+Back in ```Packages```, make sure that you are in the ```Project``` details (click on ```Project``` on the left side of the window), and on the ```Presentation``` page (click on the ```Presentation``` tab). 
 
-In the drop down box on the right, make sure that it says "Introduction".
+In the drop down box on the right, make sure that it says ```Introduction```.
 
-Then, click the big plus (+) button underneath the "Custom Introduction" table. 
+Then, click the big plus (```+```) button underneath the ```Custom Introduction``` table. 
 
-One of the table slots inside of the "Custom Introduction" table should be filled in and highlighted. 
+One of the table slots inside of the ```Custom Introduction``` table should be filled in and highlighted. 
 
-Click on the section that has the "-" in it, and click "Choose" from the drop down menu. 
+Click on the section that has the ```-``` in it, and click ```Choose``` from the drop down menu. 
 
-Double-click on the intro.txt file that we made earlier. 
+Double-click on the ```intro.txt``` file that we made earlier. 
 
-Now the text inside of the Introduction Installer page should change to the text inside of intro.txt.
+Now the text inside of the ```Introduction``` Installer page should change to the text inside of ```intro.txt```.
 
 
 
