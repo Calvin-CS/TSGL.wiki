@@ -248,37 +248,35 @@ The general pattern for adding a new project is:
 	* ```View -> Solution Explorer```.
 
 7). Make sure the ```Properties``` are correct.
-       
-       ###General: 	
+  
+###General: 	
 
-	+ ```Target Platform:``` 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
-	+ ```Intermediate Directory:``` $(Configuration)\$(TargetName)\
-	+ ```Platform Toolset:``` Whatever version of Visual Studio that you are currently working in.
+   + ```Target Platform:``` 10.0.10586.0 (or 8.1 if you don't have the Windows 10 SDK).
+   + ```Intermediate Directory:``` $(Configuration)\$(TargetName)\
+   + ```Platform Toolset:``` Whatever version of Visual Studio that you are currently working in.
 	
-	Click ```Apply```.
+   Click ```Apply```.
+    
+###VC++ Directories:
 
-       ###VC++ Directories:
+   + ```Include Directories:``` $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
+   + ```Library Directories:``` $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
 
-	+ ```Include Directories:``` $(TsglSourceDir);$(TsglIncludeDir);$(IncludePath)
-	+ ```Library Directories:``` $(TsglLibDir);$(TsglExternalLibDir);$(LibraryPath)
-	
-	Click ```Apply```.
-	
-	###C/C++:
-	
-	* Under ```Language:```
+   Click ```Apply```.
 
-  		+ ```Open MP Support:``` Yes (/openmp)
+###C/C++:
 	
-	Click ```Apply```.
-	
-	###Linker:
-	
-	* Under ```Input:```
+   * Under ```Language:```
+      + ```Open MP Support:``` Yes (/openmp)
 
-  		+ ```Additional Dependencies:``` tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
+   Click ```Apply```.
+	
+###Linker:
+	
+   * Under ```Input:```
+      + ```Additional Dependencies:``` tsgl.lib;freeglutd.lib;freetype.lib;glew32sd.lib;glfw3.lib;%(AdditionalDependencies)
 
-	Click ```Apply```, then ```Ok```.
+   Click ```Apply```, then ```Ok```.
 
 8). Add ```tsgl``` as a ```Project Dependency```.
 
