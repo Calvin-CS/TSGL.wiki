@@ -106,7 +106,7 @@ Congrats! You validated your GPG key and completed step 1.
 
 ```
 
-Replacing <your-key-id> with the key id associated with your name and email. 
+Replacing ```<your-key-id>``` with the key id associated with your name and email. 
 
 -------------------------------------------
 | Contributing to the TSGL Debian package |
