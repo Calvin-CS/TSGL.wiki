@@ -133,6 +133,8 @@ We will be notified of your request to join, and will accept it when we can!
 
 Once you have been accepted, you will be able to contribute to our Debian package!
 
+To get started, you can take a look at our [[Creating new Deb Packages]] page.
+
 --------
 | MISC |
 --------
