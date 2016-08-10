@@ -363,7 +363,7 @@ Run a test, any test. They *ALL* should work.
 
 If they do, then congrats! You have successfully created a new VS solution for TSGL.
 
-Be sure to update [readMeWindows.txt] afterwards to include the new VS version!
+Be sure to update [readMeWindows.txt](https://github.com/Calvin-CS/TSGL/blob/master/readMeWindows.txt) afterwards to include the new VS version!
 
 --------
 | MISC |
