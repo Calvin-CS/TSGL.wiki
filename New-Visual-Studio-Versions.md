@@ -84,7 +84,6 @@ Click ```Apply```.
 Click ```Apply```.
 
 ```C/C++:```
-
 Under ```General```:
 
   + ```Debug Information Format:``` Program Database (/Zi)
