@@ -101,7 +101,7 @@ Under ```Language```:
 
 Click ```Apply```. 
 
-Now, click "Ok". 
+Now, click ```Ok```. 
 
 Moment of truth. Right click on ```tsgl```, and click ```Build```.
 
