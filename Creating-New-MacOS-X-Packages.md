@@ -200,7 +200,7 @@ You can execute commands based off of user input.
 
 Even shell scripts.
 
-This was *VERY* useful for us when we had to install ```Homebrew``` as a dependency, for the reasons outlined in the next section.
+This was *VERY* useful for us when we had to install ```Homebrew``` as a dependency, as well as a solution to many problems, for the reasons outlined in the next section.
 
 -----------------------------------------------------------
 | The trouble with ```preinstall``` and ```postinstall``` |
@@ -224,7 +224,7 @@ This doesn't seem like such a big deal, but consider this scenario:
 
 5). No dependencies are installed, and the installation process shows that TSGL was installed correctly (even though it wasn't).
 
-See [the Homebrew FAQ page](https://github.com/Homebrew/brew/blob/master/share/doc/homebrew/FAQ.md) for more information.
+See [the Homebrew FAQ page](https://github.com/Homebrew/brew/blob/master/share/doc/homebrew/FAQ.md) for more information on why using ```sudo``` and ```brew``` is a bad thing.
 
 This was a recurring problem, with many workarounds attempted. 
 
@@ -249,13 +249,35 @@ The installation would wait until *after* the installation of TSGL was completed
 
 A workaround for this would be to use the ```installer``` command and use it to install the ```.pkg``` file via a Terminal. 
 
+But...the execution of the ```installer``` command could cause the same issue (two Installer running at the same time).
 
+Even if it were to work, this workaround brings with it a new problem.
 
+For some odd reason, the commands executed by the ```preinstall``` script are asynchronous.
 
+What this means is that when one command is executed, the next command doesn't wait until the first has terminated. It executes, and the successive commands do the same.
 
+This is really bad in terms of installing dependencies.
 
+To give an example, consider ```Homebrew``` again. 
 
- 
+```Homebrew``` needs to be installed before ```glew```, ```glfw3```, ```doxygen```, ```freetype```, and ```gcc5```. 
+
+If a user doesn't have ```Homebrew``` installed, the script needs to install ```Homebrew```.
+
+As a consequence of the commands being executed asynchronously, the other dependencies will also be installed *regardless of the ```Homebrew``` install finishing or not*.
+
+This would lead to another failed install. Strike 2.
+
+We attempted numerous workarounds, ranging from having the ```preinstall``` script execute other install scripts, to using ```sleep``` and ```wait``` commands. 
+
+None of them provided a solid, foolproof binary Installer. Strike 3.
+
+Given all of these reasons, we ultimately decided to go with Installer plugins.
+
+We used one to install ```Homebrew```, and ```X11``` libs. 
+
+We also utilized the ```sleep``` command in order to avoid having multiple dependencies installed at once (e.g. ```XCode Command Line Tools``` and dependencies installed by ```Homebrew```).
 
 -----------------------------
 | Back to Installer plugins |
