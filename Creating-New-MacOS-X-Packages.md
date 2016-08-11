@@ -215,12 +215,22 @@ However, they are run as ```root```.
 This doesn't seem like such a big deal, but consider this scenario:
 
 1). The ```preinstall``` script is executed when the user clicks ```Install``` during the TSGL installation process.
+
 2). The script finds that a user doesn't have ```Homebrew``` installed.
+
 3). It attempts to install ```Homebrew```. 
+
 4). Because the script was run as ```root```, ```Homebrew``` refuses to install. 
+
 5). No dependencies are installed, and the installation process shows that TSGL was installed correctly (even though it wasn't).
 
 See [the Homebrew FAQ page](https://github.com/Homebrew/brew/blob/master/share/doc/homebrew/FAQ.md) for more information.
+
+This was a recurring problem, with many workarounds attempted. 
+
+One of them involved creating a separate executable that the user could run *before* the ```.pkg``` Installer, but that would mean that the Installer would no longer be self-contained. Strike 1.
+
+You can execute the scripts as normal user
 
  
 
