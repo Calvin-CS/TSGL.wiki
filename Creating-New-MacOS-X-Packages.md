@@ -230,7 +230,30 @@ This was a recurring problem, with many workarounds attempted.
 
 One of them involved creating a separate executable that the user could run *before* the ```.pkg``` Installer, but that would mean that the Installer would no longer be self-contained. Strike 1.
 
-You can execute the scripts as normal user
+You can execute the scripts as normal user by changing a setting inside of the ```.pkg``` file *after* it's been created.
+That would be a workaround. 
+
+However, that brings another problem to the table.
+
+When we have to install ```X11``` libs, we use the ```curl``` command in order to download the ```xQuartz``` ```.dmg``` file which contains a ```.pkg``` file so that they can be installed. 
+
+We then open up that file and tell the user to follow the installation process. 
+
+But...two Installers *cannot* be running at the same time. 
+
+If they are, one will wait for the other to finish before beginning. 
+
+This *always* happened with the installation of the ```X11``` libs. 
+
+The installation would wait until *after* the installation of TSGL was completed, then move onto installing ```X11``` libs. TSGL needs those libs in order to compile, and because they were not installed *before* TSGL, this would mean that TSGL would fail to compile and would *NOT* be installed correctly. 
+
+A workaround for this would be to use the ```installer``` command and use it to install the ```.pkg``` file via a Terminal. 
+
+
+
+
+
+
 
  
 
