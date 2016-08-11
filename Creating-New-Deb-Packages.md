@@ -394,7 +394,25 @@ Save the changes and close the file.
 
 This file is usually a shell/bash script that is executed ***after*** the installation of the package.
 
+You can do many things with this file.
 
+We use it to change file permissions on the generic Makefile.
+
+This is so that users can do whatever they wish to it.
+
+Here is what the file looks like for the ```trusty``` and ```xenial``` packages:
+
+```
+
+    #!/bin/sh
+
+    sudo chmod 777 /usr/include/TSGL_GENERIC_MAKEFILE/Makefile
+
+```
+
+If no changes need to be made, copy and paste it into the ```postinst``` file.
+
+Save the changes and close the file.
 
 Whew, that was a lot of files! 
 
