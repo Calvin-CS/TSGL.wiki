@@ -5,7 +5,7 @@
 ***WORK IN PROGRESS!!!"***
 * Need to finalize this page. 
 
-Creating a new .pkg Installer for Mac OS X isn't as difficult as RPM or Debian package creation.
+Creating a new .pkg Installer for Mac OS X isn't as difficult as creating an RPM or Debian package.
 
 You do have to be on a Mac, however. 
 
@@ -94,9 +94,9 @@ This is the first thing that a user will see when they double-click on the Insta
 Here's the introduction that we used:
 
 ```
-	Hello! Thank you for choosing to install TSGL on your Mac.
+	Hello! Thank you for choosing to install TSGL on your Mac!
 	
-	The installation process should take about 22-45 minutes.
+	To start, please click "Continue".
 
 ```
 
@@ -114,15 +114,17 @@ Essentially, we specified what dependencies would be installed and with which pa
 
 ```
 
-	The following dependencies will be installed on your Mac using Homebrew:
+	The following dependencies will be installed on your Mac:
 	
-		- doxygen
-		- gcc49 <--- (Takes the longest to install with Homebrew)
-		- freetype
-		- glew
-		- glfw3
+		- X11 libs
+                - Homebrew
+		- Freetype (through Homebrew)
+		- glfw3 (through Homebrew)
+		- glew (through Homebrew)
+                - doxygen (through Homebrew)
+                - gcc5 (through Homebrew)
 
-	By continuing, you agree to having these components on your Mac for TSGL. 
+	By clicking "Continue", you agree to having these dependencies installed. 
 
 
 ```
