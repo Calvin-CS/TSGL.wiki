@@ -94,9 +94,9 @@ This is the first thing that a user will see when they double-click on the Insta
 Here's the introduction that we used:
 
 ```
-	Hello! Thank you for choosing to install TSGL on your Mac!
+    Hello! Thank you for choosing to install TSGL on your Mac!
 	
-	To start, please click "Continue".
+    To start, please click "Continue".
 
 ```
 
@@ -114,17 +114,17 @@ Essentially, we specified what dependencies would be installed and with which pa
 
 ```
 
-	The following dependencies will be installed on your Mac:
+    The following dependencies will be installed on your Mac:
 	
-		- X11 libs
-                - Homebrew
-		- Freetype (through Homebrew)
-		- glfw3 (through Homebrew)
-		- glew (through Homebrew)
-                - doxygen (through Homebrew)
-                - gcc5 (through Homebrew)
+        - X11 libs
+        - Homebrew
+        - Freetype (through Homebrew)
+        - glfw3 (through Homebrew)
+        - glew (through Homebrew)
+        - doxygen (through Homebrew)
+        - gcc5 (through Homebrew)
 
-	By clicking "Continue", you agree to having these dependencies installed. 
+    By clicking "Continue", you agree to having these dependencies installed. 
 
 
 ```
