@@ -1,11 +1,10 @@
-----------------------------------------------------------------------
-| CREATING A NEW MAC OS X INSTALLER PACKAGE (Last updated: 07/22/16) |
-----------------------------------------------------------------------
-
 ***WORK IN PROGRESS!!!"***
-* Need to finalize this page. 
 
-Creating a new .pkg Installer for Mac OS X isn't as difficult as creating an RPM or Debian package.
+----------------------------------------------------------------------
+| CREATING A NEW MAC OS X INSTALLER PACKAGE (Last updated: 08/11/16) |
+----------------------------------------------------------------------
+
+Creating a new ```.pkg``` Installer for Mac OS X isn't as difficult as creating an RPM or Debian package.
 
 You do have to be on a Mac, however. 
 
@@ -147,9 +146,9 @@ Simply open up the TSGL source code folder (the clone or downloaded zip file), o
 
 Save and close the file. 
 
----------------
-| Homestretch |
----------------
+----------------
+| Almost there |
+----------------
 
 Now that we have those three text files made, it's time to integrate them into the Installer.
 
@@ -167,7 +166,67 @@ Double-click on the ```intro.txt``` file that we made earlier.
 
 Now the text inside of the ```Introduction``` Installer page should change to the text inside of ```intro.txt```.
 
+Do the same thing for the ```README.txt``` and ```license.txt``` files. 
 
+Once you have done that, you are almost ready to create the ```.pkg``` Installer!
+
+---------------------
+| Installer plugins |
+---------------------
+
+Our Installer can have two shell scripts which are executed before and after TSGL is installed.
+
+The ```preinstall``` and ```postinstall``` scripts, respectively.
+
+We will go into more detail later on these scripts, but for now just know that they are needed for our Installer.
+
+However, they are not the *ONLY* things that are needed.
+
+As we developed the ```.pkg``` Installer, we focused primarily on making it self-contained. 
+
+We wanted a user to simply mount our ```.dmg``` file, double-click on the ```.pkg``` file, and have TSGL installed on their Mac. 
+
+We didn't want them to execute any programs beforehand; we wanted everything to be done by the ```.pkg``` Installer. 
+
+This proved to be most difficult with just the ```preinstall``` and ```postinstall``` scripts.
+
+Which is why, another resource was needed: an Installer plugin.
+
+An Installer plugin is essentially another pane that you can add to the installation process.
+
+What's important about this resource?
+
+You can execute commands based off of user input.
+
+Even shell scripts.
+
+This was *VERY* useful for us when we had to install ```Homebrew``` as a dependency, for the reasons outlined in the next section.
+
+-----------------------------------------------------------
+| The trouble with ```preinstall``` and ```postinstall``` |
+-----------------------------------------------------------
+
+As mentioned above, the ```preinstall``` and ```postinstall``` scripts are shell scripts which can be executed before and after TSGL is installed, respectively.
+
+They are perfect for small tasks, like making symlinks or installing some dependencies. 
+
+However, they are run as ```root```. 
+
+This doesn't seem like such a big deal, but consider this scenario:
+
+1). The ```preinstall``` script is executed when the user clicks ```Install``` during the TSGL installation process.
+2). The script finds that a user doesn't have ```Homebrew``` installed.
+3). It attempts to install ```Homebrew```. 
+4). Because the script was run as ```root```, ```Homebrew``` refuses to install. 
+5). No dependencies are installed, and the installation process shows that TSGL was installed correctly (even though it wasn't).
+
+See [the Homebrew FAQ page](https://github.com/Homebrew/brew/blob/master/share/doc/homebrew/FAQ.md) for more information.
+
+ 
+
+-----------------------------
+| Back to Installer plugins |
+-----------------------------
 
 --------------------------
 | Building the Installer |
@@ -179,7 +238,11 @@ Now the text inside of the ```Introduction``` Installer page should change to th
 | Wrapping it up in a .dmg file |
 ---------------------------------
 
+Now that you have the ```.pkg``` file created, it's time to wrap it up in a ```.dmg``` file.
 
+Open up the ```Disk Utility``` application (which should be located in a folder called ```Utilities```).
+
+This is where we'll be creating the .dmg file.
 
 
 
