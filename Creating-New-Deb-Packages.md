@@ -187,7 +187,7 @@ If you are creating a new TSGL package for either one of those distros, replace 
 
 + ```-- kodemonkey <kodemonkey@kodemonkey-desktop>  Mon, 06 Jun 2016 15:56:57 -0400``` specifies the person who made the changes (```kodemonkey```), an email that you can contact them by (```kodemonkey@kodemonkey-desktop```), and the time and date that the changes were made. 
   
-You'll want to replace the name and email with your name and email.
+You'll want to replace the name and email with the Real Name and Email associated with your GPG key (see [[GPG keys and You]]).
 
 You should end up with a file like this after changes have been made:
 
@@ -284,8 +284,9 @@ At the time of this writing, this was the ```control``` file for the ```trusty``
 The one for the ```xenial``` package is the same.
 
 If nothing has changed (no new dependencies have been added...), simply copy and paste it into the new ```control``` file. 
+(Be sure to remove the added line numbers!)
 
-Change the ```Maintainer``` field to your name and email.  
+Change the ```Maintainer``` field to the Real Name and Email associated with your GPG key (see [[GPG keys and You]]).  
 
 Save the changes and close the file.
 
