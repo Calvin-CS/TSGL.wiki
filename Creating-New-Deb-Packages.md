@@ -337,7 +337,20 @@ This file specifies where certain files go on a user's system.
 
 In our case, we need to put the ```libtsgl.so``` and ```libtsgl.a``` files into ```/usr/lib/```, the ```.h``` header files from ```src/TSGL``` into ```/usr/include/TSGL/```, and the generic ```Makefile``` into ```/usr/include/TSGL_GENERIC_MAKEFILE/``` (so users can create programs with TSGL with ease). 
 
+Here is what the file looks like for both ```trusty``` and ```xenial```:
 
+```
+
+    lib/libtsgl.a usr/lib
+    lib/libtsgl.so usr/lib
+    src/TSGL/*.h usr/include/TSGL
+    genericMakefile/Makefile usr/include/TSGL_GENERIC_MAKEFILE/
+
+```
+
+If no changes need to be made, simplu copy and paste it into ```tsgl.install```.
+
+Save the changes and close the file.
 
 ----------------------------
 | ```source/format``` file |
