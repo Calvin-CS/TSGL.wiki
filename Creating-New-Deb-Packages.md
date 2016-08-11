@@ -304,7 +304,7 @@ This means, "Use the tools which help build Debian packages from toolset version
 | ```rules``` file |
 --------------------
 
-This file tells the build system how to make the binary package (in this case, the one that will be built in our ppa after we upload the source package). 
+This file tells the build system how to make the binary package (in this case, the one that will be built in our PPA after we upload the source package). 
 
 As mentioned above, there are three components to a Debian package: upstream tarball, source package, and binary package. 
 
@@ -334,7 +334,16 @@ override_dh_auto_install:
 
 ```
 
+The ```override_dh_auto_install:``` section tells the build system to not perform an automatic dry install of TSGL. 
+Originally, we had the build system do the automatic install (to test whether it would install correctly), but we kept getting ```Permission denied``` errors whenever it tried to install the ```libtsgl.so``` file. 
 
+This is why we had to override the auto install and create a ```tsgl.install``` file that would install the files manually (see next section). 
+
+The ```%:``` tells the build system to use our ```Makefile``` in order to create TSGL.
+
+If no changes need to be made, copy and paste the code section into the ```rules``` file.
+
+Save the changes and close the file.
 
 ---------------------------
 | ```tsgl.install``` file |
