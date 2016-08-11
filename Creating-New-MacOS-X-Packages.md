@@ -269,11 +269,15 @@ As a consequence of the commands being executed asynchronously, the other depend
 
 This would lead to another failed install. Strike 2.
 
+There are other problems, but we won't go into them in detail. 
+
 We attempted numerous workarounds, ranging from having the ```preinstall``` script execute other install scripts, to using ```sleep``` and ```wait``` commands. 
 
 None of them provided a solid, foolproof binary Installer. Strike 3.
 
 Given all of these reasons, we ultimately decided to go with Installer plugins.
+
+They provided a solid, self-contained, foolproof Installer. 
 
 We used one to install ```Homebrew```, and ```X11``` libs. 
 
