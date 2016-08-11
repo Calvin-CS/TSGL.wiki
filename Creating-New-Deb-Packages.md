@@ -1,7 +1,7 @@
 ***WORK IN PROGRESS!!!***
 
 ------------------------------------------------------------------------------
-| HOW TO CREATE NEW TSGL DEBIAN PACKAGES FOR UBUNTU (Last updated: 08/09/16) |
+| HOW TO CREATE NEW TSGL DEBIAN PACKAGES FOR UBUNTU (Last updated: 08/11/16) |
 ------------------------------------------------------------------------------
 
 ***NOTE:*** *Before* reading this page, please make sure that you have read the following pages:
@@ -157,11 +157,11 @@ Now, you should see something like this:
 
 ```
 
-tsgl (<version-number>-<debnumber>) UNRELEASED; urgency=medium
+    tsgl (<version-number>-<debnumber>) UNRELEASED; urgency=medium
 
-  * Initial release. (Closes: #XXXXXX)
+      * Initial release. (Closes: #XXXXXX)
 
- -- kodemonkey <kodemonkey@kodemonkey-desktop>  Mon, 06 Jun 2016 15:56:57 -0400
+     -- kodemonkey <kodemonkey@kodemonkey-desktop>  Mon, 06 Jun 2016 15:56:57 -0400
 
 ```
 
@@ -193,11 +193,11 @@ You should end up with a file like this after changes have been made:
 
 ```
 
-tsgl (1.0-1) trusty; urgency=medium
+    tsgl (1.0-1) trusty; urgency=medium
 
-  * Initial release.
+      * Initial release.
 
- -- Chris Dilley <codemonkey941@gmail.com>  Mon, 06 Jun 2016 15:56:57 -0400
+     -- Chris Dilley <codemonkey941@gmail.com>  Mon, 06 Jun 2016 15:56:57 -0400
 
 ```
 
@@ -217,17 +217,17 @@ Here's the general format:
 
 ```
 
-1 Source:
-2 Maintainer:
-3 Section:
-4 Priority:
-5 Standards-Version:
-6 Build-Depends: 
-7
-8 Package:
-9 Architecture:
-10 Depends:
-11 Description:
+    1 Source:
+    2 Maintainer:
+    3 Section:
+    4 Priority:
+    5 Standards-Version:
+    6 Build-Depends: 
+    7
+    8 Package:
+    9 Architecture:
+    10 Depends:
+    11 Description:
 
 (Line numbers added)
 
@@ -265,17 +265,17 @@ At the time of this writing, this was the ```control``` file for the ```trusty``
 
 ```
 
-1 Source: tsgl
-2 Maintainer: Chris Dilley <codemonkey941@gmail.com>
-3 Section: libs
-4 Priority: optional
-5 Standards-Version: 3.9.5
-6 Build-Depends: debhelper (>= 9), glfw, doxygen, libglew-dev, libfreetype6-dev, libfreetype6, libxrandr-dev, libxi-dev, x11proto-xf86vidmode-dev, libglu1-mesa-dev
-7
-8  Package: tsgl
-9 Architecture: amd64
-10 Depends: ${shlibs:Depends}, ${misc:Depends}, glfw, libfreetype6, libfreetype6-dev, libglew-dev, libxrandr-dev, doxygen, devscripts, build-essential 
-11 Description: A Thread-Safe Graphics Library.
+    1 Source: tsgl
+    2 Maintainer: Chris Dilley <codemonkey941@gmail.com>
+    3 Section: libs
+    4 Priority: optional
+    5 Standards-Version: 3.9.5
+    6 Build-Depends: debhelper (>= 9), glfw, doxygen, libglew-dev, libfreetype6-dev, libfreetype6, libxrandr-dev, libxi-dev, x11proto-xf86vidmode-dev, libglu1-mesa-dev
+    7
+    8  Package: tsgl
+    9 Architecture: amd64
+    10 Depends: ${shlibs:Depends}, ${misc:Depends}, glfw, libfreetype6, libfreetype6-dev, libglew-dev, libxrandr-dev, doxygen, devscripts, build-essential 
+    11 Description: A Thread-Safe Graphics Library.
 
 ```
 
@@ -320,6 +320,18 @@ It then publishes the upstream tarball, source package, and binary packages so t
 You can upload binaries, though it is NOT recommended. 
 
 At any rate, this is what the ```rules``` files looks like for both the ```trusty``` and ```xenial``` packages:
+
+```
+
+#!/usr/bin/make -f 
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	#Do nothing.
+
+```
 
 
 
