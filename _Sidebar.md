@@ -25,7 +25,9 @@
 * [[Creating New RPM Packages]]
 * [[Creating New Windows Installer]]
 * [[Creating New MacOS X Packages]]
-
+* [[Updating: Deb Packages]]
+* [[Updating: RPM Packages]]
+* [[Updating: MacOS X Packages]]
 
 ## Notes ##
 * [[Library Versions]]
