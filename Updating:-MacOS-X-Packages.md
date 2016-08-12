@@ -8,6 +8,20 @@
 
 ***NOTE:*** You *MUST* be on a Mac (with OS X 10.5 or greater) to continue.
 
-To update the Mac OS X package for TSGL without having to use [Packages](http://s.sudre.free.fr/Software/Packages/about.html), open up a Terminal and follow these steps:
+To update the Mac OS X package for TSGL without having to use [Packages](http://s.sudre.free.fr/Software/Packages/about.html), mount the ```.dmg``` file from our repo, open up a Terminal and follow these steps:
 
+1). ```cd``` into ```/Volumes/TSGL```.
+2). Do a quick ```ls```. You should see the ```InstallTSGL.pkg``` file.
+3). Type:
 
+```
+
+    pkgutil --expand InstallTSGL.pkg workspace 
+
+```
+
+This command will open up the ```.pkg``` file and store the contents inside of ```workspace```.
+
+Do a quick ```ls```. You should now see the ```workspace``` folder.
+
+4). ```cd``` into ```workspace```. 
