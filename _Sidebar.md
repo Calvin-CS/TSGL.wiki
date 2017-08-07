@@ -1,4 +1,4 @@
-[[Home]]                                      
+[[Home]]
 [[Installing TSGL]]
 
 ## Basics ##
@@ -17,7 +17,7 @@
 * [[Command-line arguments]]
 * [[Bringing It All Together]]
 
-##Packages##
+## Packages ##
 * [[Debian (Aptitude)]]
 * [[RPM]]
 * [[MacOS X]]
@@ -31,7 +31,7 @@
 
 ## Notes ##
 * [[Library Versions]]
-* [GCC & OMP](GCC and OMP)
+* [GCC & OMP](GCC-and-OMP.md)
 * [[Issues and Reviews]]
 * [[Doxygen and Wiki]]
 * [[New Visual Studio Versions]]
