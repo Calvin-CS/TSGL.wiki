@@ -2,7 +2,7 @@ Welcome to the TSGL wiki!
 
 In here, you'll find a plethora of information about TSGL.
 
-Currently, all of the tutorials are for using the OpenGL2.1 branch. This is now OOP instead of Procedural.
+Currently, all of the tutorials are for using the OOP version of the library. This can be found in the OpenGL2.1 branch.
 
 Confused on how to install TSGL? Take a look at the [[Installing TSGL]] page!
 
