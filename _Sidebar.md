@@ -31,7 +31,7 @@
 
 ## Notes ##
 * [[Library Versions]]
-* [GCC & OMP](GCC-and-OMP.md)
+* [GCC & OMP](GCC-and-OMP)
 * [[Issues and Reviews]]
 * [[Doxygen and Wiki]]
 * [[New Visual Studio Versions]]
