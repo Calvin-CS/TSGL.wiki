@@ -4,7 +4,7 @@ You don't have to color inside of the lines with this library.
 
 ***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial4" and the Visual Studio project "Color". After adding the Property sheet, name the .cpp file "colors.cpp".
 
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
 
 To begin, there are different scales that contain different representations of a color. In the TSGL library these scales are used: RGBA and HSVA.
 
@@ -26,29 +26,29 @@ using namespace tsgl;
 
 int main() {
   //ColorInts
-  ColorInt red(255, 0, 0); 
+  ColorInt red(255, 0, 0);
   ColorInt blue(0, 0, 255);
-  ColorInt green(0, 255, 0); 
+  ColorInt green(0, 255, 0);
   ColorInt yellow(255, 255, 0);
   ColorInt magenta(255, 0, 255);
   ColorInt cyan(0, 255, 255);
   ColorInt black(0, 0, 0);
   //The above colors will not be transparent
   ColorInt white(255, 255, 255, 0);  //This color will be transparent
-  ColorInt color(67, 28, 200, 50); //This color will be semi-transparent  
-  
-  
+  ColorInt color(67, 28, 200, 50); //This color will be semi-transparent
+
+
   //ColorFloats
-  ColorFloat red2(1.0f, 0.0f, 0.0f); 
+  ColorFloat red2(1.0f, 0.0f, 0.0f);
   ColorFloat blue2(0.0f, 0.0f, 1.0f);
-  ColorFloat green2(0.0f, 1.0f, 0.0f); 
+  ColorFloat green2(0.0f, 1.0f, 0.0f);
   ColorFloat yellow2(1.0f, 1.0f, 0.0f);
   ColorFloat magenta2(1.0f, 0.0f, 1.0f);
   ColorFloat cyan2(0.0f, 1.0f, 1.0f);
   ColorFloat black2(0.0f, 0.0f, 0.0f);
   //The above colors will not be transparent
   ColorFloat white2(1.0f, 1.0f, 1.0f, 0.0f); //This color will be transparent
-  ColorFloat color2(67.0f, 28.0f, 200.0f, 50.0f); //This color will be semi-transparent 
+  ColorFloat color2(67.0f, 28.0f, 200.0f, 50.0f); //This color will be semi-transparent
 }
 ~~~
 
@@ -57,7 +57,7 @@ The ```ColorInt``` constructor takes in these parameters:
 * Red component of the color.
 * Green component of the color.
 * Blue component of the color.
-* Alpha component of the color (optional parameter; set to ```255``` by default). 
+* Alpha component of the color (optional parameter; set to ```255``` by default).
 
 Each one can be in the range from ```0``` to ```255```.
 
@@ -65,16 +65,16 @@ The Alpha component can be omitted and will be set to ```255``` as default if it
 
 White has ```255``` as its Red, Green, and Blue values, black has ```0```. In between those two extremes will be the other colors (red, orange, yellow, green, blue, indigo, violet, etc.).
 
-Similarly for a ```ColorFloat```, the constructor takes in these parameters: 
+Similarly for a ```ColorFloat```, the constructor takes in these parameters:
 
 * Red component of the color.
 * Green component of the color.
 * Blue component of the color.
-* Alpha component of the color (optional parameter; set to ```1.0f``` by default). 
+* Alpha component of the color (optional parameter; set to ```1.0f``` by default).
 
 The range of values for each one is from ```0.0``` to ```1.0```.
 
-It represents a color on the RGBA scale in the same way as a ```ColorInt``` struct does, except it takes in floating-point numbers as parameters. Also, White has ```1.0``` as its Red, Green, and Blue values and black has ```0.0```. 
+It represents a color on the RGBA scale in the same way as a ```ColorInt``` struct does, except it takes in floating-point numbers as parameters. Also, White has ```1.0``` as its Red, Green, and Blue values and black has ```0.0```.
 
 The Alpha component can also be omitted when creating a ```ColorFloat``` struct and it will be set to ```1.0f``` as default (the color will not be transparent at that point. An Alpha value of ```0.0``` will cause the color to be completely transparent and the color will fade if its Alpha value is in between those two extremes.).
 
@@ -89,14 +89,14 @@ The ```ColorHSV``` constructor takes in these parameters:
 
 * Hue component of the color.
 * Saturation component of the color.
-* Value component of the color. 
-* Alpha component of the color (optional parameter; set to ```1.0f``` by default). 
+* Value component of the color.
+* Alpha component of the color (optional parameter; set to ```1.0f``` by default).
 
 It takes in floating-point values for the parameters. The range of values for the Hue parameter is: ```0.0``` to ```6.0```. For the Saturation, Value, and Alpha components: ```0.0``` to ```1.0```.
 
 Now, given these three structs, the question remains: "How can I use these in drawing?"
 
-Well, as seen in the previous tutorial with shapes, you can draw a shape or line in a non-default color by passing a color parameter. You can create a ```ColorInt/ColorFloat/ColorHSV``` struct that creates the color that you want and then pass that as the color parameter in the draw method. 
+Well, as seen in the previous tutorial with shapes, you can draw a shape or line in a non-default color by passing a color parameter. You can create a ```ColorInt/ColorFloat/ColorHSV``` struct that creates the color that you want and then pass that as the color parameter in the draw method.
 
 Let's draw the flag of Norway as an example:
 
@@ -114,56 +114,59 @@ int main() {
   c.start();
   c.setBackgroundColor(red);
   //White rectangles
-  c.drawRectangle(0, 200, 800, 350, white);
-  c.drawRectangle(250, 0, 400, 600, white);
+  Rectangle whiteRec1(0, 200, 800, 350, white);
+  Rectangle whiteRec2(250, 0, 400, 600, white);
+  c.add( &whiteRec1 ); c.add( &whiteRec2 );
   //Blue rectangles
-  c.drawRectangle(285, 0, 365, 600, darkBlue);
-  c.drawRectangle(0, 240, 800, 310, darkBlue);
+  Rectangle blueRec1(285, 0, 365, 600, darkBlue);
+  Rectangle blueRec2(0, 240, 800, 310, darkBlue);
+  c.add( &blueRec1 ); c.add( &blueRec2 );
   c.wait();
 }
 ~~~
 Compile and run. The flag of Norway will be drawn!
 
-The code will create ```ColorInt``` structs: ```red```, ```darkBlue```, and ```white``` and then create and initialize a Canvas object. It will then use the Canvas' ```setBackgroundColor()``` method and set the background color to ```red```. Then, it will use ```darkBlue``` and ```white``` and ```drawRectangle()``` to draw the rectangles of the flag. 
+The code will create ```ColorInt``` structs: ```red```, ```darkBlue```, and ```white``` and then create and initialize a Canvas object. It will then use the Canvas' ```setBackgroundColor()``` method and set the background color to ```red```. Then, it will use ```darkBlue``` and ```white``` and ```Rectangle()``` to draw the rectangles of the flag.
 
-```setBackgroundColor()``` takes in only one parameter, a color to use for the background. 
+```setBackgroundColor()``` takes in only one parameter, a color to use for the background.
 
 You may have also noticed that another method, ```blend()```, is being used to blend ```BLUE``` and ```BLACK``` together in order to create ```darkBlue```. That method is located in the ```Colors``` class and takes in these parameters:
 
 * The first color to blend (```BLUE```, can also be a constructed ```ColorFloat```).
-* The second color to blend (```BLACK```, can also be a constructed ```ColorFloat```). 
+* The second color to blend (```BLACK```, can also be a constructed ```ColorFloat```).
 * The bias to use in blending (optional parameter; set to ```0.5f``` by default).
 
 You can construct and pass ```ColorFloat``` and ```ColorHSV``` structs in the same manner.
 
 But wait...in the previous tutorial, a constant was used instead of a constructed ```ColorFloat/ColorInt/ColorHSV``` struct. You're probably thinking, "what's the big idea here? Which one should I use?"
 
-Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ```ColorFloat``` structs that already have values that are defined for certain colors. They are: 
+Well, right out of the box, TSGL also comes with a predefined set of color constants. These constants are RGBA ```ColorFloat``` structs that already have values that are defined for certain colors. They are:
 
-* ```BLACK``` 
-* ```DARKGRAY``` 
-* ```GRAY``` 
-* ```WHITE``` 
-* ```RED``` 
-* ```ORANGE``` 
-* ```YELLOW``` 
-* ```GREEN``` 
-* ```BLUE``` 
-* ```PURPLE``` 
-* ```MAGENTA``` 
-* ```LIME``` 
-* ```CYAN``` 
-* ```BROWN``` 
+* ```BLACK```
+* ```DARKGRAY```
+* ```LIGHTGRAY```
+* ```GRAY```
+* ```WHITE```
+* ```RED```
+* ```ORANGE```
+* ```YELLOW```
+* ```GREEN```
+* ```BLUE```
+* ```PURPLE```
+* ```MAGENTA```
+* ```LIME```
+* ```CYAN```
+* ```BROWN```
 
-You can pass a predefined color constant for the color parameter, or if you need a different color, you can construct a ```ColorInt/ColorFloat/ColorHSF``` struct for that color and pass that. Whichever is easier for you. 
+You can pass a predefined color constant for the color parameter, or if you need a different color, you can construct a ```ColorInt/ColorFloat/ColorHSF``` struct for that color and pass that. Whichever is easier for you.
 
-Now, there are also methods and operators defined in the structs that manipulate and convert between the three structs (which in turn convert between the different color scales and types of structs). 
+Now, there are also methods and operators defined in the structs that manipulate and convert between the three structs (which in turn convert between the different color scales and types of structs).
 
-There are also methods in a class, ```Colors```, that can blend the colors of two ```ColorInt/ColorFloat/ColorHSV``` structs as well as other useful utility methods. 
+There are also methods in a class, ```Colors```, that can blend the colors of two ```ColorInt/ColorFloat/ColorHSV``` structs as well as other useful utility methods.
 
-See the [[TSGL API]] page on [Colors.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_colors.html) for more information on ```blend()``` and on the predefined color constants as well as for other useful utility methods.
+See the [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html) page on [Colors.h](http://calvin-cs.github.io/TSGL/html/classtsgl_1_1_colors.html) for more information on ```blend()``` and on the predefined color constants as well as for other useful utility methods.
 
-As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does. 
+As we've mentioned before, there is a special kind of Canvas: The CartesianCanvas. How does that handle colors? In the exact same way as the normal Canvas does.
 
 That concludes this tutorial!
 

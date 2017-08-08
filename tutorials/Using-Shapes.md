@@ -6,7 +6,7 @@ Let’s look at some examples.
 
 ***Windows users:*** Create a Solution folder and name it "Tutorial2". Add a Visual Studio project to that folder and name it "Shape". Go to the Property Manager and right click on that project. Add the testProperties Property sheet (located in the TSGL-master folder). Go back to the Solution Explorer and open up Tutorial2. Add a .cpp to Shape and name it "shapes.cpp".
 
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
 
 ~~~{.cpp}
 #include <tsgl.h>
@@ -15,50 +15,49 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Shapes!");
   c.start();
-  c.drawCircle(250, 300, 50, 32);
+  c.setBackgroundColor(WHITE);
+  Circle circle(250, 300, 50);
+  c.add( &circle );
   c.wait();
 }
 ~~~
 
-Compile and run it. A window should appear with a circle drawn in the center. 
+Compile and run it. A window should appear with a circle drawn in the center.
 
-The ```drawCircle()``` method takes these parameters:
+The ```Circle()``` constructor takes these parameters:
 
 * x-coordinate for the center of the circle (```250```).
 * y-coordinate for the center of the circle (```300```).
 * The radius of the circle (```50```).
-* The resolution of the circle (32 or 64; 64 makes it look nicer and smoother) (```32```). 
 * The color of the circle (optional parameter; set to ```BLACK``` by default).
-* A boolean that determines whether the circle is filled or not (optional parameter; set to ```true``` by default). 
 
-The ```drawCircle()``` function lets you specify the two optional arguments; the color to be used (default ```BLACK```) and a boolean indicating whether the circle should be filled (default ```true```) like so:
-
-~~~{.cpp}
-  c.drawCircle(250, 300, 50, 32, RED, false);  //Color = RED, filled = false
-~~~
-
-Rectangles are drawn in a similar fashion:
+The ```Circle()``` constructor lets you specify the optional color argument like so:
 
 ~~~{.cpp}
-  c.drawRectangle(50, 100, 100, 200);
+  Circle circle(250, 300, 50, RED);  //Color = RED
 ~~~
 
-```drawRectangle()``` takes in these parameters:
+Rectangles are created in a similar fashion:
+
+~~~{.cpp}
+  Rectangle rec(50, 100, 50, 100);
+~~~
+
+```Rectangle()``` takes in these parameters:
 
 * x-coordinate for the top left corner of the rectangle (```50```).
 * y-coordinate for the top left corner of the rectangle (```100```).
-* x-coordinate for the bottom right corner of the rectangle (```100```).
-* y-coordinate for the bottom right corner of the rectangle (```200```).
+* width of the rectangle (```50```).
+* height of the rectangle (```100```).
 * The color of the rectangle (optional parameter; set to ```BLACK``` by default).
-* A boolean that determines whether the rectangle is filled or not (optional parameter; set to ```true``` by default).
 
 How about a triangle? Well:
 
 ~~~{.cpp}
-  c.drawTriangle(150, 100, 250, 200, 150, 300);
+  Triangle tri(150, 100, 250, 200, 150, 300);
 ~~~
 
-```drawTriangle()``` takes in these parameters:
+```Triangle()``` takes in these parameters:
 
 * x-coordinate for the first point of the triangle (```150```).
 * y-coordinate for the first point of the triangle (```100```).
@@ -67,9 +66,14 @@ How about a triangle? Well:
 * x-coordinate for the third point of the triangle (```150```).
 * y-coordinate for the third point of the triangle (```300```).
 * The color of the triangle (optional parameter; set to ```BLACK``` by default).
-* A boolean that determines whether the triangle is filled or not (optional parameter; set to ```true``` by default).
 
-In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last two are optional and are for the color and whether or not it should be filled.
+In essence, whenever you draw a shape, the first few parameters are for the x and y-coordinates of the points of the shape and the last one is optional for the color.
+
+After creating any shape, it must be added to a Canvas before it is visible. Like so:
+~~~{.cpp}
+  c.add( &shape );
+~~~
+```add()``` takes a pointer to a Drawable as its parameter. Later, if you would like to remove an item from a Canvas, passing the pointer to ```remove()``` takes the Drawable off the Canvas.
 
 Putting all of this code together:
 
@@ -80,22 +84,24 @@ using namespace tsgl;
 int main() {
   Canvas c(0, 0, 500, 600, "Shapes!");
   c.start();
-  c.drawCircle(250, 300, 50, 32);  //Circle
-  c.drawRectangle(50, 100, 100, 200);  //Rectangle
-  c.drawTriangle(150, 100, 250, 200, 150, 300);  //Triangle
+  c.setBackgroundColor(WHITE);
+  Circle circle(250, 300, 50);  //Circle
+  Rectangle rec(50, 100, 100, 200);  //Rectangle
+  Triangle tri(150, 100, 250, 200, 150, 300);  //Triangle
+  c.add( &circle ); c.add( &rec ); c.add( &tri );
   c.wait();
 }
 ~~~
 
-Compile and run it. A filled black circle, triangle, and rectangle should appear on a gray screen.
+Compile and run it. A filled black circle, triangle, and rectangle should appear on a white screen.
 
 You can also draw regular lines:
 
 ~~~{.cpp}
-c.drawLine(10, 20, 30, 40, PURPLE);
+Line l(10, 20, 30, 40, PURPLE);
 ~~~
 
-```drawLine()``` takes in these parameters:
+```Line()``` takes in these parameters:
 
 * x-coordinate of the first point of the line (```10```).
 * y-coordinate of the first point of the line (```20```).
@@ -103,10 +109,8 @@ c.drawLine(10, 20, 30, 40, PURPLE);
 * y-coordinate of the second point of the line (```40```).
 * The color of the line (```PURPLE```) (optional parameter; set to ```BLACK``` by default.).
 
-Check out the documentation for the [Canvas](http://calvin-cs.github.io/TSGL/html/_canvas_8h_source.html) class in the [[TSGL API]] page to learn more about its various shape drawing methods. You can also look at the various classes for the shapes to learn more about how the shapes are actually drawn onto the Canvas.
+Check out the documentation in the [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html) page to learn more about the variety of shapes.
 
-As we have said, there is a special Canvas called the CartesianCanvas. That draws shapes in exactly the same way as the normal Canvas does (but on a Cartesian coordinate system). We will take a closer look at the CartesianCanvas in the [[Using Functions]] tutorial.
+That concludes this tutorial!
 
-That concludes this tutorial! 
-
-In the next tutorial, [[Using Text and Images]], you get to learn about text! 
+In the next tutorial, [[Using Text and Images]], you get to learn about text!

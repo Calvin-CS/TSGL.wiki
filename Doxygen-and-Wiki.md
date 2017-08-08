@@ -48,7 +48,7 @@ We provide two different processes for each situation. Follow the one that match
 
 ## Updating the Wiki and Doxygen pages ##
 
-1). Make any changes to the Wiki pages and save them.
+1). Make any changes to the Wiki pages and save them. 
 
 2). Navigate into the TSGL root directory (where the Makefile is).
 

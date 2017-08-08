@@ -1,6 +1,8 @@
 Welcome to the TSGL wiki!
 
-In here, you'll find a plethora of information about TSGL. 
+In here, you'll find a plethora of information about TSGL.
+
+Currently, all of the tutorials are for using the OpenGL2.1 branch. This is now OOP instead of Procedural.
 
 Confused on how to install TSGL? Take a look at the [[Installing TSGL]] page!
 
@@ -10,6 +12,6 @@ Wondering how to build and compile a program with TSGL code? See [[Building Prog
 
 Have a burning question that needs to be answered? Perhaps it's in the [[FAQ]] page!
 
-Want to check out the API for each TSGL class? The [[TSGL API]] page is where it’s at!
+Want to check out the API for each TSGL class? The [TSGL API](http://calvin-cs.github.io/TSGL/html/annotated.html) page is where it’s at!
 
 You'll find all of that information and more here!
