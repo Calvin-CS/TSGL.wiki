@@ -91,6 +91,8 @@ Okay, now we'll create the actual upstream tarball.
 
 ```
 
+(Note: this tsgl-<version-number>.tar.gz may need to be renamed to tsgl_<version-number>.orig.tar.gz)
+
 Congrats! You created the upstream tarball, and have taken your first step in making a Debian package.  
 
 Now, let's take a closer look at the intricacies of debian package creation. 
@@ -175,7 +177,7 @@ E.g. tsgl (1.1.2-1) -> tsgl (1.1.2-***2***)
 
 + ```UNRELEASED``` specifies the Linux distro that we developed the library for. 
 
-```trusty``` is for ```Ubuntu 14.04```, ```xenial``` is for ```Ubuntu 16.04```.
+```trusty``` is for ```Ubuntu 14.04```, ```xenial``` is for ```Ubuntu 16.04```, ```focal``` is or ```Ubuntu 20.04```.
 
 If you are creating a new TSGL package for either one of those distros, replace ```UNRELEASED``` with the distro name. 
 
@@ -370,7 +372,7 @@ Here is what the file looks like for both ```trusty``` and ```xenial```:
 
 ```
 
-If no changes need to be made, simplu copy and paste it into ```tsgl.install```.
+If no changes need to be made, simply copy and paste it into ```tsgl.install```.
 
 Save the changes and close the file.
 
@@ -448,7 +450,6 @@ Simply type this command either inside of the ```debian``` directory or ```tsgl-
 
 ```
 	debuild -S -rfakeroot -k<key-id> 
-
 ```
 (replacing <key-id> with the key ID located in key.txt).
 
@@ -458,6 +459,23 @@ debuild -S -rfakeroot -k<key-id>
 cd ..
 ls
 <package-name>.source_changes
+
+----------------------------------------------------------
+| Creating Debian packages part 2: ```dpkg-buildpackage``` |
+----------------------------------------------------------
+The dpkg-buildpackage command will create a .deb file which you can then extract later.
+
+Change directories into your ```tsgl-<version-number>``` folder and type this command 
+
+```dpkg-buildpackage -B```
+
+Then cd ../ and you will see your .deb file.
+
+Next you can go ahead and send that file to whoever you like.
+
+Finally, you can depackage the .deb file by typing the command dpkg-deb -R original.deb ```<folder>```, where ```<folder>``` is whatever location you want the files to go to.
+
+Change directories into your <folder> and you will have your debian package contents.
 
 --------
 | MISC |
@@ -476,5 +494,7 @@ https://www.debian.org/doc/manuals/maint-guide/dreq.en.html
 https://www.debian.org/doc/manuals/maint-guide/dreq.en.html#control
 
 https://wiki.debian.org/Packaging/SourcePackage?action=show&redirect=SourcePackage#Working_with_a_source_package
+
+https://unix.stackexchange.com/questions/138188/easily-unpack-deb-edit-postinst-and-repack-deb
 
 ***PLEASE*** update this document if you come across new links, or if there's missing/false information.
