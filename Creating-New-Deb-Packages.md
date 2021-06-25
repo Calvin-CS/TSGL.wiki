@@ -379,6 +379,7 @@ Save the changes and close the file.
 ----------------------------
 | ```source/format``` file |
 ----------------------------
+Inside this file you only need to type 3.0 (quilt).
 
 ------------------------
 | ```copyright``` file |
