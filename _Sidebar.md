@@ -4,7 +4,7 @@
 
 ## Installation
 * [Linux](https://github.com/Calvin-CS/TSGL/wiki/Installation)
-* [MacOS](https://github.com/Calvin-CS/TSGL/blob/master/Windows/readmeCygwin.md)
+* [MacOS](https://github.com/Calvin-CS/TSGL/blob/master/Windows/readmeMac.md)
 * Windows:  
       * [WSL](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeWSL.md)  
       * [Cygwin](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeCygwin.md) 
