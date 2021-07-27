@@ -1,158 +1,304 @@
-Love giving commands? This is the page for you!
+End of the line, folks!
 
-To begin, in the ```tests``` subfolder of the ```src``` folder of the TSGL source code there are a plethora of tests that you can launch individually.
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial10" and the file "thread.cpp". Replace "program" in the "TARGET" line of the Makefile with "thread".
 
-Some of these tests take in command-line arguments. Command-line arguments are values which you pass whenever you execute a test file from the command-line (for Linux: ./testName argument1 argument2 ...). 
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
-These arguments can change something within the code; this ranges from the width and height of the Canvas screen to the number of threads to use when drawing something.
+We've seen how TSGL draws shapes, handles colors, text, I/O events, and command-line arguments.
 
-How do we give command-line capabilities to new animations though?
+Now...how exactly does threading come into play in this library?
 
-We're about to find out.
+TSGL does stand for "Thread-Safe Graphics Library."
 
-***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial9" and the file "command.cpp". Replace "program" in the "TARGET" line of the Makefile with "command".
+How can we utilize threading in our drawings?
 
-***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program). 
-
-Let's start with skeleton code:
+Simple. Let's first write some skeleton code:
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "Command-line Example", GRAY, nullptr, FRAME);
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
   c.start();
   c.wait();
 }
+
 ~~~
 
-Compile and run. A blank gray screen should appear.
+Compile and run. A gray screen should appear.
 
-Now, how can we add the ability to take in command-line arguments? Sounds complicated.
+When your program includes the header file ```tsgl.h```, it also includes the header file (```omp.h```) needed in order to use OpenMP library functions such as ```omp_get_num_threads()``` and ```omp_get_thread_num()``` (which gets the number of threads spawned and the id number of a thread, respectively). It also allows us to utilize the ```#pragma omp``` directive, which enables us to write blocks of code that should be executed in parallel.
 
-Its actually fairly simple:
+We're going to use the Canvas in another function that we create.
+
+Now, we've seen drawing loops in the tutorial, [[Animation Loops]], but we aren't going to be adding one to this code. Instead, we are going to do something a little differently:
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
-int main(int argc, char * argv[]) {
-  Canvas c(0, 0, 500, 500, "Command-line Example", GRAY, nullptr, FRAME);
-  c.start();
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
   c.wait();
 }
+
+int main() {
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
+  c.start();
+
+  drawTutorial(c);
+
+  c.close();
+}
+
 ~~~
 
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial9_Command1.png"/>
+Let us explain what we did differently. We added a function stub ( ```drawTutorial()``` ) that takes in a reference to a Canvas object. We also added timing statements: ```double startTime = omp_get_wtime();```, ```printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);```. These statements will keep track of how long our drawing took when we call our ```drawTutorial()``` function.
 
-Notice how we add parameters to the main method? This is the standard way to receive arguments from the command-line. The ```argc``` parameter is the number of arguments passed and the ```argv``` parameter is the array containing the arguments (with ```argv[0]``` being the name of the program). 
-
-Here's a way to get the arguments passed from the command-line and into the code:
+Next, let's define the function so that it actually draws something onto the passed Canvas. Note that we create a Background pointer bgp from Canvas c and call the function drawPixel.
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
-int main(int argc, char * argv[]) {
-  int width = atoi(argv[1]), height = atoi(argv[2]);  // Get the width and height from the command-line
-  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  //Pass them as parameters
-  c.start();
-  c.wait();
-}
-~~~
-
-<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial9_Command2.png"/>
-
-Since the types of elements in ```argv``` are char pointers, we need to convert them into integers in order for this example to use them as the width and the height of the Canvas.
-
-```atoi()``` converts alphabet characters into integers. 
-
-Compile the code. Because of the way that we have added command-line argument capabilities to our code, we MUST pass two of them, or a segmentation fault (a run-time error) will occur. (We will fix this shortly.)
-
-Attempting to run the code without command-line arguments now will trigger a segmentation fault (an error). 
-
-To run a program with command-line arguments depends on your system's OS. There are videos that can show you how to run an individual test file in the TSGL bin folder from the command-line:
-
-* Linux/Mac/WSL/Cygwin: https://www.youtube.com/watch?v=ASMtIoJFJVI
-
-This code is being run on a Linux machine, so the tutorial will continue using this format.
-
-When you run the code with command-line arguments, the screen should appear but in a different size.
-
-But wait...what happens when someone accidentally forgets to put in a command-line argument? The code will seg fault regardless!
-
-To avert this, we need to place a few checks in the code:
-
-~~~{.cpp}
-#include <tsgl.h>
-using namespace tsgl;
-
-int main(int argc, char * argv[]) {
-  int width = (argc > 1) ? atoi(argv[1]) : 500; // Checks for command-line arguments
-  int height = (argc > 2) ? atoi(argv[2]) : 500;
-  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  // Pass them as parameters
-  c.start();
-  c.wait();
-}
-~~~
-
-Now compile and run the code without command-line arguments. The window should still appear without causing a seg fault.
-
-The checks are essentially conditional operators that are laid out as follows:
-
-~~~{.cpp}
-
-(condition) ? expression_if_true : expression_if_false;
-
-~~~
-
-When execution reaches a conditional expression, its ```condition``` (usually a boolean expression) gets evaluated. If it evaluates to ```true``` then ```expression_if_true``` is the value produced by the expression. If it evaluates to ```false``` then ```expression_if_false``` is the value produced by the expression. So when this appears on the right side of an assignment statement:
-
-~~~{.cpp}
-
-variable = (condition) ? expression_if_true : expression_if_false;
-
-~~~
-
-the value assigned to ```variable``` varies depending on the value of the ```condition```, which is why it is called a "conditional expression".
-
-In a nutshell, think of it as a one-line if-else statement.
-
-Now, what about invalid widths and heights? We can't have a negative value or 0!
-
-To avert this, we need one more check:
-
-~~~{.cpp}
-#include <tsgl.h>
-using namespace tsgl;
-
-int main(int argc, char * argv[]) {
-  int width = (argc > 1) ? atoi(argv[1]) : 500;  //Checks for command-line arguments
-  int height = (argc > 2) ? atoi(argv[2]) : 500;
-  if(width <= 0 || height <= 0) {  // Check for negative or zero values
-    width = height = 500;  // Set defaults if invalid widths or heights
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  ColorFloat color = RED;
+  for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+    c.sleep();
+    for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+      bgp->drawPixel(i, j, color);
+    }
   }
-  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  // Pass them as parameters
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
+}
+
+int main() {
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME / 2);
   c.start();
+
+  drawTutorial(c);
+
+  c.wait();
+}
+
+~~~
+
+Re-compile and run. The screen should become red from left to right until it hits the WindowWidth. It took 8.384696 seconds for the square to fill the screen on our machine. (Note that we are using the ```can.sleep()``` call to slow the computation down, so that you can see the main thread coloring the pixels.)
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation1.gif" width=500 height=500/>
+
+The main function passes our created Canvas, ```c```, to the ```drawTutorial()``` function. That function colors each pixel red.
+
+So where do threads come in?
+
+As it stands, we just have the main thread creating and initializing a Canvas object, and then coloring it red in the ```drawTutorial()``` function. To spread the work of coloring the Canvas across multiple threads, we can add a parallel block and parallel ```for``` loop to our function:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  ColorFloat color = RED;
+  #pragma omp parallel
+  {
+    #pragma omp for
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
+    }
+  }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
+}
+
+int main() {
+  omp_set_num_threads(4);  // Set the number of threads to use
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
+  c.start();
+
+  drawTutorial(c);
+
   c.wait();
 }
 ~~~
 
-Compile and run the code with a negative value or 0. The window should still appear without causing any problems.
+Re-compile and run. The screen should still be red from left to right. It took 2.134641 seconds to color all of the pixels with four threads (about 1/4 of the original time) on our machine.
 
-In sum, to use command-line arguments to control your application, you *MUST* edit the ```main()``` method signature so that it looks like this:
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation2.gif" width=500 height=500/>
+
+Let's take a look at the parallel block:
 
 ~~~{.cpp}
-int main(int argc, char * argv[]) {
-
+#pragma omp parallel
+{
+  #pragma omp for
+  for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+    c.sleep();
+    for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+      bgp->drawPixel(i, j, color);
+    }
+  }
 }
 ~~~
 
-Then, you can use the first parameter, ```argc```, to determine whether any arguments have been given on the command-line. If so, you can use the second parameter, ```argv```, to retrieve those arguments from the command-line.
+```color``` is set to ```RED```, and a parallel block is made with ```4``` threads (see the ```omp_set_num_threads()``` function in the main method before we create a Canvas).
 
-You must then include any checks to make sure there have been command-line arguments passed and then make sure those arguments are valid for you animation.
+Because of the ```omp_set_num_threads(4);``` statement in the ```main()``` function, the ```#pragma omp parallel``` directive causes the main thread to fork 3 new threads.  Each of the four threads will then perform the statements in the block that follows the ```pragma```. The ```#pragma omp for``` directive then divides up the iterations of the ```for``` loop that follows it among those four threads.  Since the inner loop colors the pixels ```RED```, all of the threads end up coloring their pixels the same color.
+
+It also speeds up the coloring of the pixels in proportion to the number of threads being used; in this case, four threads were used, so the time to color all of the pixels red was about 1/4 of the original time.
+
+This is nice and all....but we can't really visualize the four threads coloring different pixels. We know they are coloring them ```RED```, but which ones?
+
+Let's add some more code to better visualize this:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  // Parallel block
+  #pragma omp parallel
+  {
+    // Current thread id & number of threads
+    float tid = omp_get_thread_num();
+
+    // Give it a color
+    ColorFloat color = Colors::highContrastColor(tid);
+
+    // Color the pixels
+    #pragma omp for
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
+    }
+  }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
+}
+
+int main() {
+  omp_set_num_threads(4);  // Set the number of threads to use
+  Canvas c(0, 0, 500, 500, "Threading", GRAY, nullptr, FRAME);
+  c.start();
+
+  drawTutorial(c);
+
+  c.wait();
+}
+~~~
+Recompile and run. There should now be four differently colored sections! (It took 2.139812 seconds to color the the screen four different colors on our machine!)
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation3.gif" width=500 height=500/>
+
+Since the changes were made only to ```drawTutorial()```, let's take a closer look at that function:
+
+~~~{.cpp}
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  // Parallel block
+  #pragma omp parallel
+  {
+    // Current thread id & number of threads
+    float tid = omp_get_thread_num();
+
+    // Give it a color
+    ColorFloat color = Colors::highContrastColor(tid);
+
+    // Color the pixels
+    #pragma omp for
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
+    }
+  }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
+}
+~~~
+
+This function allows us to see the threads coloring different sections of the Canvas and thereby make it ***MUCH*** easier to visualize.
+
+Next, let's add support for command-line arguments so that we can control the number of threads being used:
+
+~~~{.cpp}
+#include <tsgl.h>
+using namespace tsgl;
+
+void drawTutorial(Canvas & c) {
+  double startTime = omp_get_wtime();
+  Background *bgp = c.getBackground();
+  // Parallel block
+  #pragma omp parallel
+  {
+    // Current thread id & number of threads
+    float tid = omp_get_thread_num();
+
+    // Give it a color
+    ColorFloat color = Colors::highContrastColor(tid);
+
+    // Color the pixels
+    #pragma omp for
+    for(int i = -c.getWindowWidth() / 2; i < c.getWindowWidth() / 2; i++) {
+      c.sleep();
+      for(int j = -c.getWindowHeight() / 2; j < c.getWindowHeight() / 2; j++) {
+        bgp->drawPixel(i, j, color);
+      }
+    }
+  }
+  printf("\nTime to color pixels: %f\n", omp_get_wtime() - startTime);
+}
+
+int main(int argc, char* argv[]) {
+  int width = (argc > 1) ? atoi(argv[1]) : 500;
+  int height = (argc > 2) ? atoi(argv[2]) : 500;
+  if(width <= 0 || height <= 0) {
+    width = height = 500;
+  }
+  // Threads...
+  int threads = (argc > 3) ? atoi(argv[3]) : omp_get_num_procs();
+  if(threads <= 0) {
+    // omp_get_num_procs() gets the number of available processors on your system
+    threads = omp_get_num_procs();
+  }
+  omp_set_num_threads(threads);  // Set the number of threads to use
+  Canvas c(0, 0, width, height, "Threading", GRAY, nullptr, FRAME);
+  c.start();
+
+  drawTutorial(c);
+
+  c.wait();
+}
+
+~~~
+
+We just added support for three command-line arguments: the width and height of the Canvas, and the number of threads to use in rendering. We added checks to make sure that they were valid arguments, and then we used the first two as the width and height of the Canvas.
+
+We are then passing the third argument, the number of threads to use, into ```omp_set_num_threads()``` so that we can use that number in rendering.
+
+Before continuing, note that we did not use an animation loop because our ```drawTutorial()``` function is not animating anything — it is just creating an inanimate drawing on the Canvas.  We only need to use animation loops when we are animating something.
+
+Compile and run the program, passing these command-line arguments: 600, 600, 10. There should now be 10 differently colored sections of the Canvas! (It took 1.059763 seconds to color the 10 different sections on our machine!)
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial10_Animation4.gif" width=500 height=500/>
+
+Since we used 10 threads, the time should be about 1/10 of the original time. Using n threads, it should take about 1/n seconds of the original time (with one thread) to draw, provided (a) we have enough work for the threads to do, (b) the work of each thread is independent of the others, and (c) there are enough cores available for them to run independently.
+
+In sum, OpenMP makes it easy to add multithreading to speed up a sequential program, and TSGL can be used to visualize what each thread is doing. You can use command-line arguments to control the number of threads; you can also a function that draws a particular drawing (with or without multithreading).
 
 That concludes this tutorial!
 
-In the next one, [[Bringing It All Together]], we recap everything we've seen into an example with threading!
+We hope that these tutorial pages help you get started with TSGL, and that you make some amazing creations with this library!
+
+Visit the tutorial [[Using 3D Aspects]] to learn about TSGL's 3D capabilities!!!
