@@ -4,9 +4,9 @@ In here, you'll find a plethora of information about TSGL.
 
 Currently, all of the tutorials are for using the OOP version of the library. This can be found in the OpenGL2.1 branch.
 
-Confused on how to install TSGL? Take a look at the [[Installing TSGL]] page!
+Confused on how to install TSGL? Take a look at the [[Installing TSGL]] page or look into the sidebar for installing from source.
 
-Need help on how to get started? Check out the [[Using Canvas]] page!
+Need help on how to get started? Check out the tutorials!
 
 Wondering how to build and compile a program with TSGL code? See [[Building Programs]]!
 
