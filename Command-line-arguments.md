@@ -10,11 +10,9 @@ How do we give command-line capabilities to new animations though?
 
 We're about to find out.
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial8" and the file "command.cpp". Replace "program" in the "TARGET" line of the Makefile with "command".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial9" and the file "command.cpp". Replace "program" in the "TARGET" line of the Makefile with "command".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial8" and the Visual Studio project "Commands". After adding the Property sheet, name the .cpp file "command.cpp".
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program). 
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program). 
 
 Let's start with skeleton code:
 
@@ -23,7 +21,7 @@ Let's start with skeleton code:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "Command-line Example", FRAME);
+  Canvas c(0, 0, 500, 500, "Command-line Example", GRAY, nullptr, FRAME);
   c.start();
   c.wait();
 }
@@ -40,11 +38,13 @@ Its actually fairly simple:
 using namespace tsgl;
 
 int main(int argc, char * argv[]) {
-  Canvas c(0, 0, 500, 500, "Command-line Example", FRAME);
+  Canvas c(0, 0, 500, 500, "Command-line Example", GRAY, nullptr, FRAME);
   c.start();
   c.wait();
 }
 ~~~
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial9_Command1.png"/>
 
 Notice how we add parameters to the main method? This is the standard way to receive arguments from the command-line. The ```argc``` parameter is the number of arguments passed and the ```argv``` parameter is the array containing the arguments (with ```argv[0]``` being the name of the program). 
 
@@ -55,12 +55,14 @@ Here's a way to get the arguments passed from the command-line and into the code
 using namespace tsgl;
 
 int main(int argc, char * argv[]) {
-  int width = atoi(argv[1]), height = atoi(argv[2]);  //Get the width and height from the command-line
-  Canvas c(0, 0, width, height, "Command-line Example", FRAME);  //Pass them as parameters
+  int width = atoi(argv[1]), height = atoi(argv[2]);  // Get the width and height from the command-line
+  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  //Pass them as parameters
   c.start();
   c.wait();
 }
 ~~~
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial9_Command2.png"/>
 
 Since the types of elements in ```argv``` are char pointers, we need to convert them into integers in order for this example to use them as the width and the height of the Canvas.
 
@@ -72,8 +74,7 @@ Attempting to run the code without command-line arguments now will trigger a seg
 
 To run a program with command-line arguments depends on your system's OS. There are videos that can show you how to run an individual test file in the TSGL bin folder from the command-line:
 
-* Linux/Mac: https://www.youtube.com/watch?v=ASMtIoJFJVI
-* Windows: https://www.youtube.com/watch?v=9aXBKVQ4n4I
+* Linux/Mac/WSL/Cygwin: https://www.youtube.com/watch?v=ASMtIoJFJVI
 
 This code is being run on a Linux machine, so the tutorial will continue using this format.
 
@@ -88,9 +89,9 @@ To avert this, we need to place a few checks in the code:
 using namespace tsgl;
 
 int main(int argc, char * argv[]) {
-  int width = (argc > 1) ? atoi(argv[1]) : 600; //Checks for command-line arguments
-  int height = (argc > 2) ? atoi(argv[2]) : 800;
-  Canvas c(0, 0, width, height, "Command-line Example", FRAME);  //Pass them as parameters
+  int width = (argc > 1) ? atoi(argv[1]) : 500; // Checks for command-line arguments
+  int height = (argc > 2) ? atoi(argv[2]) : 500;
+  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  // Pass them as parameters
   c.start();
   c.wait();
 }
@@ -127,12 +128,12 @@ To avert this, we need one more check:
 using namespace tsgl;
 
 int main(int argc, char * argv[]) {
-  int width = (argc > 1) ? atoi(argv[1]) : 600;  //Checks for command-line arguments
-  int height = (argc > 2) ? atoi(argv[2]) : 800;
-  if(width <= 0 || height <= 0) {  //Check for negative or zero values
-    width = height = 800;  //Set defaults if invalid widths or heights
+  int width = (argc > 1) ? atoi(argv[1]) : 500;  //Checks for command-line arguments
+  int height = (argc > 2) ? atoi(argv[2]) : 500;
+  if(width <= 0 || height <= 0) {  // Check for negative or zero values
+    width = height = 500;  // Set defaults if invalid widths or heights
   }
-  Canvas c(0, 0, width, height, "Command-line Example", FRAME);  //Pass them as parameters
+  Canvas c(0, 0, width, height, "Command-line Example", GRAY, nullptr, FRAME);  // Pass them as parameters
   c.start();
   c.wait();
 }
@@ -154,4 +155,4 @@ You must then include any checks to make sure there have been command-line argum
 
 That concludes this tutorial!
 
-In the final one, [[Bringing It All Together]], we recap everything we've seen into an example with threading!
+In the next one, [[Bringing It All Together]], we recap everything we've seen into an example with threading!
