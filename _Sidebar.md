@@ -1,5 +1,7 @@
 [[Home]]
 
+## Installation ##
+
 [[Installing TSGL]]
 
 ### Installing from source ##
