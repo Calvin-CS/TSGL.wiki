@@ -2,12 +2,20 @@
 
 [[Installing TSGL]]
 
+## Installation
+* [Linux](https://github.com/samuelth47/TSGL/wiki/Installation)
+* [MacOS](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeCygwin.md)
+* Windows:  
+      * [WSL](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeWSL.md)  
+      * [Cygwin](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeCygwin.md) 
+
 ## Basics ##
 * [[Building Programs]]
 * [TSGL API](http://calvin-cs.github.io/TSGL/)
 * [[FAQ]]
 
 ## Tutorials ##
+> 2D
 * [[Using Background]]
 * [[Using Canvas]]
 * [[Using Shapes]]
@@ -18,6 +26,9 @@
 * [[Using Keyboard And Mouse]]
 * [[Command-line arguments]]
 * [[Bringing It All Together]]
+> 3D
+* [[]]
+
 
 ## Packages ##
 * [[Debian (Aptitude)]]
