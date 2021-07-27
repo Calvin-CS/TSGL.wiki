@@ -66,5 +66,4 @@ Use the appropriate script for your OS:
 
 * Windows:  
       * [WSL](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeWSL.md)  
-
       * [Cygwin](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeCygwin.md) 
