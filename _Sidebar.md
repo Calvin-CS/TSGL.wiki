@@ -8,6 +8,7 @@
 * [[FAQ]]
 
 ## Tutorials ##
+* [[Using Background]]
 * [[Using Canvas]]
 * [[Using Shapes]]
 * [[Using Text and Images]]
