@@ -1,9 +1,9 @@
 ### Introduction
 
-As of summer 2016, there are two main ways that you can install TSGL:
+As of summer 2021, there are two main ways that you can install TSGL:
 
-* via a binary package ***(recommended)***.
-* directly from source.
+* directly from source
+* via a binary package 
 
 In essence, the binary packages depend on a laundry list of dependencies.
 
