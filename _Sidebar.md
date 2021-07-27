@@ -27,7 +27,9 @@
 * [[Command-line arguments]]
 * [[Bringing It All Together]]
 > 3D
-* [[]]
+* [[Using 3D Aspects]]
+* [[Using 3D Shapes]]
+* [[Using Camera]]
 
 
 ## Packages ##
