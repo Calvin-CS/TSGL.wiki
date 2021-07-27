@@ -43,19 +43,6 @@ When installing TSGL using a binary package on Ubuntu & Fedora, the following is
 
 Given this, let's take a closer look at the ways you can install TSGL.
 
-### Install TSGL From Binary Package
-Please see the respective page for you OS:
-
-* Linux
-    + [Debian/Ubuntu](https://github.com/Calvin-CS/TSGL/wiki/Debian-%28Aptitude%29)
-
-    + [Fedora/RPM](https://github.com/Calvin-CS/TSGL/wiki/RPM)
-
-* MacOS X
-    + [MacOS X](https://github.com/Calvin-CS/TSGL/wiki/MacOS-X)
-
-* [Windows](https://github.com/Calvin-CS/TSGL/blob/master/readMeWindows.txt)
-
 ### Install TSGL From Source
 
 Use the appropriate script for your OS:
@@ -67,3 +54,21 @@ Use the appropriate script for your OS:
 * Windows:  
       * [WSL](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeWSL.md)  
       * [Cygwin](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeCygwin.md) 
+
+### New TSGL Binary Package
+
+* Linux
+    + [Ubuntu](https://github.com/RyanVreeke/TSGL_PPA)o
+
+### Old Install for TSGL From Binary Package
+Please see the respective page for you OS:
+
+* Linux
+    + [Debian/Ubuntu](https://github.com/Calvin-CS/TSGL/wiki/Debian-%28Aptitude%29)
+
+    + [Fedora/RPM](https://github.com/Calvin-CS/TSGL/wiki/RPM)
+
+* MacOS X
+    + [MacOS X](https://github.com/Calvin-CS/TSGL/wiki/MacOS-X)
+
+* [Windows](https://github.com/Calvin-CS/TSGL/blob/master/readMeWindows.txt)
