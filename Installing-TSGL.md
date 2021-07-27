@@ -60,13 +60,11 @@ Please see the respective page for you OS:
 
 Use the appropriate script for your OS:
 
-* Linux
-    + Ubuntu: [install-ubuntu.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-ubuntu.sh)
+* [Linux](https://github.com/Calvin-CS/TSGL/blob/master/Windows/readmeLinux.md)
 
-    + Fedora: [install-fedora.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-fedora.sh)
+* [MacOS](https://github.com/Calvin-CS/TSGL/blob/master/Windows/readmeMac.md)
 
-    + CentOS: [install-centos.sh](https://github.com/Calvin-CS/TSGL/blob/master/install-centos.sh)
+* Windows:  
+      * [WSL](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeWSL.md)  
 
-* MacOS: [install-mac](https://github.com/Calvin-CS/TSGL/blob/master/install-mac)
-
-(There are currently ***NO*** source install scripts for Windows).
+      * [Cygwin](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeCygwin.md) 
