@@ -3,7 +3,7 @@
 [[Installing TSGL]]
 
 ### Installing from source ##
-* [Linux](https://github.com/Calvin-CS/TSGL/wiki/Installation)
+* [Linux](https://github.com/Calvin-CS/TSGL/blob/master/Windows/readmeLinux.md)
 * [MacOS](https://github.com/Calvin-CS/TSGL/blob/master/Windows/readmeMac.md)
 * Windows:  
       * [WSL](https://github.com/samuelth47/TSGL/blob/master/Windows/readmeWSL.md)  
