@@ -6,19 +6,16 @@ You may be asking us, "Is that done using magic??”
 
 Well, TSGL makes it fairly easy.
 
-***Linux/Mac users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial7" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
+***Linux/Mac/WSL/Cygwin users:*** Follow the steps from the previous tutorials. Name the folder "Tutorial8" and the file "interaction.cpp". Replace "program" in the "TARGET" line of the Makefile with "interaction".
 
-***Windows users:*** Follow the steps from the previous tutorials. Name the Solution folder "Tutorial7" and the Visual Studio project "Interactive". After adding the Property sheet, name the .cpp file "interaction.cpp".
-Let's begin by creating and initializing a Canvas object:
-
-***All three platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (Linux/Mac users, this is a single-file program).
+***All platforms:*** Follow the steps in the [[Building Programs]] page on how to compile and run the program (this is a single-file program).
 
 ~~~{.cpp}
 #include <tsgl.h>
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
   c.wait();
 }
@@ -54,31 +51,31 @@ Let's look at an example to make it clear:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
-  c.setBackgroundColor(WHITE);
-  //This variable is in the scope of the Lambda function.
-  //It can be passed in.
+  
+  // This variable is in the scope of the Lambda function.
+  // It can be passed in.
   bool leftMouseButtonPressed = false;
 
-  //Bind the left mouse button so that when it's pressed
-  //the boolean is set to true.
+  // Bind the left mouse button so that when it's pressed
+  // the boolean is set to true.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_PRESS,
                     [&leftMouseButtonPressed]() {
                           leftMouseButtonPressed = true;
                     }
                 );
 
-  //Bind the left mouse button again so that when it's released
-  //the boolean is set to false.
+  // Bind the left mouse button again so that when it's released
+  // the boolean is set to false.
   c.bindToButton(TSGL_MOUSE_LEFT, TSGL_RELEASE,
                     [&leftMouseButtonPressed]() {
                           leftMouseButtonPressed = false;
                     }
                 );
 
-  //Drawing loop
-  Rectangle rec(25, 250, 40, 30, RED);
+  // Drawing loop
+  Rectangle rec(0, 0, 0, 100, 200, 0, 0, 0, RED); 
   c.add( &rec );
   while(c.isOpen()) {
     c.sleep();
@@ -93,6 +90,8 @@ int main() {
 ~~~
 
 Recompile and run. A rectangle should appear in red on the screen. Click the screen with the left mouse button. The color of the rectangle should change to green.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial8_Animation1.gif" width=500 height=500/>
 
 The ```bindToButton()``` method takes in three parameters:
 * A key or button to bind to (e.g. ```TSGL_A``` for the 'A' key).
@@ -127,9 +126,9 @@ In the animation loop shown below, if ```leftMouseButtonPressed``` has been set 
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
-  c.setBackgroundColor(WHITE);
+  
   //This variable is in the scope of the Lambda function.
   //It can be passed in.
   bool leftMouseButtonPressed = false;
@@ -151,15 +150,15 @@ int main() {
                 );
 
   //Drawing loop
-  Rectangle rec(25, 250, 40, 30, RED);
-  Circle circle(0, 0, 20, BLACK);
+  Rectangle rec(0, 0, 0, 100, 200, 0, 0, 0, RED);
+  Circle circle(0, 150, 0, 20, 0, 0, 0, BLACK);
   c.add( &rec ); c.add( &circle );
   while(c.isOpen()) {
     c.sleep();
-    int x = c.getMouseX(), y = c.getMouseY();  //Store the x and y-coordinates of the mouse
+    int x = c.getMouseX(), y = c.getMouseY(), z = 1;  //Store the x and y-coordinates of the mouse
     if(leftMouseButtonPressed) {
       rec.setColor(GREEN);
-      circle.setCenter(x, y);
+      circle.setCenter(x, y, z);
     } else {
       rec.setColor(RED);
     }
@@ -172,6 +171,8 @@ Recompile and run the code. Now, click on the left mouse button while the mouse 
 
 You can even hold down the left mouse button and drag the mouse over the screen and the black circle will follow your mouse!
 
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial8_Animation2.gif" width=500 height=500/>
+
 How about an example using the ```bindToScroll()``` method instead?
 
 Let's take a look:
@@ -181,33 +182,35 @@ Let's take a look:
 using namespace tsgl;
 
 int main() {
-  Canvas c(0, 0, 500, 500, "I/O Example");
+  Canvas c(0, 0, 500, 500, "I/O Example", WHITE);
   c.start();
-  c.setBackgroundColor(WHITE);
-  //These variables are in the scope of the Lambda function.
-  //They can be passed in.
-  int circleX = 250, circleY = 250;
+
+  // These variables are in the scope of the Lambda function.
+  // They can be passed in.
+  int circleX = 0, circleY = 0, circleZ = 0;
 
   c.bindToScroll([&circleY](double dx, double dy) {
-    if(dy == 1.0) { //If you move the scroll wheel down...
-      circleY -= 50;  //Decrement the circle's y-coordinate.
-    } else { //Else...
-      circleY += 50;  //Increment the coordinate.
+    if(dy == 1.0) { // If you move the scroll wheel down...
+      circleY += 50;  // Incement the circle's y-coordinate.
+    } else { // Else...
+      circleY -= 50;  // Decrement the coordinate.
     }
   });
 
-  //Drawing loop
-  Circle circle(circleX, circleY, 50);
+  // Drawing loop
+  Circle circle(circleX, circleY, 0, 50, 0, 0, 0, BLACK);
   c.add( &circle );
   while(c.isOpen()) {
     c.sleep();
-    circle.setCenter(circleX, circleY);
+    circle.setCenter(circleX, circleY, circleZ);
   }
   c.wait();
 }
 ~~~
 
 Recompile and run. A black circle should appear on the screen. Scroll up to make the circle go up, scroll down to make the circle go down.
+
+<img src="https://github.com/samuelth47/TSGL/blob/fix-api/wiki_media/Tutorial8_Animation3.gif" width=500 height=500/>
 
 Allow us to explain this example.
 
