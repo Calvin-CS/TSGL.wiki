@@ -2,18 +2,19 @@ As of Summer 2021, an debian package has been made for TSGL for ease of installa
 
 * Ubuntu 20.04 (Focal Fossa)
  
-If you have one of those distros, you can use ```apt-get``` to install the TSGL library.
+If you have one of those distros, you can view this GitHub repository https://github.com/RyanVreeke/TSGL_PPA.
 
-Follow these steps in order to get TSGL on your machine:
+Follow the steps provided in the README file or below:
 
-1). Type ```sudo add-apt-repository ppa:tsgl-test/tsgl-dev```. When prompted, hit ```ENTER```.
+```
+curl -s --compressed "https://RyanVreeke.github.io/TSGL_PPA/tsgl/KEY.gpg" | sudo apt-key add -  
+sudo curl -s --compressed -o /etc/apt/sources.list.d/my_list_file.list "https://RyanVreeke.github.io/TSGL_PPA/tsgl/my_list_file.list"  
+sudo apt update  
+sudo apt install tsgl tsgl-examples
+```
 
-2). Type ```sudo apt-get update```. 
+TSGL will be installed.
 
-3). Type ```sudo apt-get install tsgl```. 
-
-TSGL will be installed along with a packaged version of the GLFW library.
-
-The generic ```Makefile``` for creating programs (as seen in the tutorials, i.e. [[Building Programs]]) is located in the ```TSGL_GENERIC_MAKEFILE``` directory under ```/usr/include/```.
+The generic ```Makefile``` for creating programs (as seen in the tutorials, i.e. [[Building Programs]]) is located in the ```genericMakfile``` directory under ```/usr/include/``` when you install the tsgl package.
 
 Go into that directory, and copy over the ```Makefile``` into your project directory in order to start building applications that use TSGL.  
