@@ -4,7 +4,11 @@ As of Summer 2021, an debian package has been made for TSGL for ease of installa
  
 If you have one of those distros, you can view this GitHub repository https://github.com/RyanVreeke/TSGL_PPA.
 
-Follow the steps provided in the README file or below:
+There are two packages that you can install:
+* tsgl
+* tsgl-examples
+
+Follow the steps provided in the GitHub repo README file or see below:
 
 ```
 curl -s --compressed "https://RyanVreeke.github.io/TSGL_PPA/tsgl/KEY.gpg" | sudo apt-key add -  
