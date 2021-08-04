@@ -58,7 +58,7 @@ Use the appropriate script for your OS:
 ### New TSGL Binary Package
 
 * Linux
-    + [Ubuntu](https://github.com/RyanVreeke/TSGL_PPA)o
+    + [Debian/Ubuntu (Focal)](https://github.com/RyanVreeke/TSGL_PPA)
 
 ### Old Install for TSGL From Binary Package
 Please see the respective page for you OS:
